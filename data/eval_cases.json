@@ -4349,5 +4349,112 @@
     "regression": true,
     "author_handle": "grillcheesyhd.bsky.social",
     "note": "Tillamook's history as a 1909 farmers' co-op."
+  },
+  {
+    "id": "fn-2026-11-29-alternative-cooperative",
+    "text": "jmmasson.wordpress.com/2013/03/25/l...",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "masson-jmm48.bsky.social",
+    "alt_text": "Libéralisme économique sans limite ou alternative coopérative / Free trade fanaticism or cooperative alternative (Somehow googled into English below) Pour les masochistes qui ont envie de tout marchandiser, voici le modèle anglais : Des écoles privatisées pour le plus grand bonheur du business.",
+    "note": "An essay posing a cooperative alternative against unlimited economic liberalism."
+  },
+  {
+    "id": "fn-2026-11-29-societe-cooperative",
+    "text": "Longtemps marquée par les pollutions et les dépôts sauvages, la plaine de Chanteloup s'engage dans une vaste opération de restauration écologique. Le projet doit notamment se financer par la vente de crédits de biodiversité.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "regression": true,
+    "author_handle": "lesechosfr.bsky.social",
+    "alt_text": "Dans les Yvelines, une société coopérative pour donner un avenir écologique à la plaine de Chanteloup",
+    "note": "A société coopérative restoring the Chanteloup plain."
+  },
+  {
+    "id": "fn-2026-11-29-cooperative-gallery",
+    "text": "Inside Castello di Amorosa, a wonderful castle & winery in the Napa Valley. My original watercolor painting is available at Moraga Art Gallery in the SF #BayArea. Please visit this lovely cooperative gallery for unique #GifIdeas. #art #ShopSmall #SmallBusinessSaturday",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "elizabethkennen.bsky.social",
+    "note": "Watercolors on view at a cooperative gallery."
+  },
+  {
+    "id": "fn-2026-11-29-cooperative-farming",
+    "text": "A cooperative farming initiative near Westlock is giving newcomers the opportunity to use agricultural skills and give back to their community",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "regression": true,
+    "author_handle": "albertaefp.bsky.social",
+    "alt_text": "A PLACE TO GROW On a patch of farmland near Westlock resembling a big community garden, 20 immigrant farmers tested one big idea. Kurudi Mashambani, meaning back to the land in Swahili, gives newcomers access to land.",
+    "note": "A cooperative farming initiative giving newcomers access to farmland."
+  },
+  {
+    "id": "fn-2026-11-29-lending-cooperative",
+    "text": "seems like there's a business opportunity in there somewhere, to make less interest from more borrowers by simply lending your money to a cooperative that then lends it out at a lower rate than 25%.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "zaphod65.bsky.social",
+    "note": "Lending into a cooperative that relends at a lower rate."
+  },
+  {
+    "id": "fn-2026-11-29-bookshop-committee",
+    "text": "we have a cooperative committee meeting tonight\nwhere we discuss how the bookshop is doing\nplans for the future\n\nall members welcome\n\n6pm",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "regression": true,
+    "author_handle": "allgoodbookshop.co.uk",
+    "note": "A bookshop cooperative's member committee meeting."
+  },
+  {
+    "id": "fn-2026-11-29-vignerons-cooperative",
+    "text": "",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "lopinion.fr.web.brid.gy",
+    "alt_text": "L'or de Saint-Gall Créée il y a soixante ans, la coopérative Union Champagne regroupe quinze coopératives locales et 2 300 vignerons cultivant 1 420 hectares dont 650 hectares de grands crus, notamment dans quatre villages mythiques de la Côte des Blancs : Oger, Le Mesnil-sur-Oger, Avize et Cramant.",
+    "note": "Union Champagne, a growers' cooperative of 2,300 vignerons."
+  },
+  {
+    "id": "fn-2026-11-29-cooperative-ownership",
+    "text": "If you're worried about AI because of billionaire techbros not choosing a path that prioritizes ecological or social justice, but still see there are benefits... this seems like a more interesting route we should support. cosyai.org",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "regression": true,
+    "author_handle": "mycopunk.bsky.social",
+    "alt_text": "CosyAI – Enabling Cooperative Ownership of AI",
+    "note": "A project for cooperative ownership of AI."
+  },
+  {
+    "id": "fp-2026-11-29-food-coop-errand",
+    "text": "i also went to the bv food coop and got a bunch of organic peppers and squash and saved all the seeds from those (was incredibly cost effective and then i put them on pizza)",
+    "expected": false,
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "gingerlucas.bsky.social",
+    "note": "A grocery errand at a food co-op, with no account of the cooperative.",
+    "langs": [
+      "en"
+    ]
   }
 ]

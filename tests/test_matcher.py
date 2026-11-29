@@ -1992,6 +1992,65 @@ def test_cooperative_forms_missed_on_2026_11_28() -> None:
         assert result.matched is False, text
 
 
+def test_cooperative_forms_missed_on_2026_11_29() -> None:
+    cases = [
+        (
+            'Libéralisme économique sans limite ou alternative coopérative. '
+            'Free trade fanaticism or cooperative alternative.'
+        ),
+        (
+            'Dans les Yvelines, une société coopérative pour donner un avenir '
+            'écologique à la plaine de Chanteloup.'
+        ),
+        'Please visit this lovely cooperative gallery for unique gift ideas.',
+        (
+            'A cooperative farming initiative near Westlock is giving newcomers '
+            'the opportunity to use agricultural skills.'
+        ),
+        ('Lending your money to a cooperative that then lends it out at a lower rate than 25%.'),
+        (
+            'We have a cooperative committee meeting tonight where we discuss '
+            'how the bookshop is doing. All members welcome.'
+        ),
+        ('La coopérative Union Champagne regroupe quinze coopératives locales et 2 300 vignerons.'),
+        'CosyAI – Enabling Cooperative Ownership of AI',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text
+        assert result.reason == 'strong_positive', text
+
+    errand = match_post(
+        'i also went to the bv food coop and got a bunch of organic peppers and squash'
+    )
+    assert errand.matched is False
+    assert errand.reason == 'hard_negative'
+
+    stocking = match_post('i stocked nut butters at the park slope food co-op')
+    assert stocking.matched is True
+    assert stocking.reason == 'strong_positive'
+
+    meeting = match_post('I went to the food co-op and got the board packet for the meeting.')
+    assert meeting.matched is True
+    assert meeting.reason == 'strong_positive'
+
+    drops = [
+        'Une alternative coopérative au jeu sort vendredi.',
+        'La société coopérative de logement ouvre les inscriptions.',
+        'La société coopérative de jeu ouvre vendredi.',
+        'La société coopérative de crédit a versé un dividende.',
+        'The cooperative gallery board game ships Friday.',
+        'The cooperative farming sim is on sale.',
+        'His pitch was a cooperative farming community. The tract became a summer resort.',
+        'Cooperative ownership of housing is the HOA topic.',
+        'Cooperative ownership of the game stays with the studio.',
+        'The interstate cooperative committee meeting set the highway budget.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
 def test_extract_alt_text_clips_external_description() -> None:
     embed = {
         'external': {
