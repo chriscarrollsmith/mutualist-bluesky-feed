@@ -4456,5 +4456,86 @@
     "langs": [
       "en"
     ]
+  },
+  {
+    "id": "fn-2026-11-30-cooperation-jackson",
+    "text": "Cooperation Jackson, founded in 2014 in Mississippi’s capital to develop an economically uplifting democratic “solidarity economy,” is anchored by a network of worker-owned, self-managed cooperative enterprises.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "tempestori.bsky.social",
+    "alt_text": "Jackson Rising Redux: Lessons on Building the Future in the Present Mississippi is the poorest state in the US, with the highest percentage of Black people and a history of vicious racial terror. Black resistance at a time of gl...",
+    "note": "Cooperation Jackson, a network of worker-owned self-managed cooperative enterprises."
+  },
+  {
+    "id": "fn-2026-11-30-conserve-italia",
+    "text": "",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "regression": true,
+    "author_handle": "ilrestodelcarlino.bsky.social",
+    "alt_text": "PalaGalassi gremito e tanti ospiti per i 50 anni di Conserve Italia Il colosso che associa circa 14.000 produttori attraverso decine di cooperative ha scelto la città del suo presidente, Maurizio Gardini, per celebrare il traguardo. Sul palco l’orgoglio per la filiera locale, l’impegno con lo Ior di Meldola e la lezione di Federico Buffa",
+    "note": "Conserve Italia's fiftieth anniversary: 14,000 producers through dozens of cooperatives."
+  },
+  {
+    "id": "fn-2026-11-30-cooperative-marchigiane",
+    "text": "",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "ilrestodelcarlino.bsky.social",
+    "alt_text": "Droni e satelliti nei campi di grano : \"Il momento giusto per seminare? Gli algoritmi aiutano gli agricoltori\" Nelle cooperative marchigiane Montebello e Girolomoni si sperimentano i velivoli sui cereali biologici. In Romagna Orogel monitora gli appezzamenti terreni a distanza",
+    "note": "The Marche cooperatives Montebello and Girolomoni trialing tools on organic grain."
+  },
+  {
+    "id": "fn-2026-11-30-mutual-or-cooperative",
+    "text": "the most effective boycott one can participate in is against the banks. join a credit union and insure through a mutual or cooperative. collective effort is where human achievement comes from",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "regression": true,
+    "author_handle": "gregory-c-leavitt.bsky.social",
+    "note": "A credit union paired with insurance through a mutual or cooperative."
+  },
+  {
+    "id": "fn-2026-11-30-coop-radio-agm",
+    "text": "Really enjoyed the co-op radio AGM.  Nice to see it's a well run union business as well as being entertaining and informative for us - the members/listeners",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "johnprichmond.bsky.social",
+    "note": "A co-op radio annual meeting for its members and listeners."
+  },
+  {
+    "id": "fn-2026-11-30-vancouver-coop-radio",
+    "text": "I love my co-op radio.  We own it. #Vancouver \n\nyoutu.be/dEm0A7_WLy0?...",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "regression": true,
+    "author_handle": "johnprichmond.bsky.social",
+    "alt_text": "The Coop Needs You! | Vancouver Co-op Radio CFRO 100.5FM YouTube video by Robin Puga",
+    "note": "Vancouver Co-op Radio, owned by its members."
+  },
+  {
+    "id": "fp-2026-11-30-food-coop-errand",
+    "text": "[buying cinnamon at the food coop] ummm which one is festive and which one murders you?\n\nhttps://caseyagollan.com/2026/11/29/14f1236a/",
+    "expected": false,
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "caseyagollan.com",
+    "note": "Buying cinnamon at the food co-op, a grocery errand with no account of the cooperative."
   }
 ]

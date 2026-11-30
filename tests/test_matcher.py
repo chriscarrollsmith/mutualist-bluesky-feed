@@ -2051,6 +2051,79 @@ def test_cooperative_forms_missed_on_2026_11_29() -> None:
         assert result.matched is False, text
 
 
+def test_cooperative_forms_missed_on_2026_11_30() -> None:
+    cases = [
+        (
+            'Cooperation Jackson, founded in 2014 in Mississippi’s capital to develop '
+            'an economically uplifting democratic “solidarity economy,” is anchored by '
+            'a network of worker-owned, self-managed cooperative enterprises.'
+        ),
+        (
+            'PalaGalassi gremito e tanti ospiti per i 50 anni di Conserve Italia. '
+            'Il colosso che associa circa 14.000 produttori attraverso decine di cooperative.'
+        ),
+        (
+            'Nelle cooperative marchigiane Montebello e Girolomoni si sperimentano '
+            'i velivoli sui cereali biologici.'
+        ),
+        (
+            'join a credit union and insure through a mutual or cooperative. '
+            'collective effort is where human achievement comes from'
+        ),
+        (
+            'Really enjoyed the co-op radio AGM. Nice to see it is a well run '
+            'union business for the members and listeners.'
+        ),
+        'I love my co-op radio. We own it.',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text
+        assert result.reason == 'strong_positive', text
+
+    radio_card = match_post(
+        'I love my co-op radio. We own it.',
+        alt_text='The Coop Needs You! | Vancouver Co-op Radio CFRO 100.5FM',
+    )
+    assert radio_card.matched is True
+    assert radio_card.reason == 'strong_positive'
+
+    marche = match_post(
+        '',
+        alt_text=(
+            'Nelle cooperative marchigiane Montebello e Girolomoni si sperimentano '
+            'i velivoli sui cereali biologici.'
+        ),
+    )
+    assert marche.matched is True
+    assert marche.reason == 'strong_positive'
+
+    errand = match_post(
+        '[buying cinnamon at the food coop] ummm which one is festive and which one murders you?'
+    )
+    assert errand.matched is False
+    assert errand.reason == 'hard_negative'
+
+    stocking = match_post('i stocked nut butters at the park slope food co-op')
+    assert stocking.matched is True
+    buying_club = match_post('The buying club meets at the food co-op on Thursday.')
+    assert buying_club.matched is True
+    assert buying_club.reason == 'strong_positive'
+
+    drops = [
+        'Play the co-op radio game on Friday.',
+        'The self-managed cooperative enterprise game ships Friday.',
+        'Nelle cooperative marchigiane di gioco aprono venerdì.',
+        'Nelle cooperative marchigiane di abitazione aprono le iscrizioni.',
+        'These people need the local cooperative extension.',
+        'A garage cooperative, a civilian enterprise and a private home were damaged.',
+        'I like my coffee bought from a Nicaraguan co-op.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
 def test_extract_alt_text_clips_external_description() -> None:
     embed = {
         'external': {

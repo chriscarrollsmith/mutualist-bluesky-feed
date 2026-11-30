@@ -292,7 +292,7 @@ _STRONG_POSITIVE = re.compile(
       | publishing\s+co-?ops?\b(?!\s+(?:program|internship|placement|job|position)\b)
       | fertili[sz]er\s+co-?ops?\b
       | \bour\s+developer\s+co-?ops?\b
-      | credit\s+unions?.{0,80}cooperative\s+models?\b
+      | credit\s+unions?.{0,80}(?:cooperative\s+models?|mutual\s+or\s+cooperative)\b
       | founded\s+the\s+cooperative\s+community\b
       | agriculture\s+cooperatives?\b
       | not-for-profit\s+cooperatives?\b
@@ -418,6 +418,15 @@ _STRONG_POSITIVE = re.compile(
       | vignerons?\b.{0,180}\bcoop[eé]ratives?\b
       | cooperative\s+ownership\b
         (?!\s+of\s+(?:housing|(?:the\s+)?games?)\b)
+      | self[\s-]managed\s+cooperative\s+enterprises?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bcooperation\s+jackson\b
+      | \bconserve\s+italia\b
+      | produttori\b.{0,80}\battraverso\b.{0,40}\bcooperative\b
+      | cooperative\s+marchigiane\b
+        (?!\s+(?:di\s+)?(?:gioco|giochi|games?|abitazion[ei])\b)
+      | co-?op\s+radios?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -617,7 +626,8 @@ _INSTITUTION_CUE = re.compile(
 # into a commune, assembly, or cooperative. A death hoax in the post's own
 # words is not rescued by an in-scope link card. Seeing someone check out
 # at a food co-op is a sighting, not the cooperative. Going to a food co-op
-# and buying groceries is a diary errand, not the cooperative. A chamber
+# and buying groceries is a diary errand, not the cooperative. Buying an item
+# at the food co-op is the same errand. A chamber
 # anniversary feature that calls a store a local business and community
 # cooperative is an ad for the shop. A matching-gift drive is a pledge.
 # Mondragon the federation is not a given name followed by Mondragon.
@@ -653,6 +663,8 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | brought\s+up\s+community\s+land\s+trusts?
       | \bsaw\b.{0,60}\bchecking\s+out\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b
       | \bwent\s+to\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b.{0,80}\b(?:got|bought)\s+a\b
+      | \bbuying\s+(?:(?:a|an|some|the|my)\s+)?\w+\s+at\s+the\s+
+        food\s+co[\s-]?(?:operatives?|ops?)\b
       | local\s+business\s+and\s+community\s+co-?operatives?\b
       | cheapest\s+(?:diesel|petrol|unleaded)\b.{0,240}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,240}cheapest\s+(?:diesel|petrol|unleaded)\b
@@ -705,6 +717,8 @@ _HARD_NEGATIVE = re.compile(
       | brought\s+up\s+community\s+land\s+trusts?
       | \bsaw\b.{0,60}\bchecking\s+out\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b
       | \bwent\s+to\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b.{0,80}\b(?:got|bought)\s+a\b
+      | \bbuying\s+(?:(?:a|an|some|the|my)\s+)?\w+\s+at\s+the\s+
+        food\s+co[\s-]?(?:operatives?|ops?)\b
       | local\s+business\s+and\s+community\s+co-?operatives?\b
       | cheapest\s+(?:diesel|petrol|unleaded)\b.{0,240}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,240}cheapest\s+(?:diesel|petrol|unleaded)\b
