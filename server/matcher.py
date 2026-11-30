@@ -404,6 +404,20 @@ _STRONG_POSITIVE = re.compile(
       | farmers?(?:['’]s|s['’])?\s+co-?ops?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay|electric|utility)\b)
       | kubsitu\s+cooperatives?\b
+      | alternative\s+coop[eé]ratives?\b
+        (?!\s+(?:au\s+)?(?:jeu|jeux|games?)\b)
+      | soci[eé]t[eé]\s+coop[eé]ratives?\b
+        (?!\s+(?:de\s+|d['’])?(?:cr[eé]dits?|logements?|jeu|jeux|habitations?|hlm)\b)
+      | cooperative\s+galler(?:y|ies)\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+farming\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay|simulators?|sims?|community)\b)
+      | lend(?:ing)?\b.{0,100}\ba\s+cooperatives?\b.{0,80}\blends?\b
+      | cooperative\s+committee\s+meetings?\b.{0,200}\bbookshops?\b
+      | coop[eé]ratives?\b.{0,180}\bvignerons?\b
+      | vignerons?\b.{0,180}\bcoop[eé]ratives?\b
+      | cooperative\s+ownership\b
+        (?!\s+of\s+(?:housing|(?:the\s+)?games?)\b)
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -602,7 +616,8 @@ _INSTITUTION_CUE = re.compile(
 # an in-scope ideology name does not make a fandom or adult social club
 # into a commune, assembly, or cooperative. A death hoax in the post's own
 # words is not rescued by an in-scope link card. Seeing someone check out
-# at a food co-op is a sighting, not the cooperative. A chamber
+# at a food co-op is a sighting, not the cooperative. Going to a food co-op
+# and buying groceries is a diary errand, not the cooperative. A chamber
 # anniversary feature that calls a store a local business and community
 # cooperative is an ad for the shop. A matching-gift drive is a pledge.
 # Mondragon the federation is not a given name followed by Mondragon.
@@ -637,6 +652,7 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | bipartisan.{0,200}community\s+land\s+trusts?
       | brought\s+up\s+community\s+land\s+trusts?
       | \bsaw\b.{0,60}\bchecking\s+out\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b
+      | \bwent\s+to\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b.{0,80}\b(?:got|bought)\s+a\b
       | local\s+business\s+and\s+community\s+co-?operatives?\b
       | cheapest\s+(?:diesel|petrol|unleaded)\b.{0,240}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,240}cheapest\s+(?:diesel|petrol|unleaded)\b
@@ -688,6 +704,7 @@ _HARD_NEGATIVE = re.compile(
       | bipartisan.{0,200}community\s+land\s+trusts?
       | brought\s+up\s+community\s+land\s+trusts?
       | \bsaw\b.{0,60}\bchecking\s+out\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b
+      | \bwent\s+to\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b.{0,80}\b(?:got|bought)\s+a\b
       | local\s+business\s+and\s+community\s+co-?operatives?\b
       | cheapest\s+(?:diesel|petrol|unleaded)\b.{0,240}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,240}cheapest\s+(?:diesel|petrol|unleaded)\b
