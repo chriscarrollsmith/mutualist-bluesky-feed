@@ -2124,6 +2124,77 @@ def test_cooperative_forms_missed_on_2026_11_30() -> None:
         assert result.matched is False, text
 
 
+def test_cooperative_forms_missed_on_2026_12_01() -> None:
+    cases = [
+        (
+            'How about community-owned cooperatives? The 3rd economic sector, '
+            'cooperative sector, is the next viable option when the state and '
+            'private sectors have not yielded necessary results.'
+        ),
+        (
+            'An old fashion way but extremely efficient to control the power of '
+            'the very rich is creating cooperatives. A cooperative to compete '
+            'with Silicon Valley.'
+        ),
+        (
+            "Fish waste to wealth: Gorrekunta women's cooperative to get State "
+            'support for organic fertiliser production.'
+        ),
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text
+        assert result.reason == 'strong_positive', text
+
+    womens_card = match_post(
+        'Via: Antonie.ai #SoilHealth #Agriculture',
+        alt_text=(
+            "Fish waste to wealth: Gorrekunta women's cooperative to get State "
+            'support for organic fertiliser production.'
+        ),
+    )
+    assert womens_card.matched is True
+    assert womens_card.reason == 'strong_positive'
+
+    round_up = match_post(
+        'At the Portland Food Co-op, members choose which Maine non-profit '
+        'benefits from the Register Round-Up program. In November, it was '
+        "Maine Immigrants' Rights Coalition. Read on for ways other areas in "
+        'Maine are helping non-profits, from matching donations to gift cards '
+        'at Hannafords.'
+    )
+    assert round_up.matched is False
+    assert round_up.reason == 'hard_negative'
+
+    stocking = match_post('i stocked nut butters at the park slope food co-op')
+    assert stocking.matched is True
+    buying_club = match_post('The buying club meets at the food co-op on Thursday.')
+    assert buying_club.matched is True
+    assert buying_club.reason == 'strong_positive'
+
+    drops = [
+        'The community-owned cooperative housing lottery closed Friday.',
+        'The community-owned cooperative board game ships Friday.',
+        'Designing the cooperative sector of the game took a year.',
+        'They are creating cooperatives for housing.',
+        'They are creating cooperatives for the board game.',
+        "The women's cooperative housing lottery closed Friday.",
+        "The women's cooperative board game ships Friday.",
+        "The women's cooperative breeding study is out.",
+        "The women's cooperative learning circle meets Tuesday.",
+        (
+            "La suppression de programmes d'énergie, déplore Solagro, "
+            'une coopérative de la transition.'
+        ),
+        'Northeast Nebraska telephone cooperative returns capital credits.',
+        'His cooperative plan is worker-owned housing. Vote NDP.',
+        'Member-made tech with co-op-provided tools!',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
 def test_extract_alt_text_clips_external_description() -> None:
     embed = {
         'external': {

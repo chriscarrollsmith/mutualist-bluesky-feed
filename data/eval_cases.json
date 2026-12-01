@@ -4537,5 +4537,51 @@
     "regression": true,
     "author_handle": "caseyagollan.com",
     "note": "Buying cinnamon at the food co-op, a grocery errand with no account of the cooperative."
+  },
+  {
+    "id": "fn-2026-12-01-community-owned-cooperatives",
+    "text": "How about community-owned cooperatives? The 3rd economic sector, cooperative sector, is the next viable option when the state and private sectors haven't yielded necessary results.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "mr303.bsky.social",
+    "note": "False negative 2026-12-01. Community-owned cooperatives named as the cooperative sector."
+  },
+  {
+    "id": "fn-2026-12-01-creating-cooperatives",
+    "text": "@gilduran.com \n\nI just finished reading your book. An old fashion way but extremely efficient to control the power of the very rich is creating cooperatives. A cooperative to compete with Silicon Valley. Japan & most western Europe overcame post world poverty & oligarchy creating thousands of coops",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "regression": true,
+    "author_handle": "mariaoconnor.bsky.social",
+    "note": "False negative 2026-12-01. Creating cooperatives to contest concentrated wealth."
+  },
+  {
+    "id": "fn-2026-12-01-womens-cooperative",
+    "text": "Via: Antonie.ai\n#SoilHealth #Agriculture #Biosecurity #Innovation #PestControl #Farming",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "antonie.eurosky.social",
+    "alt_text": "Fish waste to wealth: Gorrekunta women's cooperative to get State support for organic Fish waste to wealth: Gorrekunta women's cooperative to get State support for organic fertiliser production. In Short. Minister Vakiti Srihari",
+    "note": "False negative 2026-12-01. A women's cooperative producing organic fertiliser."
+  },
+  {
+    "id": "fp-2026-12-01-register-round-up",
+    "text": "At the Portland Food Co-op, members choose which Maine non-profit benefits from the Register Round-Up program. In November, it was Maine Immigrants' Rights Coalition. \n\nRead on for ways other areas in Maine are helping non-profits, from matching donations to gift cards at Hannafords.\n\n#MainersHelp",
+    "expected": false,
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "pinetreeactivism.org",
+    "alt_text": "It costs less than a buck. But Maine nonprofits say ‘rounding up’ makes a big difference\nhttps://www.mainepublic.org/business-and-economy/2026-11-30/it-costs-less-than-a-buck-but-maine-nonprofits-say-rounding-up-makes-a-big-difference",
+    "note": "False positive 2026-12-01. A food co-op checkout charity round-up, not the cooperative."
   }
 ]
