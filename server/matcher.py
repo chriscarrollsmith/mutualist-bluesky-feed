@@ -427,6 +427,17 @@ _STRONG_POSITIVE = re.compile(
         (?!\s+(?:di\s+)?(?:gioco|giochi|games?|abitazion[ei])\b)
       | co-?op\s+radios?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | community[\s-]owned\s+cooperatives?\b
+        (?!\s+(?:housing|apartments?|(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+sector\b
+        (?!\s+of\s+(?:the\s+)?(?:games?|gaming)\b)
+      | creating\s+cooperatives\b
+        (?!\s+
+          (?:for\s+(?:\w+\s+){0,3})?
+          (?:housing|(?:board\s+)?games?|mode|gameplay)\b
+        )
+      | women'?s\s+cooperatives?\b
+        (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay|breeding|learning)\b)
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -630,6 +641,7 @@ _INSTITUTION_CUE = re.compile(
 # at the food co-op is the same errand. A chamber
 # anniversary feature that calls a store a local business and community
 # cooperative is an ad for the shop. A matching-gift drive is a pledge.
+# A register round-up is checkout charity, not the cooperative.
 # Mondragon the federation is not a given name followed by Mondragon.
 # A fuel-price board that names a community cooperative is a rate notice.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
@@ -670,6 +682,7 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | co-?(?:operatives?|ops?)\b.{0,240}cheapest\s+(?:diesel|petrol|unleaded)\b
       | \b\d+(?:\.\d+)?p/l\b.{0,200}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,200}\b\d+(?:\.\d+)?p/l\b
+      | \bregister\s+round[\s-]?ups?\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -724,6 +737,7 @@ _HARD_NEGATIVE = re.compile(
       | co-?(?:operatives?|ops?)\b.{0,240}cheapest\s+(?:diesel|petrol|unleaded)\b
       | \b\d+(?:\.\d+)?p/l\b.{0,200}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,200}\b\d+(?:\.\d+)?p/l\b
+      | \bregister\s+round[\s-]?ups?\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
