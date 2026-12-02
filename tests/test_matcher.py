@@ -2195,6 +2195,57 @@ def test_cooperative_forms_missed_on_2026_12_01() -> None:
         assert result.matched is False, text
 
 
+def test_cooperative_forms_missed_on_2026_12_02() -> None:
+    cases = [
+        (
+            'Two-hour countdown to Bruce Triggs taking over CFRO Co-Op Community '
+            'Radio for an entire 24 continuous hours, celebrating the highly '
+            'improbable 20th anniversary of Accordion Noir radio.'
+        ),
+        (
+            'finally got my artist page set up on subvert.fm/okayfine\n\n'
+            'happy to be a member of this co-op'
+        ),
+        'Happy to be a member of this co-op. The page is on subvert.fm.',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    hangout = match_post(
+        'Had to get up ass early to take the car in for what will hopefully be '
+        'a nice cheap inspection and oil change, and am now chilling at the '
+        'local worker’s co-op coffee shop, where Joan Baez just came on the radio.'
+    )
+    assert hangout.matched is False
+    assert hangout.reason == 'hard_negative'
+
+    coffee = match_post('The coffee shop is a co-op now, and everyone is growing their own food.')
+    assert coffee.matched is True  # // pragma: allowlist secret
+    assert coffee.reason == 'strong_positive'
+    roasting = match_post(
+        "The local worker's co-op coffee shop opened a roasting program for its members."
+    )
+    assert roasting.matched is True  # // pragma: allowlist secret
+    assert roasting.reason == 'strong_positive'
+    radio = match_post('I love my co-op radio. We own it.')
+    assert radio.matched is True  # // pragma: allowlist secret
+    assert radio.reason == 'strong_positive'
+    joined = match_post('Not a member? Join the co-op at subvert.fm')
+    assert joined.matched is True  # // pragma: allowlist secret
+    assert joined.reason == 'strong_positive'
+
+    drops = [
+        'Play the co-op radio game on Friday.',
+        'Play the co-op community radio game on Friday.',
+        'happy to be a member of this co-op campaign on the game server',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
 def test_extract_alt_text_clips_external_description() -> None:
     embed = {
         'external': {
