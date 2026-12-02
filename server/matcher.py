@@ -347,6 +347,8 @@ _STRONG_POSITIVE = re.compile(
       | coop[eé]rative\s+[aà]\s+but\s+non[\s-]?lucratif\b
       | cooperative\s+publishing\b(?!\s+(?:game|games|board|mode)\b)
       | join\s+the\s+co-?op\s+at\s+subvert\.fm\b
+      | subvert\.fm\b.{0,240}\bmember\s+of\s+(?:this\s+)?co-?ops?\b
+      | \bmember\s+of\s+(?:this\s+)?co-?ops?\b.{0,240}subvert\.fm\b
       | ace\s+hardware\s+cooperatives?\b
       | workshop\s+cooperatives?\b
         (?!\s+(?:game|games|board|mode|gameplay|agreement)\b)
@@ -425,7 +427,7 @@ _STRONG_POSITIVE = re.compile(
       | produttori\b.{0,80}\battraverso\b.{0,40}\bcooperative\b
       | cooperative\s+marchigiane\b
         (?!\s+(?:di\s+)?(?:gioco|giochi|games?|abitazion[ei])\b)
-      | co-?op\s+radios?\b
+      | co-?op\s+(?:community\s+)?radios?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | community[\s-]owned\s+cooperatives?\b
         (?!\s+(?:housing|apartments?|(?:board\s+)?games?|mode|gameplay)\b)
@@ -638,7 +640,8 @@ _INSTITUTION_CUE = re.compile(
 # words is not rescued by an in-scope link card. Seeing someone check out
 # at a food co-op is a sighting, not the cooperative. Going to a food co-op
 # and buying groceries is a diary errand, not the cooperative. Buying an item
-# at the food co-op is the same errand. A chamber
+# at the food co-op is the same errand. Chilling at a co-op coffee shop is
+# the same kind of diary. A chamber
 # anniversary feature that calls a store a local business and community
 # cooperative is an ad for the shop. A matching-gift drive is a pledge.
 # A register round-up is checkout charity, not the cooperative.
@@ -677,6 +680,8 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | \bwent\s+to\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b.{0,80}\b(?:got|bought)\s+a\b
       | \bbuying\s+(?:(?:a|an|some|the|my)\s+)?\w+\s+at\s+the\s+
         food\s+co[\s-]?(?:operatives?|ops?)\b
+      | \bchilling\s+at\s+the\b.{0,80}
+        \bco[\s-]?(?:operatives?|ops?)\s+coffee\s+shops?\b
       | local\s+business\s+and\s+community\s+co-?operatives?\b
       | cheapest\s+(?:diesel|petrol|unleaded)\b.{0,240}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,240}cheapest\s+(?:diesel|petrol|unleaded)\b
@@ -732,6 +737,8 @@ _HARD_NEGATIVE = re.compile(
       | \bwent\s+to\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b.{0,80}\b(?:got|bought)\s+a\b
       | \bbuying\s+(?:(?:a|an|some|the|my)\s+)?\w+\s+at\s+the\s+
         food\s+co[\s-]?(?:operatives?|ops?)\b
+      | \bchilling\s+at\s+the\b.{0,80}
+        \bco[\s-]?(?:operatives?|ops?)\s+coffee\s+shops?\b
       | local\s+business\s+and\s+community\s+co-?operatives?\b
       | cheapest\s+(?:diesel|petrol|unleaded)\b.{0,240}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,240}cheapest\s+(?:diesel|petrol|unleaded)\b
