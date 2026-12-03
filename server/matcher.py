@@ -360,6 +360,13 @@ _STRONG_POSITIVE = re.compile(
       | processing\s+co-?ops?\b(?!\s+(?:game|games|mode|gameplay)\b)
       | neighborhood\s+farm\s+co-?ops?\b
       | cooperative\s+news\s+outlets?\b
+      | cooperative\s+news\s+organi[sz]ations?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+music\s+platforms?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bnew\s+(?!games?\b|school\b|engineering\b|internship\b|electric\b|utility\b|rural\b)
+        [\w'’-]+\s+co-?ops?\s+opened\b
+        (?!\s+(?:a\s+)?(?:new\s+)?(?:(?:board\s+)?games?|mode|gameplay|server|beta)\b)
       | coop[eé]rative\s+radiophonique\b
       | coop[eé]rative\s+laiti[eè]res?\b
       | mod[eè]le\s+de\s+la\s+coop[eé]rative\b

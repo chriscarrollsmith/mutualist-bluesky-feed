@@ -4611,5 +4611,44 @@
     "split": "holdout",
     "author_handle": "fohkelly.com",
     "expected": true, "note": "False negative 2026-12-02. A new member of the Subvert musician co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-03-cooperative-news-organization",
+    "text": "Check out the new podcast episode about how Pittsburgh Post-Gazette strikers founded @pittsburghprogress.bsky.social, a cooperative news organization, owned and democratically run by its workers and members!",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "cwaunion.bsky.social",
+    "expected": true, "note": "False negative 2026-12-03. A worker-owned cooperative news organization. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-03-cooperative-music-platform",
+    "text": "Okay Bluesky, you hate AI and tech lords, so let's do something about it.\n\n@subvert.fm is a COOPERATIVE music platform that works like bandcamp and passes on 100% of the sale price of music to musicians.\n\nGo check it out and buy some music.\nwww.subvert.fm",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "mattliepaehlke.bsky.social",
+    "alt_text": "Subvert - The Collectively Owned Music Marketplace",
+    "expected": true, "note": "False negative 2026-12-03. Subvert, a cooperative music platform that pays musicians the sale price. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-03-issatik-coop-opened",
+    "text": "www.cbc.ca/news/canada/...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "sylviagreier.bsky.social",
+    "alt_text": "Whale Cove, Nunavut, welcomes new grocery store 2 years after the last one burned down | CBC News The new Issatik Co-op opened on Friday in Whale Cove, Nunavut, to applause and cheers from community members of all ages.",
+    "expected": true, "note": "False negative 2026-12-03. The new Issatik Co-op grocery opened in Whale Cove. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-03-hypothetical-repair-cafe",
+    "text": "In the Novel Universe Model, participation can reveal abilities a task list misses. At a repair café, the person who greets visitors might also know how to fix the lamp. How do you make room for that without making everyone start from scratch?",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "author_handle": "noveluniversecult.org",
+    "note": "False positive 2026-12-03. A hypothetical repair cafe illustrating another model, not the practice."
   }
 ]

@@ -2246,6 +2246,58 @@ def test_cooperative_forms_missed_on_2026_12_02() -> None:
         assert result.matched is False, text
 
 
+def test_cooperative_forms_missed_on_2026_12_03() -> None:
+    cases = [
+        (
+            'Check out the new podcast episode about how Pittsburgh Post-Gazette '
+            'strikers founded a cooperative news organization, owned and '
+            'democratically run by its workers and members!'
+        ),
+        (
+            '@subvert.fm is a COOPERATIVE music platform that works like bandcamp '
+            'and passes on 100% of the sale price of music to musicians.'
+        ),
+        'The new Issatik Co-op opened on Friday in Whale Cove, Nunavut, to applause.',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    card = match_post(
+        'www.cbc.ca/news/canada/...',
+        alt_text=(
+            'Whale Cove, Nunavut, welcomes new grocery store 2 years after the last '
+            'one burned down. The new Issatik Co-op opened on Friday in Whale Cove.'
+        ),
+    )
+    assert card.matched is True  # // pragma: allowlist secret
+    assert card.reason == 'strong_positive'
+
+    digital = match_post('Resonate is a cooperative digital music platform.')
+    assert digital.matched is True  # // pragma: allowlist secret
+    assert digital.reason == 'strong_positive'
+
+    drops = [
+        'The cooperative news organization game ships Friday.',
+        'The cooperative music platform game ships Friday.',
+        'The new engineering co-op opened fall placements.',
+        'The new school co-op opened tryouts Friday.',
+        'The new electric co-op opened a rate case.',
+        'The new Issatik Co-op opened a new game server.',
+        'Downed too many egg rolls from Seward Co-op hot bar tonight.',
+        'Anyone want to do an author Co-op and buy Ingram?',
+        (
+            'In the Novel Universe Model, participation can reveal abilities a task '
+            'list misses. At a repair café, the person who greets visitors might '
+            'also know how to fix the lamp.'
+        ),
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
 def test_extract_alt_text_clips_external_description() -> None:
     embed = {
         'external': {
