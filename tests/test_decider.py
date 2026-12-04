@@ -40,7 +40,7 @@ def test_prompt_excludes_biological_mutualism() -> None:
 
 def test_prompt_rejects_commercial_peoples_bank_earnings() -> None:
     keep = _KEEP_QUESTION['keep']
-    assert PROMPT_VERSION == 'institution-keep-v8'
+    assert PROMPT_VERSION == 'institution-keep-v9'
     instructions = keep['instructions'].lower()
     false_criteria = keep['criteria']['false'].lower()
     assert "people's bank" in instructions
@@ -56,7 +56,7 @@ def test_prompt_rejects_commercial_peoples_bank_earnings() -> None:
 
 def test_prompt_keeps_member_dues_against_ad_platforms() -> None:
     keep = _KEEP_QUESTION['keep']
-    assert PROMPT_VERSION == 'institution-keep-v8'
+    assert PROMPT_VERSION == 'institution-keep-v9'
     true_criteria = keep['criteria']['true'].lower()
     assert 'member dues fund the service' in true_criteria
     assert 'ad-funded platform' in true_criteria
@@ -64,7 +64,7 @@ def test_prompt_keeps_member_dues_against_ad_platforms() -> None:
 
 def test_prompt_rejects_share_offers_and_land_trust_name_drops() -> None:
     keep = _KEEP_QUESTION['keep']
-    assert PROMPT_VERSION == 'institution-keep-v8'
+    assert PROMPT_VERSION == 'institution-keep-v9'
     instructions = keep['instructions'].lower()
     false_criteria = keep['criteria']['false'].lower()
     assert 'share offer is out of scope' in instructions
@@ -74,9 +74,22 @@ def test_prompt_rejects_share_offers_and_land_trust_name_drops() -> None:
     assert 'bipartisan building reform' in false_criteria
 
 
+def test_prompt_rejects_wildlife_captions_and_coop_gags() -> None:
+    keep = _KEEP_QUESTION['keep']
+    assert PROMPT_VERSION == 'institution-keep-v9'
+    instructions = keep['instructions'].lower()
+    false_criteria = keep['criteria']['false'].lower()
+    assert 'interspecies' in instructions
+    assert 'trail camera' in instructions
+    assert 'punchline' in instructions
+    assert 'cooperative as the gag' in instructions
+    assert 'interspecies cooperation' in false_criteria
+    assert 'cooperative as the gag' in false_criteria
+
+
 def test_prompt_rejects_social_club_invites() -> None:
     keep = _KEEP_QUESTION['keep']
-    assert PROMPT_VERSION == 'institution-keep-v8'
+    assert PROMPT_VERSION == 'institution-keep-v9'
     assert 'fandom, roleplay, and adult social-club invites' in keep['instructions'].lower()
     assert 'vrchat' in keep['criteria']['false'].lower()
     assert 'roleplay packs' in keep['criteria']['false'].lower()
@@ -251,6 +264,7 @@ def test_spirit_questions_name_the_explainer_path() -> None:
     spirit = _SPIRIT_QUESTIONS['spirit']
     assert 'personal diary' in spirit['instructions']
     assert 'hypothetical repair cafe' in spirit['instructions']
+    assert 'tool library' in spirit['instructions']
     assert 'errand list' in spirit['instructions']
     assert 'hypothetical example of another model' in spirit['criteria']['false']
     assert 'street charity' in spirit['criteria']['false']

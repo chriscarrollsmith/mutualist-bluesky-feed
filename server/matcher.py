@@ -329,7 +329,16 @@ _STRONG_POSITIVE = re.compile(
       | co-?operative\s+global\s+music\b
       | cooperative\s+\#?filmfestivals?\b
       | \bcooperative\s+of\b(?:\s+[\w,]+){0,8}\s+
-        (?:photographers?|writers?|artists?|editors?|journalists?)\b
+        (?:photographers?|writers?|artists?|editors?|journalists?|musicians?)\b
+      | \bco-?ops?\s+of\b(?:\s+[\w,]+){0,8}\s+
+        (?:photographers?|writers?|artists?|editors?|journalists?|musicians?)\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | buying\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | resident-owned\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay|apartments?|listings?)\b)
+      | coop[eé]ratives?\b.{0,180}\b(?:bl[eé]\s+tendre|boulangeries|boulang[eè]re)\b
+      | \b(?:bl[eé]\s+tendre|boulangeries|boulang[eè]re)\b.{0,180}\bcoop[eé]ratives?\b
       | coop[eé]rative\s+maritime\b
       | coop[eé]rative\s+d['’]activit[eé]\s+et\s+d['’]emploi\b
       | renewable\s+energy\s+cooperatives?\b
@@ -654,6 +663,8 @@ _INSTITUTION_CUE = re.compile(
 # A register round-up is checkout charity, not the cooperative.
 # Mondragon the federation is not a given name followed by Mondragon.
 # A fuel-price board that names a community cooperative is a rate notice.
+# A Kropotkin title on wildlife or interspecies cooperation is biology.
+# A comic punchline about a co-op Hooters is not a cooperative.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
@@ -694,6 +705,9 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | co-?(?:operatives?|ops?)\b.{0,240}cheapest\s+(?:diesel|petrol|unleaded)\b
       | \b\d+(?:\.\d+)?p/l\b.{0,200}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,200}\b\d+(?:\.\d+)?p/l\b
+      | interspecies\s+cooperation\b
+      | fascinating\s+bit\s+of\s+biology\b
+      | co-?ops?\s+hooters\b
       | \bregister\s+round[\s-]?ups?\b
     )
     """,
@@ -751,6 +765,9 @@ _HARD_NEGATIVE = re.compile(
       | co-?(?:operatives?|ops?)\b.{0,240}cheapest\s+(?:diesel|petrol|unleaded)\b
       | \b\d+(?:\.\d+)?p/l\b.{0,200}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,200}\b\d+(?:\.\d+)?p/l\b
+      | interspecies\s+cooperation\b
+      | fascinating\s+bit\s+of\s+biology\b
+      | co-?ops?\s+hooters\b
       | \bregister\s+round[\s-]?ups?\b
     )
     """,

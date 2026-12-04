@@ -31,7 +31,7 @@ DEFAULT_API_URL = 'https://openrouter.ai/api/alpha/decisions'
 DEFAULT_KEEP_MIN = 0.5
 DEFAULT_TIMEOUT_S = 8.0
 DEFAULT_MAX_TEXT_CHARS = 2000
-PROMPT_VERSION = 'institution-keep-v8'
+PROMPT_VERSION = 'institution-keep-v9'
 SPIRIT_PROMPT_VERSION = 'spirit-account-v2'
 SPIRIT_MIN = 0.58
 VOICE_MIN = 0.70
@@ -60,6 +60,10 @@ _KEEP_QUESTION: dict[str, Any] = {
             'when the post is about communes or assemblies; democratic confederalism '
             "when the post is about councils, cooperatives, or women's institutions. "
             'Contract and assembly both belong. ' + BIOLOGICAL_EXCLUSION + ' is out of scope. '
+            'A title that only captions wildlife, a trail camera, or interspecies '
+            'cooperation stays out of scope. '
+            'A joke, comic, or punchline that only names a cooperative as the gag is '
+            'out of scope. '
             'Fandom, roleplay, and adult social-club invites are out of scope even '
             'when they name an in-scope ideology. '
             'Engels-style calls to socialize all housing are out of scope, including '
@@ -101,7 +105,9 @@ _KEEP_QUESTION: dict[str, Any] = {
                 'union cheerleading with no durable institution, insurrection, '
                 'armed-struggle footage, martyrdom, party war communiqués, '
                 + BIOLOGICAL_EXCLUSION
-                + ', hate, or offensive use of violence.'
+                + ', a wildlife caption or interspecies cooperation, a joke or comic '
+                'that only names a cooperative as the gag, hate, or offensive use of '
+                'violence.'
             ),
         },
     }

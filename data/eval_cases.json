@@ -4650,5 +4650,74 @@
     "split": "dev",
     "author_handle": "noveluniversecult.org",
     "note": "False positive 2026-12-03. A hypothetical repair cafe illustrating another model, not the practice."
+  },
+  {
+    "id": "fp-2026-12-04-interspecies-kropotkin",
+    "text": "\"Mutual Aid As A Factor Of Evolution', Kropotkin (1902)",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "popeguilty.bsky.social",
+    "alt_text": "A coyote & badger pair were captured on a trailcam. Look, I would absolutely watch a movie about these two, but there's also a fascinating bit of biology here. Interspecies cooperation is well established between these two species.",
+    "expected": false,
+    "note": "False positive 2026-12-04. A Kropotkin title captions a coyote and badger trail camera. Biological mutualism. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-04-coop-hooters",
+    "text": "Hey man, I know you had a rough week. Let’s go to the worker-owned co-op Hooters",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "holdout",
+    "author_handle": "alexjaffe.bsky.social",
+    "expected": false,
+    "note": "False positive 2026-12-04. A comic punchline names a worker-owned co-op Hooters. No cooperative."
+  },
+  {
+    "id": "fp-2026-12-04-hypothetical-tool-library",
+    "text": "In the Novel Universe Model, Love is participation and Power changes what people can do. At a tool library, neighbors lending tools is participation. A one-week loan limit can keep a drill available to more people. The rule doesn’t replace cooperation; it can help it work.",
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "author_handle": "noveluniversecult.org",
+    "expected": false,
+    "note": "False positive 2026-12-04. A hypothetical tool library illustrating another model, not the practice."
+  },
+  {
+    "id": "fn-2026-12-04-buying-cooperative",
+    "text": "Pho restaurant owners formed a powerful buying cooperative to beat heavy tariffs. Group purchasing saved hundreds of shops from closing and kept menu prices low.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "alianhunter001.bsky.social",
+    "expected": true, "note": "False negative 2026-12-04. Restaurant owners formed a buying cooperative for group purchasing. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-04-musician-coop",
+    "text": "bonkknobrecords.bandcamp.com",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "squirreltech.bsky.social",
+    "alt_text": "Bonk Knob Records A co-op of musicians and artists making and releasing music which may or may not be BonkWave.",
+    "expected": true, "note": "False negative 2026-12-04. A co-op of musicians and artists releasing music. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-04-resident-owned-coop",
+    "text": "Nearly 300 residents of a Colorado mobile home park organized and bought the land under their homes for $23M. Now it's a resident-owned co-op, per Aspen Journalism. \"Nobody can take this away from us.\"",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "unruledmasses.bsky.social",
+    "expected": true, "note": "False negative 2026-12-04. Residents bought the land under their homes and formed a resident-owned co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-04-arterris-wheat",
+    "text": "La coopérative ARTERRIS écoule l’équivalent de 4000 tonnes de blé tendre dans les 157 boulangeries et magasins affiliés à La Panetière, réseau dont elle détient une participation majoritaire, après un détour par ses meuneries.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "chouetteagile.bsky.social",
+    "alt_text": "La coopérative Arterris se fait toujours plus boulangère. La coopérative occitane écoule l’équivalent de 4000 tonnes de blé tendre dans les 157 boulangeries.",
+    "expected": true, "note": "False negative 2026-12-04. An agricultural cooperative mills wheat for its bakeries. // pragma: allowlist secret"
   }
 ]
