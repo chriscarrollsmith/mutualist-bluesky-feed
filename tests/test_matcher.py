@@ -2287,11 +2287,87 @@ def test_cooperative_forms_missed_on_2026_12_03() -> None:
         'The new Issatik Co-op opened a new game server.',
         'Downed too many egg rolls from Seward Co-op hot bar tonight.',
         'Anyone want to do an author Co-op and buy Ingram?',
+        'Play the co-op of musicians board game.',
+        'The buying cooperative board game ships Friday.',
+        'The resident-owned co-op game is on sale.',
+        'A Park Slope one-bedroom co-op is listed for $626,000.',
         (
             'In the Novel Universe Model, participation can reveal abilities a task '
             'list misses. At a repair café, the person who greets visitors might '
             'also know how to fix the lamp.'
         ),
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_04() -> None:
+    cases = [
+        (
+            'Pho restaurant owners formed a powerful buying cooperative to beat '
+            'heavy tariffs. Group purchasing saved hundreds of shops from closing.'
+        ),
+        (
+            'Nearly 300 residents of a Colorado mobile home park organized and bought '
+            "the land under their homes. Now it's a resident-owned co-op."
+        ),
+        (
+            'La coopérative ARTERRIS écoule l’équivalent de 4000 tonnes de blé tendre '
+            'dans les 157 boulangeries et magasins affiliés à La Panetière.'
+        ),
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    musicians = match_post(
+        'bonkknobrecords.bandcamp.com',
+        alt_text=(
+            'Bonk Knob Records. A co-op of musicians and artists making and releasing music.'
+        ),
+    )
+    assert musicians.matched is True  # // pragma: allowlist secret
+    assert musicians.reason == 'strong_positive'
+
+    bakery = match_post(
+        'La coopérative occitane grandit.',
+        alt_text='La coopérative Arterris se fait toujours plus boulangère.',
+    )
+    assert bakery.matched is True  # // pragma: allowlist secret
+    assert bakery.reason == 'strong_positive'
+
+    biology = match_post(
+        '"Mutual Aid As A Factor Of Evolution\', Kropotkin (1902)',
+        alt_text=(
+            'A coyote and badger pair on a trail camera. There is a fascinating '
+            'bit of biology here. Interspecies cooperation is well established '
+            'between these two species.'
+        ),
+    )
+    assert biology.matched is False
+    assert biology.reason == 'hard_negative'
+
+    gag = match_post(
+        'Hey man, I know you had a rough week. Let’s go to the worker-owned co-op Hooters'
+    )
+    assert gag.matched is False
+    assert gag.reason == 'hard_negative'
+
+    metaphor = match_post(
+        'In the Novel Universe Model, Love is participation. At a tool library, '
+        'neighbors lending tools is participation. A one-week loan limit can keep '
+        'a drill available to more people.'
+    )
+    assert metaphor.matched is False
+
+    drops = [
+        'Play the co-op of musicians board game tonight.',
+        'Back the buying cooperative board game.',
+        'The resident-owned co-op apartment is listed for $626,000.',
+        'The rural electric co-op is raising the kilowatt rate this winter.',
+        'Housing cooperatives are ready to deliver affordable homes.',
     ]
     for text in drops:
         result = match_post(text)
