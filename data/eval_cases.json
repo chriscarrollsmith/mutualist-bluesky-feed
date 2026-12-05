@@ -4719,5 +4719,53 @@
     "author_handle": "chouetteagile.bsky.social",
     "alt_text": "La coopérative Arterris se fait toujours plus boulangère. La coopérative occitane écoule l’équivalent de 4000 tonnes de blé tendre dans les 157 boulangeries.",
     "expected": true, "note": "False negative 2026-12-04. An agricultural cooperative mills wheat for its bakeries. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-05-coop-governance",
+    "text": "How to Design Your Co-op's Governance (a webinar by Cooperative Fund of the Northeast)\n#Coops #Cooperatives #Governance",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "geocollective.bsky.social",
+    "alt_text": "Govern Your Co-op | June 2026 | CFNE Co-op Curious Mini-Course YouTube video by Cooperative Fund of the Northeast",
+    "expected": true, "note": "False negative 2026-12-05. A webinar on designing a co-op's governance, from Cooperative Fund of the Northeast. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-05-cooperative-enterprises",
+    "text": "Our mission is to make the right finance available, at the right time, for #Cooperative enterprises in the UK",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "coopfinance.bsky.social",
+    "expected": true, "note": "False negative 2026-12-05. A lender whose mission is finance for cooperative enterprises. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-05-union-cooperatives-council",
+    "text": "Unions and cooperatives are part of one big movement but we don’t always know it. That’s why Research|Action has been working with the Union Cooperatives Council and other groups over the past few years to help educate the labor movement and cooperative world about how we can work better together.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "self-management.bsky.social",
+    "expected": true, "note": "False negative 2026-12-05. The Union Cooperatives Council links unions with the cooperative world. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-05-worker-consumer-coop",
+    "text": "The fact that one person owns Itchio and that it's not collectively owned by the community is a tragedy. Just spitballing here, but what I think we may need is a decentralized, federated, FOSS platform for games distribution that is governed as a worker/consumer/union-hybrid co-op.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "sirkidd2003.bsky.social",
+    "expected": true, "note": "False negative 2026-12-05. A proposal for a platform governed as a worker/consumer co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-05-give-monthly-matched",
+    "text": "Where your gift goes: $25 Welcome a New Driver-Owner · $50 Keep Rides Accessible · $75 Spread the Word · $100 Invest in Driver Ownership. Give monthly, matched through Dec. 8: https://www.coloradogives.org/story/Drivers-Cooperative-Colorado",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "coloradodrivers.bsky.social",
+    "alt_text": "Drivers Cooperative Colorado graphic: Where your gift goes. $75, Spread the Word: programs that help drivers build skills, join governance and grow as worker-owner",
+    "expected": false,
+    "note": "Pledge drive 2026-12-05. Give monthly, matched, kept on the regex floor only because the card says worker-owner."
   }
 ]
