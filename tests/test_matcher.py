@@ -2374,6 +2374,57 @@ def test_cooperative_forms_missed_on_2026_12_04() -> None:
         assert result.matched is False, text
 
 
+def test_cooperative_forms_missed_on_2026_12_05() -> None:
+    cases = [
+        ("How to Design Your Co-op's Governance (a webinar by Cooperative Fund of the Northeast)"),
+        (
+            'Our mission is to make the right finance available, at the right '
+            'time, for Cooperative enterprises in the UK.'
+        ),
+        (
+            'Unions and cooperatives are part of one big movement. Research|Action '
+            'has been working with the Union Cooperatives Council to help the '
+            'cooperative world work together.'
+        ),
+        (
+            'What we may need is a federated platform for games distribution that '
+            'is governed as a worker/consumer/union-hybrid co-op.'
+        ),
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    pledge = match_post(
+        'Where your gift goes: $100 Invest in Driver Ownership. '
+        'Give monthly, matched through Dec. 8. Grow as a worker-owner.'
+    )
+    assert pledge.matched is False
+    assert pledge.reason == 'hard_negative'
+
+    owner = match_post(
+        'Jean Pham, a worker-owner of Underpainting Collective, a cooperative school of fine art.'
+    )
+    assert owner.matched is True  # // pragma: allowlist secret
+    assert owner.reason == 'strong_positive'
+
+    drops = [
+        "The co-op's governance board game ships Friday.",
+        'The cooperative enterprises game ships Friday.',
+        'Play the worker/consumer co-op game tonight.',
+        (
+            'The country’s largest supermarket offers a plan for a competitive, '
+            'cooperative enterprise.'
+        ),
+        'The rural electric co-op is raising the kilowatt rate this winter.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
 def test_extract_alt_text_clips_external_description() -> None:
     embed = {
         'external': {

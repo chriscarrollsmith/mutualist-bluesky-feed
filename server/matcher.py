@@ -456,6 +456,13 @@ _STRONG_POSITIVE = re.compile(
         )
       | women'?s\s+cooperatives?\b
         (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay|breeding|learning)\b)
+      | co-?ops?(?:['’]s)?\s+governance\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+enterprises\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | union\s+cooperatives\s+council\b
+      | worker/consumer\b.{0,40}\bco-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -660,6 +667,7 @@ _INSTITUTION_CUE = re.compile(
 # the same kind of diary. A chamber
 # anniversary feature that calls a store a local business and community
 # cooperative is an ad for the shop. A matching-gift drive is a pledge.
+# "Give monthly, matched" is that pledge even when the post says worker-owner.
 # A register round-up is checkout charity, not the cooperative.
 # Mondragon the federation is not a given name followed by Mondragon.
 # A fuel-price board that names a community cooperative is a rate notice.
@@ -692,6 +700,7 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | \bshare\s+offers?\b
       | \bkickstarters?\b
       | monthly\s+gifts?\b.{0,40}\bmatch(?:ed|ing)?\b
+      | \bgive\s+monthly\b.{0,80}\bmatch(?:ed|ing)?\b
       | bipartisan.{0,200}community\s+land\s+trusts?
       | brought\s+up\s+community\s+land\s+trusts?
       | \bsaw\b.{0,60}\bchecking\s+out\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b
@@ -752,6 +761,7 @@ _HARD_NEGATIVE = re.compile(
       | \bshare\s+offers?\b
       | \bkickstarters?\b
       | monthly\s+gifts?\b.{0,40}\bmatch(?:ed|ing)?\b
+      | \bgive\s+monthly\b.{0,80}\bmatch(?:ed|ing)?\b
       | bipartisan.{0,200}community\s+land\s+trusts?
       | brought\s+up\s+community\s+land\s+trusts?
       | \bsaw\b.{0,60}\bchecking\s+out\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b
