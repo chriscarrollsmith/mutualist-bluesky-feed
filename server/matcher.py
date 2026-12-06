@@ -217,7 +217,8 @@ _STRONG_POSITIVE = re.compile(
       | cooperative\s+wholesale\s+society\b
       | loose\s+co-?op\b
       | form\s+a\s+co-?op\b(?!\s+(?:team|party|lobby|group|mode|game)\b)
-      | cooperative\s+movement\b
+      | cooperative\s+movements?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | cooperative\s+villages?\b
       | artists?\s+cooperatives?\b
       | computer\s+cooperatives?\b
@@ -329,7 +330,8 @@ _STRONG_POSITIVE = re.compile(
       | co-?operative\s+global\s+music\b
       | cooperative\s+\#?filmfestivals?\b
       | \bcooperative\s+of\b(?:\s+[\w,]+){0,8}\s+
-        (?:photographers?|writers?|artists?|editors?|journalists?|musicians?)\b
+        (?:photographers?|writers?|artists?|editors?|journalists?|musicians?|farmers?)\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | \bco-?ops?\s+of\b(?:\s+[\w,]+){0,8}\s+
         (?:photographers?|writers?|artists?|editors?|journalists?|musicians?)\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
@@ -463,6 +465,16 @@ _STRONG_POSITIVE = re.compile(
       | union\s+cooperatives\s+council\b
       | worker/consumer\b.{0,40}\bco-?ops?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | worker\s+or\s+consumer\s+cooperatives?\b
+        (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay|electric|utility)\b)
+      | all[\s-]women\s+cooperatives?\b
+        (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay|breeding|learning)\b)
+      | print\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | hosting\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | coop[eé]rative\s+bio\b
+        (?!\s+(?:jeu|jeux|games?|logement|cr[eé]dits?|habitations?)\b)
     )
     """,
     re.IGNORECASE | re.VERBOSE,

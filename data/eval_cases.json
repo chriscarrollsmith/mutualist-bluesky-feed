@@ -4767,5 +4767,61 @@
     "alt_text": "Drivers Cooperative Colorado graphic: Where your gift goes. $75, Spread the Word: programs that help drivers build skills, join governance and grow as worker-owner",
     "expected": false,
     "note": "Pledge drive 2026-12-05. Give monthly, matched, kept on the regex floor only because the card says worker-owner."
+  },
+  {
+    "id": "fn-2026-12-06-worker-or-consumer",
+    "text": "Beyond what the title says this is a starter resource (with blinks to lectures and who to contact for additional advice) to get involved in your community and how to form your own worker or consumer cooperative 🗽\n\nyoutu.be/uT7n_AT0JjI",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "mutantmagnet.bsky.social",
+    "alt_text": "Equity Hub: History of US Cooperative Movements YouTube video by CooperationWorks!",
+    "expected": true, "note": "False negative 2026-12-06. A starter resource on how to form a worker or consumer cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-06-all-women-cooperative",
+    "text": "Louise Kramer (Dec. 5, 1923-April 7, 2020) was an American artist who known for working in a wide range of media, from printmaking to drawing, sculpture, and site-specific installation. She was one of the founding members of the New York all-women cooperative, A.I.R. Gallery, in 1972. ~Wikipedia",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "tmmc.bsky.social",
+    "expected": true, "note": "False negative 2026-12-06. A founding member of the all-women cooperative A.I.R. Gallery. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-06-print-cooperative",
+    "text": "Vildnis Winter Market (for Zines, Prints and Art)\n\nThe punk bar Sorte René and the print cooperative Vildnis invite you to a cozy/rowdy winter market full of zines, books, posters, art objects and more.\n\nSaturday 5.12.26 & Sunday 6.12.26 - both days 12.00 -17.00. Åboulevard 50, 2200 Copenhagen",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "sebastian.social.itu.dk.ap.brid.gy",
+    "expected": true, "note": "False negative 2026-12-06. The print cooperative Vildnis invites people to its zine market. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-06-hosting-cooperative",
+    "text": "New in FindHost: Hostsharing. A German hosting cooperative, owned by its members. www.findhost.app/hostsharing/",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "franklaemmer.de",
+    "expected": true, "note": "False negative 2026-12-06. Hostsharing, a German hosting cooperative owned by its members. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-06-kokoo-farmers",
+    "text": "For the stocking, Divine Chocolate is co-owned by the cocoa farmers who grow its beans. The Kuapa Kokoo cooperative of more than 100,000 farmers in Ghana owns 44% of the company and receives a share of profits.\n\nOur 2026 Holiday Gift Guide has 25 more ideas like this at saygoodbuy.co/gift-guide",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "saygoodbuy.co",
+    "expected": true, "note": "False negative 2026-12-06. The Kuapa Kokoo cooperative of cocoa farmers owns part of Divine Chocolate. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-06-cooperative-bio",
+    "text": "Du champ à la cantine : en Île-de-France, une légumerie change la donne pour le bio local\nhttps://www.wedemain.fr/alimentation-durable/du-champ-a-la-cantine-en-ile-de-france-une-legumerie-change-la-donne-pour-le-bio-local-1163082",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "greenlulu.bsky.social",
+    "alt_text": "À Combs-la-Ville, en Seine-et-Marne, la Coopérative Bio d'Île-de-France transforme chaque année 800 tonnes de légumes pour approvisionner notamment la restauration collective.",
+    "expected": true, "note": "False negative 2026-12-06. Coopérative Bio d'Île-de-France processes vegetables for collective catering. // pragma: allowlist secret"
   }
 ]
