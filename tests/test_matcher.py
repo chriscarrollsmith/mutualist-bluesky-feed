@@ -2475,6 +2475,64 @@ def test_cooperative_forms_missed_on_2026_12_06() -> None:
         assert result.matched is False, text
 
 
+def test_cooperative_forms_missed_on_2026_12_07() -> None:
+    cases = [
+        (
+            'The Brass Strap is a worker-member cooperative working to open a '
+            'collectively-owned queer and lesbian bar.'
+        ),
+        'Danish cooperative launches ad-free social network Theta.',
+        (
+            'The Danish cooperative Os & Data has launched Theta, a social network '
+            'designed for groups and events without advertising.'
+        ),
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    solar = match_post(
+        'Why hasn’t every big roof got solar? People powered change.',
+        alt_text=(
+            'Big Solar Co-op is a not-for-profit, carbon-first and people-powered '
+            'organisation. We’re solarising commercial and community buildings.'
+        ),
+    )
+    assert solar.matched is True  # // pragma: allowlist secret
+    assert solar.reason == 'strong_positive'
+
+    shift = match_post('i stocked nut butters at the park slope food co-op')
+    assert shift.matched is True  # // pragma: allowlist secret
+    assert shift.reason == 'strong_positive'
+
+    workplace = match_post(
+        'Then I opened my own company and made it a cooperative nonprofit '
+        'where people who work here can just do the work.'
+    )
+    assert workplace.matched is True  # // pragma: allowlist secret
+    assert workplace.reason == 'strong_positive'
+
+    drops = [
+        "Had Mongolian bbq pork from the food co-op's hot bar, and man, is my tummy happy.",
+        (
+            'OCLC, Inc. is a US-based nonprofit cooperative organization that provides '
+            'shared technology services for its membership and the library.'
+        ),
+        'Do you know OCLC?',
+        'The worker-member cooperative board game ships Friday.',
+        'The worker-member co-op housing lottery opened.',
+        'The cooperative launches an ad-free social network game.',
+        'The solar co-op game is people-powered.',
+        'The solar co-op share offer opened Friday.',
+        'The rural electric co-op is raising the kilowatt rate this winter.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
 def test_extract_alt_text_clips_external_description() -> None:
     embed = {
         'external': {

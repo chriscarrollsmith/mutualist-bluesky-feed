@@ -475,6 +475,15 @@ _STRONG_POSITIVE = re.compile(
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | coop[eé]rative\s+bio\b
         (?!\s+(?:jeu|jeux|games?|logement|cr[eé]dits?|habitations?)\b)
+      | worker-members?\s+co(?:operatives?|[\s-]?ops?)\b
+        (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay|electric|utility)\b)
+      | co-?operatives?\b.{0,40}\bad-free\s+social\s+networks?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?operatives?\b.{0,80}\bhas\s+launched\b.{0,80}\bsocial\s+networks?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | solar\s+co-?ops?\b
+        (?!\s+(?:shares?|(?:board\s+)?games?|mode|gameplay)\b)
+        .{0,180}\b(?:solaris(?:e|ing|es)|people-powered)\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -675,8 +684,10 @@ _INSTITUTION_CUE = re.compile(
 # words is not rescued by an in-scope link card. Seeing someone check out
 # at a food co-op is a sighting, not the cooperative. Going to a food co-op
 # and buying groceries is a diary errand, not the cooperative. Buying an item
-# at the food co-op is the same errand. Chilling at a co-op coffee shop is
-# the same kind of diary. A chamber
+# at the food co-op is the same errand. Taking a meal from the food co-op hot
+# bar is the same errand. Chilling at a co-op coffee shop is the same kind of
+# diary. A library catalog consortium, including OCLC, is not a mutualist
+# institution. A chamber
 # anniversary feature that calls a store a local business and community
 # cooperative is an ad for the shop. A matching-gift drive is a pledge.
 # "Give monthly, matched" is that pledge even when the post says worker-owner.
@@ -730,6 +741,9 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | fascinating\s+bit\s+of\s+biology\b
       | co-?ops?\s+hooters\b
       | \bregister\s+round[\s-]?ups?\b
+      | \bfrom\s+the\s+food\s+co[\s-]?(?:operatives?|ops?)(?:['’]s)?\s+hot\s+bars?\b
+      | \boclc\b
+      | non-?profit\s+cooperative\s+organization\b.{0,240}\blibrar(?:y|ies)\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -791,6 +805,9 @@ _HARD_NEGATIVE = re.compile(
       | fascinating\s+bit\s+of\s+biology\b
       | co-?ops?\s+hooters\b
       | \bregister\s+round[\s-]?ups?\b
+      | \bfrom\s+the\s+food\s+co[\s-]?(?:operatives?|ops?)(?:['’]s)?\s+hot\s+bars?\b
+      | \boclc\b
+      | non-?profit\s+cooperative\s+organization\b.{0,240}\blibrar(?:y|ies)\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,

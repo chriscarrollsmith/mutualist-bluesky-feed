@@ -4823,5 +4823,55 @@
     "author_handle": "greenlulu.bsky.social",
     "alt_text": "À Combs-la-Ville, en Seine-et-Marne, la Coopérative Bio d'Île-de-France transforme chaque année 800 tonnes de légumes pour approvisionner notamment la restauration collective.",
     "expected": true, "note": "False negative 2026-12-06. Coopérative Bio d'Île-de-France processes vegetables for collective catering. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-07-food-coop-hot-bar",
+    "text": "Had Mongolian bbq pork from the food co-op's hot bar, and man, is my tummy happy.\n\nAlso had steamed broccoli and rice, don't worry.\n\n#yum",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "shaynel.bsky.social",
+    "expected": false,
+    "note": "False positive 2026-12-07. A meal from the food co-op hot bar is a diary errand."
+  },
+  {
+    "id": "fp-2026-12-07-oclc-library",
+    "text": "Do you know OCLC?\n\nOCLC, Inc. is a US-based nonprofit cooperative organization \"that provides shared technology services, original research, and community programs for its membership and the library...",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "holdout",
+    "author_handle": "mulheresciencia.bsky.social",
+    "expected": false,
+    "note": "False positive 2026-12-07. OCLC is a library catalog consortium, not a mutualist institution."
+  },
+  {
+    "id": "fn-2026-12-07-worker-member-cooperative",
+    "text": "meanwhile, the Brass Strap is still $20k from being able to open the only lesbian bar in Minneapolis",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "logicbutton.bsky.social",
+    "alt_text": "The Brass Strap is a worker-member cooperative working to open a collectively-owned queer and lesbian bar in Minneapolis by 2026.",
+    "expected": true, "note": "False negative 2026-12-07. A worker-member cooperative opening a collectively-owned bar. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-07-ad-free-social-network",
+    "text": "Danish cooperative launches ad-free social network Theta #denmark #socialmedia #technology",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "dailynorthern.com",
+    "alt_text": "The Danish cooperative Os & Data has launched Theta, a social network designed for groups and events without advertising or data harvesting.",
+    "expected": true, "note": "False negative 2026-12-07. A cooperative launched an ad-free social network. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-07-big-solar-coop",
+    "text": "Why hasn’t every big roof got solar?\n\nIn an energy and climate crisis, it just doesn’t make sense.\nPeople powered change",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "globalnet21.bsky.social",
+    "alt_text": "Big Solar Co-op is a not-for-profit, carbon-first and people-powered organisation. We’re solarising commercial and community buildings all over the UK.",
+    "expected": true, "note": "False negative 2026-12-07. Big Solar Co-op solarises community buildings. // pragma: allowlist secret"
   }
 ]
