@@ -484,6 +484,22 @@ _STRONG_POSITIVE = re.compile(
       | solar\s+co-?ops?\b
         (?!\s+(?:shares?|(?:board\s+)?games?|mode|gameplay)\b)
         .{0,180}\b(?:solaris(?:e|ing|es)|people-powered)\b
+      | tea\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?ops?\s+owned\s+by\s+(?:its|their)\s+
+        (?:writers|artists|workers|members|farmers|musicians|journalists|photographers|editors)\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?ops?\s+of\s+(?:about\s+)?[\d,]{3,}\s+farms?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | (?<!housing\s)(?<!student\s)(?<!electric\s)(?<!utility\s)
+        cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+        .{0,90}\bopened\b.{0,50}\bgrocery\s+stores?\b
+      | coop[eé]ratives?\s+«\s*
+        (?!\s*(?:jeu|jeux|games?|logements?|cr[eé]dits?|habitations?)\b)
+        [^»]{0,80}»
+      | coop[eé]ratives?\s+enercoop\b
+      | \benercoop\b.{0,200}\bcoop[eé]ratives?\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,

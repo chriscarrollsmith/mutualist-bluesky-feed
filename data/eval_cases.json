@@ -4873,5 +4873,61 @@
     "author_handle": "globalnet21.bsky.social",
     "alt_text": "Big Solar Co-op is a not-for-profit, carbon-first and people-powered organisation. We’re solarising commercial and community buildings all over the UK.",
     "expected": true, "note": "False negative 2026-12-07. Big Solar Co-op solarises community buildings. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-08-grocery-cooperative",
+    "text": "Bed-Stuy cooperative Brooklyn Supported Agriculture opened a public grocery store with sliding-scale pricing and local farmer and niche brand sourcing.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "portlandbriefly.bsky.social",
+    "expected": true, "note": "False negative 2026-12-08. A cooperative opened a public grocery with sliding-scale pricing. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-08-tea-cooperative",
+    "text": "ChungCheong Hanbang Flower Tea Cooperative Strengthens Joint Production and Sales, Prepares New Brand 'Sagyedam'",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "kazwan.bsky.social",
+    "expected": true, "note": "False negative 2026-12-08. A flower tea cooperative strengthening joint production among members. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-08-writer-owned-coop",
+    "text": "Yes Flaming Hydra is a pay site. It's a co-op owned by its writers and it's 3 bucks a month. Go subscribe!",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "stevelieberart.bsky.social",
+    "expected": true, "note": "False negative 2026-12-08. A publication that is a co-op owned by its writers. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-08-national-farm-coop",
+    "text": "Garelick Farms — the New England milk brand — is owned by dairy farmers. Not local ones, mostly: a national co-op of about 5,000 farms bought the brand and the Franklin, Massachusetts plant in 2020, when its corporate owner went bankrupt.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "cleartxt.bsky.social",
+    "expected": true, "note": "False negative 2026-12-08. A national co-op of about 5,000 farms owns a dairy brand. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-08-imaginations-fertiles",
+    "text": "[Radio] Au Mirail, ce tiers-lieu original fédère les énergies et aide les structures émergentes",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "tierslieux.bsky.social",
+    "alt_text": "La coopérative « Les Imaginations Fertiles » existe au Mirail, à Toulouse, depuis 2012. Elle permet l’accompagnement de projets d’entreprises, de projets associatifs notamment.",
+    "expected": true, "note": "False negative 2026-12-08. The named cooperative Les Imaginations Fertiles supports emerging projects. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-08-enercoop",
+    "text": "Les prix de marché de l’électricité pour l’hiver 2026-2027 sont donc particulièrement élevés car ils seront fixés par le prix du gaz qui flambe.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "brrrn.aeae.fr",
+    "alt_text": "Face à une hausse abrupte du marché, Enercoop protège ses client⋅es en ralentissant sa croissance commerciale. Même la coopérative Enercoop est impactée.",
+    "expected": true, "note": "False negative 2026-12-08. The cooperative Enercoop shields customers from a power-price spike. // pragma: allowlist secret"
   }
 ]

@@ -2533,6 +2533,56 @@ def test_cooperative_forms_missed_on_2026_12_07() -> None:
         assert result.matched is False, text
 
 
+def test_cooperative_forms_missed_on_2026_12_08() -> None:
+    cases = [
+        (
+            'Bed-Stuy cooperative Brooklyn Supported Agriculture opened a public '
+            'grocery store with sliding-scale pricing and local farmer sourcing.'
+        ),
+        (
+            'ChungCheong Hanbang Flower Tea Cooperative is strengthening joint '
+            'production and sales among its members.'
+        ),
+        "It's a co-op owned by its writers and it's 3 bucks a month.",
+        (
+            'A national co-op of about 5,000 farms bought the brand and the '
+            'Franklin, Massachusetts plant in 2020.'
+        ),
+        ('La coopérative « Les Imaginations Fertiles » existe au Mirail, à Toulouse, depuis 2012.'),
+        'Même la coopérative Enercoop est impactée et protège ses client·es.',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    enercoop = match_post(
+        "Les prix de marché de l'électricité sont particulièrement élevés.",
+        alt_text=(
+            'Face à une hausse abrupte du marché, Enercoop protège ses client·es. '
+            'Même la coopérative Enercoop est impactée.'
+        ),
+    )
+    assert enercoop.matched is True  # // pragma: allowlist secret
+    assert enercoop.reason == 'strong_positive'
+
+    drops = [
+        'The tea cooperative board game ships Friday.',
+        'The co-op owned by its writers board game ships Friday.',
+        'Play the co-op of about 5,000 farms game.',
+        'The cooperative board game opened a grocery store.',
+        'The housing cooperative opened a grocery store for residents.',
+        'La coopérative « jeu » sort vendredi.',
+        'La coopérative « logement social » ouvre vendredi.',
+        'Enercoop prices rose again this winter.',
+        'The rural electric co-op is raising the kilowatt rate this winter.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
 def test_extract_alt_text_clips_external_description() -> None:
     embed = {
         'external': {
