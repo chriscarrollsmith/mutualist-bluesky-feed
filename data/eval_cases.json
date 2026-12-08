@@ -4537,5 +4537,341 @@
     "regression": true,
     "author_handle": "caseyagollan.com",
     "note": "Buying cinnamon at the food co-op, a grocery errand with no account of the cooperative."
+  },
+  {
+    "id": "fn-2026-12-01-community-owned-cooperatives",
+    "text": "How about community-owned cooperatives? The 3rd economic sector, cooperative sector, is the next viable option when the state and private sectors haven't yielded necessary results.",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "mr303.bsky.social",
+    "note": "False negative 2026-12-01. Community-owned cooperatives named as the cooperative sector."
+  },
+  {
+    "id": "fn-2026-12-01-creating-cooperatives",
+    "text": "@gilduran.com \n\nI just finished reading your book. An old fashion way but extremely efficient to control the power of the very rich is creating cooperatives. A cooperative to compete with Silicon Valley. Japan & most western Europe overcame post world poverty & oligarchy creating thousands of coops",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "regression": true,
+    "author_handle": "mariaoconnor.bsky.social",
+    "note": "False negative 2026-12-01. Creating cooperatives to contest concentrated wealth."
+  },
+  {
+    "id": "fn-2026-12-01-womens-cooperative",
+    "text": "Via: Antonie.ai\n#SoilHealth #Agriculture #Biosecurity #Innovation #PestControl #Farming",
+    "expected": true,
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "antonie.eurosky.social",
+    "alt_text": "Fish waste to wealth: Gorrekunta women's cooperative to get State support for organic Fish waste to wealth: Gorrekunta women's cooperative to get State support for organic fertiliser production. In Short. Minister Vakiti Srihari",
+    "note": "False negative 2026-12-01. A women's cooperative producing organic fertiliser."
+  },
+  {
+    "id": "fp-2026-12-01-register-round-up",
+    "text": "At the Portland Food Co-op, members choose which Maine non-profit benefits from the Register Round-Up program. In November, it was Maine Immigrants' Rights Coalition. \n\nRead on for ways other areas in Maine are helping non-profits, from matching donations to gift cards at Hannafords.\n\n#MainersHelp",
+    "expected": false,
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "regression": true,
+    "author_handle": "pinetreeactivism.org",
+    "alt_text": "It costs less than a buck. But Maine nonprofits say ‘rounding up’ makes a big difference\nhttps://www.mainepublic.org/business-and-economy/2026-11-30/it-costs-less-than-a-buck-but-maine-nonprofits-say-rounding-up-makes-a-big-difference",
+    "note": "False positive 2026-12-01. A food co-op checkout charity round-up, not the cooperative."
+  },
+  {
+    "id": "fp-2026-12-02-coop-coffee-hangout",
+    "text": "Had to get up ass early to take the car in for what will hopefully be a nice cheap inspection and oil change, and am now chilling at the local worker’s co-op coffee shop, where Joan Baez just came on the radio in what I’m calling a good omen for a dubious day.",
+    "expected": false,
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "eruditorumpress.com",
+    "note": "False positive 2026-12-02. Chilling at a worker co-op coffee shop while waiting on a car, not the cooperative."
+  },
+  {
+    "id": "fn-2026-12-02-coop-community-radio",
+    "text": "Two-hour countdown to Bruce Triggs taking over CFRO Co-Op Community Radio for an entire 24 continuous hours, celebrating the highly improbable 20th anniversary of Accordion Noir radio with a wild squeezy spree!  Find some digital streaming links via accordionuprising.wordpress.com/2026/11/25/a...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "accordionnoir.bsky.social",
+    "expected": true, "note": "False negative 2026-12-02. CFRO Co-Op Community Radio, a member-owned station. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-02-subvert-member",
+    "text": "finally got my artist page set up on subvert.fm/okayfine\n\nhappy to be a member of this co-op",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "fohkelly.com",
+    "expected": true, "note": "False negative 2026-12-02. A new member of the Subvert musician co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-03-cooperative-news-organization",
+    "text": "Check out the new podcast episode about how Pittsburgh Post-Gazette strikers founded @pittsburghprogress.bsky.social, a cooperative news organization, owned and democratically run by its workers and members!",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "cwaunion.bsky.social",
+    "expected": true, "note": "False negative 2026-12-03. A worker-owned cooperative news organization. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-03-cooperative-music-platform",
+    "text": "Okay Bluesky, you hate AI and tech lords, so let's do something about it.\n\n@subvert.fm is a COOPERATIVE music platform that works like bandcamp and passes on 100% of the sale price of music to musicians.\n\nGo check it out and buy some music.\nwww.subvert.fm",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "mattliepaehlke.bsky.social",
+    "alt_text": "Subvert - The Collectively Owned Music Marketplace",
+    "expected": true, "note": "False negative 2026-12-03. Subvert, a cooperative music platform that pays musicians the sale price. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-03-issatik-coop-opened",
+    "text": "www.cbc.ca/news/canada/...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "sylviagreier.bsky.social",
+    "alt_text": "Whale Cove, Nunavut, welcomes new grocery store 2 years after the last one burned down | CBC News The new Issatik Co-op opened on Friday in Whale Cove, Nunavut, to applause and cheers from community members of all ages.",
+    "expected": true, "note": "False negative 2026-12-03. The new Issatik Co-op grocery opened in Whale Cove. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-03-hypothetical-repair-cafe",
+    "text": "In the Novel Universe Model, participation can reveal abilities a task list misses. At a repair café, the person who greets visitors might also know how to fix the lamp. How do you make room for that without making everyone start from scratch?",
+    "expected": false,
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "author_handle": "noveluniversecult.org",
+    "note": "False positive 2026-12-03. A hypothetical repair cafe illustrating another model, not the practice."
+  },
+  {
+    "id": "fp-2026-12-04-interspecies-kropotkin",
+    "text": "\"Mutual Aid As A Factor Of Evolution', Kropotkin (1902)",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "popeguilty.bsky.social",
+    "alt_text": "A coyote & badger pair were captured on a trailcam. Look, I would absolutely watch a movie about these two, but there's also a fascinating bit of biology here. Interspecies cooperation is well established between these two species.",
+    "expected": false,
+    "note": "False positive 2026-12-04. A Kropotkin title captions a coyote and badger trail camera. Biological mutualism. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-04-coop-hooters",
+    "text": "Hey man, I know you had a rough week. Let’s go to the worker-owned co-op Hooters",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "holdout",
+    "author_handle": "alexjaffe.bsky.social",
+    "expected": false,
+    "note": "False positive 2026-12-04. A comic punchline names a worker-owned co-op Hooters. No cooperative."
+  },
+  {
+    "id": "fp-2026-12-04-hypothetical-tool-library",
+    "text": "In the Novel Universe Model, Love is participation and Power changes what people can do. At a tool library, neighbors lending tools is participation. A one-week loan limit can keep a drill available to more people. The rule doesn’t replace cooperation; it can help it work.",
+    "signal": "text",
+    "bucket": "precision_gate",
+    "split": "dev",
+    "author_handle": "noveluniversecult.org",
+    "expected": false,
+    "note": "False positive 2026-12-04. A hypothetical tool library illustrating another model, not the practice."
+  },
+  {
+    "id": "fn-2026-12-04-buying-cooperative",
+    "text": "Pho restaurant owners formed a powerful buying cooperative to beat heavy tariffs. Group purchasing saved hundreds of shops from closing and kept menu prices low.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "alianhunter001.bsky.social",
+    "expected": true, "note": "False negative 2026-12-04. Restaurant owners formed a buying cooperative for group purchasing. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-04-musician-coop",
+    "text": "bonkknobrecords.bandcamp.com",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "squirreltech.bsky.social",
+    "alt_text": "Bonk Knob Records A co-op of musicians and artists making and releasing music which may or may not be BonkWave.",
+    "expected": true, "note": "False negative 2026-12-04. A co-op of musicians and artists releasing music. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-04-resident-owned-coop",
+    "text": "Nearly 300 residents of a Colorado mobile home park organized and bought the land under their homes for $23M. Now it's a resident-owned co-op, per Aspen Journalism. \"Nobody can take this away from us.\"",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "unruledmasses.bsky.social",
+    "expected": true, "note": "False negative 2026-12-04. Residents bought the land under their homes and formed a resident-owned co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-04-arterris-wheat",
+    "text": "La coopérative ARTERRIS écoule l’équivalent de 4000 tonnes de blé tendre dans les 157 boulangeries et magasins affiliés à La Panetière, réseau dont elle détient une participation majoritaire, après un détour par ses meuneries.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "chouetteagile.bsky.social",
+    "alt_text": "La coopérative Arterris se fait toujours plus boulangère. La coopérative occitane écoule l’équivalent de 4000 tonnes de blé tendre dans les 157 boulangeries.",
+    "expected": true, "note": "False negative 2026-12-04. An agricultural cooperative mills wheat for its bakeries. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-05-coop-governance",
+    "text": "How to Design Your Co-op's Governance (a webinar by Cooperative Fund of the Northeast)\n#Coops #Cooperatives #Governance",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "geocollective.bsky.social",
+    "alt_text": "Govern Your Co-op | June 2026 | CFNE Co-op Curious Mini-Course YouTube video by Cooperative Fund of the Northeast",
+    "expected": true, "note": "False negative 2026-12-05. A webinar on designing a co-op's governance, from Cooperative Fund of the Northeast. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-05-cooperative-enterprises",
+    "text": "Our mission is to make the right finance available, at the right time, for #Cooperative enterprises in the UK",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "coopfinance.bsky.social",
+    "expected": true, "note": "False negative 2026-12-05. A lender whose mission is finance for cooperative enterprises. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-05-union-cooperatives-council",
+    "text": "Unions and cooperatives are part of one big movement but we don’t always know it. That’s why Research|Action has been working with the Union Cooperatives Council and other groups over the past few years to help educate the labor movement and cooperative world about how we can work better together.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "self-management.bsky.social",
+    "expected": true, "note": "False negative 2026-12-05. The Union Cooperatives Council links unions with the cooperative world. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-05-worker-consumer-coop",
+    "text": "The fact that one person owns Itchio and that it's not collectively owned by the community is a tragedy. Just spitballing here, but what I think we may need is a decentralized, federated, FOSS platform for games distribution that is governed as a worker/consumer/union-hybrid co-op.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "sirkidd2003.bsky.social",
+    "expected": true, "note": "False negative 2026-12-05. A proposal for a platform governed as a worker/consumer co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-05-give-monthly-matched",
+    "text": "Where your gift goes: $25 Welcome a New Driver-Owner · $50 Keep Rides Accessible · $75 Spread the Word · $100 Invest in Driver Ownership. Give monthly, matched through Dec. 8: https://www.coloradogives.org/story/Drivers-Cooperative-Colorado",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "coloradodrivers.bsky.social",
+    "alt_text": "Drivers Cooperative Colorado graphic: Where your gift goes. $75, Spread the Word: programs that help drivers build skills, join governance and grow as worker-owner",
+    "expected": false,
+    "note": "Pledge drive 2026-12-05. Give monthly, matched, kept on the regex floor only because the card says worker-owner."
+  },
+  {
+    "id": "fn-2026-12-06-worker-or-consumer",
+    "text": "Beyond what the title says this is a starter resource (with blinks to lectures and who to contact for additional advice) to get involved in your community and how to form your own worker or consumer cooperative 🗽\n\nyoutu.be/uT7n_AT0JjI",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "mutantmagnet.bsky.social",
+    "alt_text": "Equity Hub: History of US Cooperative Movements YouTube video by CooperationWorks!",
+    "expected": true, "note": "False negative 2026-12-06. A starter resource on how to form a worker or consumer cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-06-all-women-cooperative",
+    "text": "Louise Kramer (Dec. 5, 1923-April 7, 2020) was an American artist who known for working in a wide range of media, from printmaking to drawing, sculpture, and site-specific installation. She was one of the founding members of the New York all-women cooperative, A.I.R. Gallery, in 1972. ~Wikipedia",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "tmmc.bsky.social",
+    "expected": true, "note": "False negative 2026-12-06. A founding member of the all-women cooperative A.I.R. Gallery. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-06-print-cooperative",
+    "text": "Vildnis Winter Market (for Zines, Prints and Art)\n\nThe punk bar Sorte René and the print cooperative Vildnis invite you to a cozy/rowdy winter market full of zines, books, posters, art objects and more.\n\nSaturday 5.12.26 & Sunday 6.12.26 - both days 12.00 -17.00. Åboulevard 50, 2200 Copenhagen",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "sebastian.social.itu.dk.ap.brid.gy",
+    "expected": true, "note": "False negative 2026-12-06. The print cooperative Vildnis invites people to its zine market. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-06-hosting-cooperative",
+    "text": "New in FindHost: Hostsharing. A German hosting cooperative, owned by its members. www.findhost.app/hostsharing/",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "franklaemmer.de",
+    "expected": true, "note": "False negative 2026-12-06. Hostsharing, a German hosting cooperative owned by its members. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-06-kokoo-farmers",
+    "text": "For the stocking, Divine Chocolate is co-owned by the cocoa farmers who grow its beans. The Kuapa Kokoo cooperative of more than 100,000 farmers in Ghana owns 44% of the company and receives a share of profits.\n\nOur 2026 Holiday Gift Guide has 25 more ideas like this at saygoodbuy.co/gift-guide",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "saygoodbuy.co",
+    "expected": true, "note": "False negative 2026-12-06. The Kuapa Kokoo cooperative of cocoa farmers owns part of Divine Chocolate. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-06-cooperative-bio",
+    "text": "Du champ à la cantine : en Île-de-France, une légumerie change la donne pour le bio local\nhttps://www.wedemain.fr/alimentation-durable/du-champ-a-la-cantine-en-ile-de-france-une-legumerie-change-la-donne-pour-le-bio-local-1163082",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "greenlulu.bsky.social",
+    "alt_text": "À Combs-la-Ville, en Seine-et-Marne, la Coopérative Bio d'Île-de-France transforme chaque année 800 tonnes de légumes pour approvisionner notamment la restauration collective.",
+    "expected": true, "note": "False negative 2026-12-06. Coopérative Bio d'Île-de-France processes vegetables for collective catering. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-07-food-coop-hot-bar",
+    "text": "Had Mongolian bbq pork from the food co-op's hot bar, and man, is my tummy happy.\n\nAlso had steamed broccoli and rice, don't worry.\n\n#yum",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "shaynel.bsky.social",
+    "expected": false,
+    "note": "False positive 2026-12-07. A meal from the food co-op hot bar is a diary errand."
+  },
+  {
+    "id": "fp-2026-12-07-oclc-library",
+    "text": "Do you know OCLC?\n\nOCLC, Inc. is a US-based nonprofit cooperative organization \"that provides shared technology services, original research, and community programs for its membership and the library...",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "holdout",
+    "author_handle": "mulheresciencia.bsky.social",
+    "expected": false,
+    "note": "False positive 2026-12-07. OCLC is a library catalog consortium, not a mutualist institution."
+  },
+  {
+    "id": "fn-2026-12-07-worker-member-cooperative",
+    "text": "meanwhile, the Brass Strap is still $20k from being able to open the only lesbian bar in Minneapolis",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "logicbutton.bsky.social",
+    "alt_text": "The Brass Strap is a worker-member cooperative working to open a collectively-owned queer and lesbian bar in Minneapolis by 2026.",
+    "expected": true, "note": "False negative 2026-12-07. A worker-member cooperative opening a collectively-owned bar. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-07-ad-free-social-network",
+    "text": "Danish cooperative launches ad-free social network Theta #denmark #socialmedia #technology",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "dailynorthern.com",
+    "alt_text": "The Danish cooperative Os & Data has launched Theta, a social network designed for groups and events without advertising or data harvesting.",
+    "expected": true, "note": "False negative 2026-12-07. A cooperative launched an ad-free social network. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-07-big-solar-coop",
+    "text": "Why hasn’t every big roof got solar?\n\nIn an energy and climate crisis, it just doesn’t make sense.\nPeople powered change",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "globalnet21.bsky.social",
+    "alt_text": "Big Solar Co-op is a not-for-profit, carbon-first and people-powered organisation. We’re solarising commercial and community buildings all over the UK.",
+    "expected": true, "note": "False negative 2026-12-07. Big Solar Co-op solarises community buildings. // pragma: allowlist secret"
   }
 ]

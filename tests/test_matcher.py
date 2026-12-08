@@ -2124,6 +2124,415 @@ def test_cooperative_forms_missed_on_2026_11_30() -> None:
         assert result.matched is False, text
 
 
+def test_cooperative_forms_missed_on_2026_12_01() -> None:
+    cases = [
+        (
+            'How about community-owned cooperatives? The 3rd economic sector, '
+            'cooperative sector, is the next viable option when the state and '
+            'private sectors have not yielded necessary results.'
+        ),
+        (
+            'An old fashion way but extremely efficient to control the power of '
+            'the very rich is creating cooperatives. A cooperative to compete '
+            'with Silicon Valley.'
+        ),
+        (
+            "Fish waste to wealth: Gorrekunta women's cooperative to get State "
+            'support for organic fertiliser production.'
+        ),
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text
+        assert result.reason == 'strong_positive', text
+
+    womens_card = match_post(
+        'Via: Antonie.ai #SoilHealth #Agriculture',
+        alt_text=(
+            "Fish waste to wealth: Gorrekunta women's cooperative to get State "
+            'support for organic fertiliser production.'
+        ),
+    )
+    assert womens_card.matched is True
+    assert womens_card.reason == 'strong_positive'
+
+    round_up = match_post(
+        'At the Portland Food Co-op, members choose which Maine non-profit '
+        'benefits from the Register Round-Up program. In November, it was '
+        "Maine Immigrants' Rights Coalition. Read on for ways other areas in "
+        'Maine are helping non-profits, from matching donations to gift cards '
+        'at Hannafords.'
+    )
+    assert round_up.matched is False
+    assert round_up.reason == 'hard_negative'
+
+    stocking = match_post('i stocked nut butters at the park slope food co-op')
+    assert stocking.matched is True
+    buying_club = match_post('The buying club meets at the food co-op on Thursday.')
+    assert buying_club.matched is True
+    assert buying_club.reason == 'strong_positive'
+
+    drops = [
+        'The community-owned cooperative housing lottery closed Friday.',
+        'The community-owned cooperative board game ships Friday.',
+        'Designing the cooperative sector of the game took a year.',
+        'They are creating cooperatives for housing.',
+        'They are creating cooperatives for the board game.',
+        "The women's cooperative housing lottery closed Friday.",
+        "The women's cooperative board game ships Friday.",
+        "The women's cooperative breeding study is out.",
+        "The women's cooperative learning circle meets Tuesday.",
+        (
+            "La suppression de programmes d'énergie, déplore Solagro, "
+            'une coopérative de la transition.'
+        ),
+        'Northeast Nebraska telephone cooperative returns capital credits.',
+        'His cooperative plan is worker-owned housing. Vote NDP.',
+        'Member-made tech with co-op-provided tools!',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_02() -> None:
+    cases = [
+        (
+            'Two-hour countdown to Bruce Triggs taking over CFRO Co-Op Community '
+            'Radio for an entire 24 continuous hours, celebrating the highly '
+            'improbable 20th anniversary of Accordion Noir radio.'
+        ),
+        (
+            'finally got my artist page set up on subvert.fm/okayfine\n\n'
+            'happy to be a member of this co-op'
+        ),
+        'Happy to be a member of this co-op. The page is on subvert.fm.',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    hangout = match_post(
+        'Had to get up ass early to take the car in for what will hopefully be '
+        'a nice cheap inspection and oil change, and am now chilling at the '
+        'local worker’s co-op coffee shop, where Joan Baez just came on the radio.'
+    )
+    assert hangout.matched is False
+    assert hangout.reason == 'hard_negative'
+
+    coffee = match_post('The coffee shop is a co-op now, and everyone is growing their own food.')
+    assert coffee.matched is True  # // pragma: allowlist secret
+    assert coffee.reason == 'strong_positive'
+    roasting = match_post(
+        "The local worker's co-op coffee shop opened a roasting program for its members."
+    )
+    assert roasting.matched is True  # // pragma: allowlist secret
+    assert roasting.reason == 'strong_positive'
+    radio = match_post('I love my co-op radio. We own it.')
+    assert radio.matched is True  # // pragma: allowlist secret
+    assert radio.reason == 'strong_positive'
+    joined = match_post('Not a member? Join the co-op at subvert.fm')
+    assert joined.matched is True  # // pragma: allowlist secret
+    assert joined.reason == 'strong_positive'
+
+    drops = [
+        'Play the co-op radio game on Friday.',
+        'Play the co-op community radio game on Friday.',
+        'happy to be a member of this co-op campaign on the game server',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_03() -> None:
+    cases = [
+        (
+            'Check out the new podcast episode about how Pittsburgh Post-Gazette '
+            'strikers founded a cooperative news organization, owned and '
+            'democratically run by its workers and members!'
+        ),
+        (
+            '@subvert.fm is a COOPERATIVE music platform that works like bandcamp '
+            'and passes on 100% of the sale price of music to musicians.'
+        ),
+        'The new Issatik Co-op opened on Friday in Whale Cove, Nunavut, to applause.',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    card = match_post(
+        'www.cbc.ca/news/canada/...',
+        alt_text=(
+            'Whale Cove, Nunavut, welcomes new grocery store 2 years after the last '
+            'one burned down. The new Issatik Co-op opened on Friday in Whale Cove.'
+        ),
+    )
+    assert card.matched is True  # // pragma: allowlist secret
+    assert card.reason == 'strong_positive'
+
+    digital = match_post('Resonate is a cooperative digital music platform.')
+    assert digital.matched is True  # // pragma: allowlist secret
+    assert digital.reason == 'strong_positive'
+
+    drops = [
+        'The cooperative news organization game ships Friday.',
+        'The cooperative music platform game ships Friday.',
+        'The new engineering co-op opened fall placements.',
+        'The new school co-op opened tryouts Friday.',
+        'The new electric co-op opened a rate case.',
+        'The new Issatik Co-op opened a new game server.',
+        'Downed too many egg rolls from Seward Co-op hot bar tonight.',
+        'Anyone want to do an author Co-op and buy Ingram?',
+        'Play the co-op of musicians board game.',
+        'The buying cooperative board game ships Friday.',
+        'The resident-owned co-op game is on sale.',
+        'A Park Slope one-bedroom co-op is listed for $626,000.',
+        (
+            'In the Novel Universe Model, participation can reveal abilities a task '
+            'list misses. At a repair café, the person who greets visitors might '
+            'also know how to fix the lamp.'
+        ),
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_04() -> None:
+    cases = [
+        (
+            'Pho restaurant owners formed a powerful buying cooperative to beat '
+            'heavy tariffs. Group purchasing saved hundreds of shops from closing.'
+        ),
+        (
+            'Nearly 300 residents of a Colorado mobile home park organized and bought '
+            "the land under their homes. Now it's a resident-owned co-op."
+        ),
+        (
+            'La coopérative ARTERRIS écoule l’équivalent de 4000 tonnes de blé tendre '
+            'dans les 157 boulangeries et magasins affiliés à La Panetière.'
+        ),
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    musicians = match_post(
+        'bonkknobrecords.bandcamp.com',
+        alt_text=(
+            'Bonk Knob Records. A co-op of musicians and artists making and releasing music.'
+        ),
+    )
+    assert musicians.matched is True  # // pragma: allowlist secret
+    assert musicians.reason == 'strong_positive'
+
+    bakery = match_post(
+        'La coopérative occitane grandit.',
+        alt_text='La coopérative Arterris se fait toujours plus boulangère.',
+    )
+    assert bakery.matched is True  # // pragma: allowlist secret
+    assert bakery.reason == 'strong_positive'
+
+    biology = match_post(
+        '"Mutual Aid As A Factor Of Evolution\', Kropotkin (1902)',
+        alt_text=(
+            'A coyote and badger pair on a trail camera. There is a fascinating '
+            'bit of biology here. Interspecies cooperation is well established '
+            'between these two species.'
+        ),
+    )
+    assert biology.matched is False
+    assert biology.reason == 'hard_negative'
+
+    gag = match_post(
+        'Hey man, I know you had a rough week. Let’s go to the worker-owned co-op Hooters'
+    )
+    assert gag.matched is False
+    assert gag.reason == 'hard_negative'
+
+    metaphor = match_post(
+        'In the Novel Universe Model, Love is participation. At a tool library, '
+        'neighbors lending tools is participation. A one-week loan limit can keep '
+        'a drill available to more people.'
+    )
+    assert metaphor.matched is False
+
+    drops = [
+        'Play the co-op of musicians board game tonight.',
+        'Back the buying cooperative board game.',
+        'The resident-owned co-op apartment is listed for $626,000.',
+        'The rural electric co-op is raising the kilowatt rate this winter.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_05() -> None:
+    cases = [
+        ("How to Design Your Co-op's Governance (a webinar by Cooperative Fund of the Northeast)"),
+        (
+            'Our mission is to make the right finance available, at the right '
+            'time, for Cooperative enterprises in the UK.'
+        ),
+        (
+            'Unions and cooperatives are part of one big movement. Research|Action '
+            'has been working with the Union Cooperatives Council to help the '
+            'cooperative world work together.'
+        ),
+        (
+            'What we may need is a federated platform for games distribution that '
+            'is governed as a worker/consumer/union-hybrid co-op.'
+        ),
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    pledge = match_post(
+        'Where your gift goes: $100 Invest in Driver Ownership. '
+        'Give monthly, matched through Dec. 8. Grow as a worker-owner.'
+    )
+    assert pledge.matched is False
+    assert pledge.reason == 'hard_negative'
+
+    owner = match_post(
+        'Jean Pham, a worker-owner of Underpainting Collective, a cooperative school of fine art.'
+    )
+    assert owner.matched is True  # // pragma: allowlist secret
+    assert owner.reason == 'strong_positive'
+
+    drops = [
+        "The co-op's governance board game ships Friday.",
+        'The cooperative enterprises game ships Friday.',
+        'Play the worker/consumer co-op game tonight.',
+        (
+            'The country’s largest supermarket offers a plan for a competitive, '
+            'cooperative enterprise.'
+        ),
+        'The rural electric co-op is raising the kilowatt rate this winter.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_06() -> None:
+    cases = [
+        'A starter resource on how to form your own worker or consumer cooperative.',
+        'Equity Hub: History of US Cooperative Movements.',
+        (
+            'She was one of the founding members of the New York all-women '
+            'cooperative, A.I.R. Gallery, in 1972.'
+        ),
+        (
+            'The punk bar Sorte René and the print cooperative Vildnis invite you '
+            'to a winter market of zines.'
+        ),
+        'Hostsharing is a German hosting cooperative, owned by its members.',
+        (
+            'The Kuapa Kokoo cooperative of more than 100,000 farmers in Ghana '
+            'owns 44% of the company and receives a share of profits.'
+        ),
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    bio = match_post(
+        'Du champ à la cantine : en Île-de-France, une légumerie change la donne pour le bio local',
+        alt_text=(
+            "À Combs-la-Ville, la Coopérative Bio d'Île-de-France transforme "
+            'chaque année 800 tonnes de légumes pour la restauration collective.'
+        ),
+    )
+    assert bio.matched is True  # // pragma: allowlist secret
+    assert bio.reason == 'strong_positive'
+
+    drops = [
+        'The worker or consumer cooperative board game ships Friday.',
+        'The all-women cooperative board game ships Friday.',
+        'The all-women cooperative breeding study is out.',
+        'The print cooperative game ships Friday.',
+        'The hosting cooperative game ships Friday.',
+        'The cooperative movements board game ships Friday.',
+        'Play the cooperative of farmers board game.',
+        'La coopérative bio jeu sort vendredi.',
+        'The rural electric co-op is raising the kilowatt rate this winter.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_07() -> None:
+    cases = [
+        (
+            'The Brass Strap is a worker-member cooperative working to open a '
+            'collectively-owned queer and lesbian bar.'
+        ),
+        'Danish cooperative launches ad-free social network Theta.',
+        (
+            'The Danish cooperative Os & Data has launched Theta, a social network '
+            'designed for groups and events without advertising.'
+        ),
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    solar = match_post(
+        'Why hasn’t every big roof got solar? People powered change.',
+        alt_text=(
+            'Big Solar Co-op is a not-for-profit, carbon-first and people-powered '
+            'organisation. We’re solarising commercial and community buildings.'
+        ),
+    )
+    assert solar.matched is True  # // pragma: allowlist secret
+    assert solar.reason == 'strong_positive'
+
+    shift = match_post('i stocked nut butters at the park slope food co-op')
+    assert shift.matched is True  # // pragma: allowlist secret
+    assert shift.reason == 'strong_positive'
+
+    workplace = match_post(
+        'Then I opened my own company and made it a cooperative nonprofit '
+        'where people who work here can just do the work.'
+    )
+    assert workplace.matched is True  # // pragma: allowlist secret
+    assert workplace.reason == 'strong_positive'
+
+    drops = [
+        "Had Mongolian bbq pork from the food co-op's hot bar, and man, is my tummy happy.",
+        (
+            'OCLC, Inc. is a US-based nonprofit cooperative organization that provides '
+            'shared technology services for its membership and the library.'
+        ),
+        'Do you know OCLC?',
+        'The worker-member cooperative board game ships Friday.',
+        'The worker-member co-op housing lottery opened.',
+        'The cooperative launches an ad-free social network game.',
+        'The solar co-op game is people-powered.',
+        'The solar co-op share offer opened Friday.',
+        'The rural electric co-op is raising the kilowatt rate this winter.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
 def test_extract_alt_text_clips_external_description() -> None:
     embed = {
         'external': {

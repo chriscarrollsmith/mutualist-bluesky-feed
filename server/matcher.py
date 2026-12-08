@@ -217,7 +217,8 @@ _STRONG_POSITIVE = re.compile(
       | cooperative\s+wholesale\s+society\b
       | loose\s+co-?op\b
       | form\s+a\s+co-?op\b(?!\s+(?:team|party|lobby|group|mode|game)\b)
-      | cooperative\s+movement\b
+      | cooperative\s+movements?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | cooperative\s+villages?\b
       | artists?\s+cooperatives?\b
       | computer\s+cooperatives?\b
@@ -329,7 +330,17 @@ _STRONG_POSITIVE = re.compile(
       | co-?operative\s+global\s+music\b
       | cooperative\s+\#?filmfestivals?\b
       | \bcooperative\s+of\b(?:\s+[\w,]+){0,8}\s+
-        (?:photographers?|writers?|artists?|editors?|journalists?)\b
+        (?:photographers?|writers?|artists?|editors?|journalists?|musicians?|farmers?)\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bco-?ops?\s+of\b(?:\s+[\w,]+){0,8}\s+
+        (?:photographers?|writers?|artists?|editors?|journalists?|musicians?)\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | buying\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | resident-owned\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay|apartments?|listings?)\b)
+      | coop[eé]ratives?\b.{0,180}\b(?:bl[eé]\s+tendre|boulangeries|boulang[eè]re)\b
+      | \b(?:bl[eé]\s+tendre|boulangeries|boulang[eè]re)\b.{0,180}\bcoop[eé]ratives?\b
       | coop[eé]rative\s+maritime\b
       | coop[eé]rative\s+d['’]activit[eé]\s+et\s+d['’]emploi\b
       | renewable\s+energy\s+cooperatives?\b
@@ -347,6 +358,8 @@ _STRONG_POSITIVE = re.compile(
       | coop[eé]rative\s+[aà]\s+but\s+non[\s-]?lucratif\b
       | cooperative\s+publishing\b(?!\s+(?:game|games|board|mode)\b)
       | join\s+the\s+co-?op\s+at\s+subvert\.fm\b
+      | subvert\.fm\b.{0,240}\bmember\s+of\s+(?:this\s+)?co-?ops?\b
+      | \bmember\s+of\s+(?:this\s+)?co-?ops?\b.{0,240}subvert\.fm\b
       | ace\s+hardware\s+cooperatives?\b
       | workshop\s+cooperatives?\b
         (?!\s+(?:game|games|board|mode|gameplay|agreement)\b)
@@ -358,6 +371,13 @@ _STRONG_POSITIVE = re.compile(
       | processing\s+co-?ops?\b(?!\s+(?:game|games|mode|gameplay)\b)
       | neighborhood\s+farm\s+co-?ops?\b
       | cooperative\s+news\s+outlets?\b
+      | cooperative\s+news\s+organi[sz]ations?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+music\s+platforms?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bnew\s+(?!games?\b|school\b|engineering\b|internship\b|electric\b|utility\b|rural\b)
+        [\w'’-]+\s+co-?ops?\s+opened\b
+        (?!\s+(?:a\s+)?(?:new\s+)?(?:(?:board\s+)?games?|mode|gameplay|server|beta)\b)
       | coop[eé]rative\s+radiophonique\b
       | coop[eé]rative\s+laiti[eè]res?\b
       | mod[eè]le\s+de\s+la\s+coop[eé]rative\b
@@ -425,8 +445,45 @@ _STRONG_POSITIVE = re.compile(
       | produttori\b.{0,80}\battraverso\b.{0,40}\bcooperative\b
       | cooperative\s+marchigiane\b
         (?!\s+(?:di\s+)?(?:gioco|giochi|games?|abitazion[ei])\b)
-      | co-?op\s+radios?\b
+      | co-?op\s+(?:community\s+)?radios?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | community[\s-]owned\s+cooperatives?\b
+        (?!\s+(?:housing|apartments?|(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+sector\b
+        (?!\s+of\s+(?:the\s+)?(?:games?|gaming)\b)
+      | creating\s+cooperatives\b
+        (?!\s+
+          (?:for\s+(?:\w+\s+){0,3})?
+          (?:housing|(?:board\s+)?games?|mode|gameplay)\b
+        )
+      | women'?s\s+cooperatives?\b
+        (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay|breeding|learning)\b)
+      | co-?ops?(?:['’]s)?\s+governance\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+enterprises\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | union\s+cooperatives\s+council\b
+      | worker/consumer\b.{0,40}\bco-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | worker\s+or\s+consumer\s+cooperatives?\b
+        (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay|electric|utility)\b)
+      | all[\s-]women\s+cooperatives?\b
+        (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay|breeding|learning)\b)
+      | print\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | hosting\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | coop[eé]rative\s+bio\b
+        (?!\s+(?:jeu|jeux|games?|logement|cr[eé]dits?|habitations?)\b)
+      | worker-members?\s+co(?:operatives?|[\s-]?ops?)\b
+        (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay|electric|utility)\b)
+      | co-?operatives?\b.{0,40}\bad-free\s+social\s+networks?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?operatives?\b.{0,80}\bhas\s+launched\b.{0,80}\bsocial\s+networks?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | solar\s+co-?ops?\b
+        (?!\s+(?:shares?|(?:board\s+)?games?|mode|gameplay)\b)
+        .{0,180}\b(?:solaris(?:e|ing|es)|people-powered)\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -627,11 +684,18 @@ _INSTITUTION_CUE = re.compile(
 # words is not rescued by an in-scope link card. Seeing someone check out
 # at a food co-op is a sighting, not the cooperative. Going to a food co-op
 # and buying groceries is a diary errand, not the cooperative. Buying an item
-# at the food co-op is the same errand. A chamber
+# at the food co-op is the same errand. Taking a meal from the food co-op hot
+# bar is the same errand. Chilling at a co-op coffee shop is the same kind of
+# diary. A library catalog consortium, including OCLC, is not a mutualist
+# institution. A chamber
 # anniversary feature that calls a store a local business and community
 # cooperative is an ad for the shop. A matching-gift drive is a pledge.
+# "Give monthly, matched" is that pledge even when the post says worker-owner.
+# A register round-up is checkout charity, not the cooperative.
 # Mondragon the federation is not a given name followed by Mondragon.
 # A fuel-price board that names a community cooperative is a rate notice.
+# A Kropotkin title on wildlife or interspecies cooperation is biology.
+# A comic punchline about a co-op Hooters is not a cooperative.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
@@ -659,17 +723,27 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | \bshare\s+offers?\b
       | \bkickstarters?\b
       | monthly\s+gifts?\b.{0,40}\bmatch(?:ed|ing)?\b
+      | \bgive\s+monthly\b.{0,80}\bmatch(?:ed|ing)?\b
       | bipartisan.{0,200}community\s+land\s+trusts?
       | brought\s+up\s+community\s+land\s+trusts?
       | \bsaw\b.{0,60}\bchecking\s+out\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b
       | \bwent\s+to\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b.{0,80}\b(?:got|bought)\s+a\b
       | \bbuying\s+(?:(?:a|an|some|the|my)\s+)?\w+\s+at\s+the\s+
         food\s+co[\s-]?(?:operatives?|ops?)\b
+      | \bchilling\s+at\s+the\b.{0,80}
+        \bco[\s-]?(?:operatives?|ops?)\s+coffee\s+shops?\b
       | local\s+business\s+and\s+community\s+co-?operatives?\b
       | cheapest\s+(?:diesel|petrol|unleaded)\b.{0,240}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,240}cheapest\s+(?:diesel|petrol|unleaded)\b
       | \b\d+(?:\.\d+)?p/l\b.{0,200}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,200}\b\d+(?:\.\d+)?p/l\b
+      | interspecies\s+cooperation\b
+      | fascinating\s+bit\s+of\s+biology\b
+      | co-?ops?\s+hooters\b
+      | \bregister\s+round[\s-]?ups?\b
+      | \bfrom\s+the\s+food\s+co[\s-]?(?:operatives?|ops?)(?:['’]s)?\s+hot\s+bars?\b
+      | \boclc\b
+      | non-?profit\s+cooperative\s+organization\b.{0,240}\blibrar(?:y|ies)\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -713,17 +787,27 @@ _HARD_NEGATIVE = re.compile(
       | \bshare\s+offers?\b
       | \bkickstarters?\b
       | monthly\s+gifts?\b.{0,40}\bmatch(?:ed|ing)?\b
+      | \bgive\s+monthly\b.{0,80}\bmatch(?:ed|ing)?\b
       | bipartisan.{0,200}community\s+land\s+trusts?
       | brought\s+up\s+community\s+land\s+trusts?
       | \bsaw\b.{0,60}\bchecking\s+out\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b
       | \bwent\s+to\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b.{0,80}\b(?:got|bought)\s+a\b
       | \bbuying\s+(?:(?:a|an|some|the|my)\s+)?\w+\s+at\s+the\s+
         food\s+co[\s-]?(?:operatives?|ops?)\b
+      | \bchilling\s+at\s+the\b.{0,80}
+        \bco[\s-]?(?:operatives?|ops?)\s+coffee\s+shops?\b
       | local\s+business\s+and\s+community\s+co-?operatives?\b
       | cheapest\s+(?:diesel|petrol|unleaded)\b.{0,240}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,240}cheapest\s+(?:diesel|petrol|unleaded)\b
       | \b\d+(?:\.\d+)?p/l\b.{0,200}co-?(?:operatives?|ops?)\b
       | co-?(?:operatives?|ops?)\b.{0,200}\b\d+(?:\.\d+)?p/l\b
+      | interspecies\s+cooperation\b
+      | fascinating\s+bit\s+of\s+biology\b
+      | co-?ops?\s+hooters\b
+      | \bregister\s+round[\s-]?ups?\b
+      | \bfrom\s+the\s+food\s+co[\s-]?(?:operatives?|ops?)(?:['’]s)?\s+hot\s+bars?\b
+      | \boclc\b
+      | non-?profit\s+cooperative\s+organization\b.{0,240}\blibrar(?:y|ies)\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
