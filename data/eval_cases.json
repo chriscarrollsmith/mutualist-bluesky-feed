@@ -4929,5 +4929,114 @@
     "author_handle": "brrrn.aeae.fr",
     "alt_text": "Face à une hausse abrupte du marché, Enercoop protège ses client⋅es en ralentissant sa croissance commerciale. Même la coopérative Enercoop est impactée.",
     "expected": true, "note": "False negative 2026-12-08. The cooperative Enercoop shields customers from a power-price spike. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-09-nonprofit-coop-wish",
+    "text": "Diary of my impulsive and crazy ideas:\n\nGoing back to school, and med school of all of them, so I can become a doctor specialising in gender affirming surgeries and so I can open a non-profit coop and a safe house for trans people to get their surgeries cheap or free.",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "arishnea.bsky.social",
+    "expected": false, "note": "False positive 2026-12-09. A personal plan to open a non-profit coop someday, not an institution. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-09-grocers-coop",
+    "text": "If you grew up in Michigan, the green Spartan warrior was on the milk, the bread, the truck and the sign. That brand belonged to a grocers' co-op — 43 independents who met at the Livingston Hotel in Grand Rapids on December 27, 1917. The co-op is gone. So is the warrior.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "cleartxt.bsky.social",
+    "expected": true, "note": "False negative 2026-12-09. A grocers' co-op of 43 independents founded the Spartan brand. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-09-worker-community-owned",
+    "text": "Start with a Strike and end up a Co-op: three founding members of Pittsburgh Progress share their journey from holding the longest U.S. strike of the 2020's to forming a joint worker-owned and community-owned media organization.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "atx-cooperatives.bsky.social",
+    "expected": true, "note": "False negative 2026-12-09. A strike became a worker-owned and community-owned media organization. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-09-purchasing-services",
+    "text": "Come for the Deals, Stay for the Community: Inside INFRA with Pat Sheridan\r\n\r\nPat Sheridan, CEO of the Independent Natural Food Retail Association (INFRA), explains how the purchasing and services cooperative helps about 430 independent natural grocers, with nearly 700 stores, stay competitive. INFR",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "laborradionet.bsky.social",
+    "expected": true, "note": "False negative 2026-12-09. A purchasing and services cooperative for independent natural grocers. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-09-fishers-cooperative",
+    "text": "Can an Online Fish Market Deliver a Second Order?\n\nA fishers’ cooperative gets its first order through a marketplace. The test is whether the buyer comes back after seeing the fish, receiving the invoice and comparing the service with their current supplier.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "circularstream.bsky.social",
+    "expected": true, "note": "False negative 2026-12-09. A fishers' cooperative gets its first marketplace order. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-09-cooperative-emploi",
+    "text": "Médico-social : des associations du Grand Est créent leur propre coopérative d'emploi — https://l.ess-et-societe.net/b44f28cf",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "essetsociete.bsky.social",
+    "expected": true, "note": "False negative 2026-12-09. Associations created their own employment cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-09-cooperative-lait",
+    "text": "Concours international de Lyon : Lait Prairies du Boulonnais décroche  ... (La Gazette France)\n\n#Lyon",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "lyonpresquile.bsky.social",
+    "alt_text": "Concours international de Lyon : Lait Prairies du Boulonnais décroche  ... Implantée à Isques dans le Pas-de-Calais, la coopérative Lait Prairies du Boulonnais regroupe des producteurs engagés dans une agriculture respectueuse de l’environnement ...",
+    "expected": true, "note": "False negative 2026-12-09. The dairy cooperative Lait Prairies du Boulonnais groups producers. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-09-cooperative-businesses",
+    "text": "Preston's innovative work is helping residents access the support they need to start and grow cooperative businesses.\n\n📖 Read the full case study at www.councils.coop/case-study/g...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "coopcouncils.bsky.social",
+    "expected": true, "note": "False negative 2026-12-09. Preston helps residents start and grow cooperative businesses. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-09-cooperative-launched",
+    "text": "Big news for fledgling co-op! Bluesky is out here living the commitment to the Atmosphere as an ecosystem with a big sponsorship for @atmosphereconf.org, backing for the \"Log in with Atmosphere\" project, and a lift-off operating grant to get the cooperative launched and running for our first year.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "kissane.myatproto.social",
+    "expected": true, "note": "False negative 2026-12-09. An operating grant gets the cooperative launched for its first year. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-09-new-coop-basics",
+    "text": "Thank you to the whole Bluesky team in supporting @atmosphere.coop \n\nWe speed ran setting up the basics of a new co-op knowing we had their support, and it's great to be doing the first @atmosphereconf.org run by the co-op.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "bmann.ca",
+    "expected": true, "note": "False negative 2026-12-09. Setting up the basics of a new co-op that will run the conference. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-09-finance-ethique",
+    "text": "La Nef : quand la finance éthique, coopérative et transparente réinvente la banque du quotidien",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "cjour.wsocial.eu",
+    "expected": true, "note": "False negative 2026-12-09. La Nef describes ethical cooperative finance for everyday banking. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-09-neighbors-coop-solar",
+    "text": "I'm attending Solar United Neighbors's event, “Neighbors Co-op Info Session” - sign up now to join me!  www.mobilize.us/solarunitedn...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "pacificateur.bsky.social",
+    "expected": true, "note": "False negative 2026-12-09. A Neighbors Co-op info session for community solar. // pragma: allowlist secret"
   }
 ]

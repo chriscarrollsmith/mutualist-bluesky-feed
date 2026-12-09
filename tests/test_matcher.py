@@ -2583,6 +2583,64 @@ def test_cooperative_forms_missed_on_2026_12_08() -> None:
         assert result.matched is False, text
 
 
+def test_cooperative_forms_missed_on_2026_12_09() -> None:
+    cases = [
+        (
+            "That brand belonged to a grocers' co-op — 43 independents who met "
+            'in Grand Rapids in 1917.'
+        ),
+        ('Three founders formed a joint worker-owned and community-owned media organization.'),
+        (
+            'The purchasing and services cooperative helps about 430 independent '
+            'natural grocers, with nearly 700 stores, stay competitive.'
+        ),
+        "A fishers' cooperative gets its first order through a marketplace.",
+        "Des associations du Grand Est créent leur propre coopérative d'emploi.",
+        (
+            'La coopérative Lait Prairies du Boulonnais regroupe des producteurs '
+            'engagés dans une agriculture respectueuse.'
+        ),
+        ("Preston's work helps residents start and grow cooperative businesses."),
+        ('An operating grant will get the cooperative launched and running for our first year.'),
+        'We speed ran setting up the basics of a new co-op.',
+        (
+            'La Nef : quand la finance éthique, coopérative et transparente '
+            'réinvente la banque du quotidien.'
+        ),
+        (
+            "I'm attending Solar United Neighbors's Neighbors Co-op info session "
+            'to help the community go solar.'
+        ),
+        'The clinic is a non-profit coop that its members run.',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    drops = [
+        ('Diary of my impulsive ideas: so I can open a non-profit coop and a safe house.'),
+        "The grocers' co-op board game ships Friday.",
+        'The worker-owned and community-owned board game ships Friday.',
+        'The purchasing and services cooperative board game ships Friday.',
+        "The fishers' cooperative board game ships Friday.",
+        "La coopérative d'emploi de jeu sort vendredi.",
+        'La coopérative Lait jeu sort vendredi.',
+        'Play the cooperative businesses board game.',
+        'The cooperative launched a board game on Friday.',
+        'We speed ran setting up the basics of a new co-op game.',
+        'La finance éthique, coopérative de jeu sort vendredi.',
+        'Neighbors Co-op info session this Thursday, no panels.',
+        'A judge granted the state receivership of the health insurance co-op.',
+        'Pour Noël, offrez une souscription à Gazcoop. La levée de fonds est en cours.',
+        "Dominique Schelcher, PDG de Coopérative U, parle d'inflation.",
+        'Housing cooperatives are ready to deliver affordable homes.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
 def test_extract_alt_text_clips_external_description() -> None:
     embed = {
         'external': {
