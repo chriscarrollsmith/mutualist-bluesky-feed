@@ -500,6 +500,31 @@ _STRONG_POSITIVE = re.compile(
         [^»]{0,80}»
       | coop[eé]ratives?\s+enercoop\b
       | \benercoop\b.{0,200}\bcoop[eé]ratives?\b
+      | grocers?(?:['’]s|s['’])?\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | worker[\s-]owned\s+and\s+community[\s-]owned\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | purchasing\s+and\s+services\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | fishers?(?:['’]s|s['’])?\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | coop[eé]ratives?\s+d['’]emploi\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?|habitations?)\b)
+      | coop[eé]ratives?\s+lait\b
+        (?!\s+(?:jeu|jeux|games?|logements?|cr[eé]dits?|habitations?)\b)
+      | cooperative\s+businesses\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay|housing|agreements?)\b)
+      | cooperatives?\s+launched\b
+        (?!\s+(?:\w+\s+){0,4}(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | basics\s+of\s+a\s+new\s+co-?op\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | finance\s+[eé]thique,?\s+coop[eé]rative\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?|habitations?)\b)
+      | neighbors\s+co-?ops?\b
+        (?!\s+(?:shares?|(?:board\s+)?games?|mode|gameplay)\b)
+        .{0,200}\bsolar\b
+      | \bsolar\b.{0,200}\bneighbors\s+co-?ops?\b
+        (?!\s+(?:shares?|(?:board\s+)?games?|mode|gameplay)\b)
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -712,6 +737,8 @@ _INSTITUTION_CUE = re.compile(
 # A fuel-price board that names a community cooperative is a rate notice.
 # A Kropotkin title on wildlife or interspecies cooperation is biology.
 # A comic punchline about a co-op Hooters is not a cooperative.
+# A first-person plan to open a non-profit co-op is a personal wish,
+# not an institution people can use.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
@@ -760,6 +787,8 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | \bfrom\s+the\s+food\s+co[\s-]?(?:operatives?|ops?)(?:['’]s)?\s+hot\s+bars?\b
       | \boclc\b
       | non-?profit\s+cooperative\s+organization\b.{0,240}\blibrar(?:y|ies)\b
+      | \bso\s+I\s+can\s+open\s+a\b.{0,60}
+        \bnon[\s-]?profit\s+co[\s-]?(?:operatives?|ops?)\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -824,6 +853,8 @@ _HARD_NEGATIVE = re.compile(
       | \bfrom\s+the\s+food\s+co[\s-]?(?:operatives?|ops?)(?:['’]s)?\s+hot\s+bars?\b
       | \boclc\b
       | non-?profit\s+cooperative\s+organization\b.{0,240}\blibrar(?:y|ies)\b
+      | \bso\s+I\s+can\s+open\s+a\b.{0,60}
+        \bnon[\s-]?profit\s+co[\s-]?(?:operatives?|ops?)\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
