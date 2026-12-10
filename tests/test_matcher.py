@@ -2641,6 +2641,86 @@ def test_cooperative_forms_missed_on_2026_12_09() -> None:
         assert result.matched is False, text
 
 
+def test_cooperative_forms_missed_on_2026_12_10() -> None:
+    cases = [
+        (
+            'New Day Films has grown into a cooperative of over 140 filmmakers '
+            'who share the work of distribution, operations, and leadership.'
+        ),
+        (
+            'Slí na Feirme is an emerging cooperative of small-scale livestock '
+            'farmers rebuilding small-scale animal processing infrastructure.'
+        ),
+        'Two customer-owned cooperatives dominate Swiss grocery.',
+        'Caracole, coopérative de livres audio, réunit quatorze éditeurs.',
+        'Il contribue à la création d’une coopérative de planteurs.',
+        (
+            'Banyan Grove’s members would own the cooperative, one vote each, '
+            'whatever they choose to share.'
+        ),
+        'We want to be a worker co-op that our members actually run.',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    ceinture = match_post(
+        'Un projet d’exploitation maraîchère aux portes d’Annecy.',
+        alt_text=(
+            'Créée pour faciliter l’installation de maraîchers, la coopérative '
+            'Ceinture Verte va équiper et louer un terrain.'
+        ),
+    )
+    assert ceinture.matched is True  # // pragma: allowlist secret
+    assert ceinture.reason == 'strong_positive'
+
+    theta = match_post(
+        'Theta ambitionne de proposer une alternative à Facebook.',
+        alt_text=(
+            'Ce réseau social à but non lucratif, développé sous forme de '
+            'coopérative, a séduit près de 100.000 utilisateurs.'
+        ),
+    )
+    assert theta.matched is True  # // pragma: allowlist secret
+    assert theta.reason == 'strong_positive'
+
+    taxi = match_post(
+        '',
+        alt_text=(
+            'Tap a Taxi Ireland is Ireland’s driver-owned taxi co-op app, '
+            'built for everyday trips and airport journeys.'
+        ),
+    )
+    assert taxi.matched is True  # // pragma: allowlist secret
+    assert taxi.reason == 'strong_positive'
+
+    drops = [
+        (
+            'I want to be a weird little worker’s co-op founder so bad '
+            'but the rent is too damn high.'
+        ),
+        (
+            'SFC COOP gives every contributor an equal vote and token value '
+            'calibrated to their local cost of living. Explore our cooperative '
+            'model: http://www.sfc.tkn.fun/'
+        ),
+        'Play the cooperative of filmmakers board game.',
+        'Play the cooperative of small-scale farmers board-game.',
+        'The customer-owned cooperatives board game ships Friday.',
+        'The driver-owned taxi co-op board game ships Friday.',
+        'Une coopérative de livres de jeu sort vendredi.',
+        'Une coopérative de planteurs de jeu sort vendredi.',
+        'Ce réseau social de jeu, développé sous forme de coopérative.',
+        'They would own the cooperative game, one vote each.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+        "Help Colorado's driver-owned rideshare: new monthly gifts matched 100%.",
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+
 def test_extract_alt_text_clips_external_description() -> None:
     embed = {
         'external': {
