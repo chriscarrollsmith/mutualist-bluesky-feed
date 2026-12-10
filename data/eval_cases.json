@@ -5038,5 +5038,107 @@
     "split": "holdout",
     "author_handle": "pacificateur.bsky.social",
     "expected": true, "note": "False negative 2026-12-09. A Neighbors Co-op info session for community solar. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-10-coop-founder-wish",
+    "text": "I want to be a weird little worker's co-op founder so bad but noooo the rent is too damn high...",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "quasisocial.bsky.social",
+    "expected": false, "note": "False positive 2026-12-10. A personal wish to be a worker's co-op founder, not an institution. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-10-token-cooperative",
+    "text": "SFC COOP gives every contributor an equal vote and token value calibrated to their local cost of living. Explore our cooperative model and get involved: http://www.sfc.tkn.fun/",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "holdout",
+    "author_handle": "ativitycoms.bsky.social",
+    "expected": false, "note": "False positive 2026-12-10. A token-priced cooperative pitch on tkn.fun. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-10-filmmakers-cooperative",
+    "text": "New Day Films has grown into a cooperative of over 140 filmmakers who share the work of distribution, operations, and leadership.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "docuseek2.bsky.social",
+    "expected": true, "note": "False negative 2026-12-10. A filmmakers' cooperative that shares distribution and leadership. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-10-small-scale-farmers",
+    "text": "Slí na Feirme is an emerging cooperative of small-scale livestock farmers rebuilding small-scale animal processing infrastructure in the southeast of Ireland.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "capnetworkireland.bsky.social",
+    "expected": true, "note": "False negative 2026-12-10. A cooperative of small-scale livestock farmers rebuilding processing. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-10-customer-owned",
+    "text": "Two customer-owned cooperatives dominate Swiss grocery. Migros sold much of its empire in 2024–2025 while Coop overtook it in food retail share.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "kurums.bsky.social",
+    "expected": true, "note": "False negative 2026-12-10. Migros and Coop, two customer-owned cooperatives, dominate Swiss grocery. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-10-livres-audio",
+    "text": "Caracole, coopérative de livres audio, réunit quatorze éditeurs, de La Fabrique à Libertalia. Objectif 2027 : constituer la bibliothèque audio des luttes sociales.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "auposte.media",
+    "expected": true, "note": "False negative 2026-12-10. Caracole, an audiobook cooperative of fourteen publishers. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-10-ceinture-verte",
+    "text": "Agriculture. Un projet d’exploitation maraîchère aux portes d'Annecy.",
+    "alt_text": "Créée pour faciliter l’installation de maraîchers sur les territoires de Haute-Savoie, la coopérative Ceinture Verte va équiper et louer un terrain.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "annecy.bsky.social",
+    "expected": true, "note": "False negative 2026-12-10. The Ceinture Verte cooperative equips land for market gardeners. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-10-planteurs",
+    "text": "Son parcours débute en 1992, au cœur du milieu rural de Beni, où il contribue à la création d’une coopérative de planteurs.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "bareportage.com",
+    "expected": true, "note": "False negative 2026-12-10. He helped create a planters' cooperative in Beni. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-10-theta-cooperative",
+    "text": "Theta ambitionne de proposer une alternative aux plateformes américaines comme Facebook.",
+    "alt_text": "Ce réseau social à but non lucratif, développé sous forme de coopérative, a séduit près de 100.000 utilisateurs.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "news-flows-fr.bsky.social",
+    "expected": true, "note": "False negative 2026-12-10. Theta is a nonprofit social network developed as a cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-10-one-vote-each",
+    "text": "Banyan Grove's members would own the cooperative, one vote each, whatever they choose to share.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "banyangrove.bsky.social",
+    "expected": true, "note": "False negative 2026-12-10. Members would own the cooperative, one vote each. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-10-taxi-coop",
+    "text": "",
+    "alt_text": "Tap a Taxi Ireland is Ireland’s driver-owned taxi co-op app, built for everyday trips and airport journeys.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "applevis.com.web.brid.gy",
+    "expected": true, "note": "False negative 2026-12-10. A driver-owned taxi co-op app for everyday trips. // pragma: allowlist secret"
   }
 ]

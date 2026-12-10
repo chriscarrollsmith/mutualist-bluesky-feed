@@ -329,9 +329,9 @@ _STRONG_POSITIVE = re.compile(
       | put\s+together\s+a\s+co-?op\b(?!\s+(?:game|games|team|server|mode)\b)
       | co-?operative\s+global\s+music\b
       | cooperative\s+\#?filmfestivals?\b
-      | \bcooperative\s+of\b(?:\s+[\w,]+){0,8}\s+
-        (?:photographers?|writers?|artists?|editors?|journalists?|musicians?|farmers?)\b
-        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bcooperative\s+of\b(?:\s+[\w,'’-]+){0,8}\s+
+        (?:photographers?|writers?|artists?|editors?|journalists?|musicians?|filmmakers?|farmers?)\b
+        (?!\s+(?:board[\s-]games?|(?:board\s+)?games?|mode|gameplay)\b)
       | \bco-?ops?\s+of\b(?:\s+[\w,]+){0,8}\s+
         (?:photographers?|writers?|artists?|editors?|journalists?|musicians?)\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
@@ -525,6 +525,22 @@ _STRONG_POSITIVE = re.compile(
         .{0,200}\bsolar\b
       | \bsolar\b.{0,200}\bneighbors\s+co-?ops?\b
         (?!\s+(?:shares?|(?:board\s+)?games?|mode|gameplay)\b)
+      | customer-owned\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | driver-owned\s+taxi\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | coop[eé]ratives?\s+de\s+livres\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?)\b)
+      | coop[eé]ratives?\s+de\s+planteurs?\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?)\b)
+      | r[eé]seaux?\s+soci(?:al|aux)\b
+        (?:(?!\b(?:jeu|jeux|games?|logement|cr[eé]dits?)\b).){0,200}
+        sous\s+forme\s+de\s+coop[eé]ratives?\b
+      | mara[iî]chers?.{0,180}coop[eé]ratives?\b
+      | coop[eé]ratives?.{0,180}mara[iî]chers?\b
+      | own\s+the\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+        .{0,60}\bone\s+vote\s+each\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -738,7 +754,9 @@ _INSTITUTION_CUE = re.compile(
 # A Kropotkin title on wildlife or interspecies cooperation is biology.
 # A comic punchline about a co-op Hooters is not a cooperative.
 # A first-person plan to open a non-profit co-op is a personal wish,
-# not an institution people can use.
+# not an institution people can use. Wanting to be a co-op founder is
+# the same wish. A token-priced cooperative, including a tkn.fun pitch,
+# is a crypto offering.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
@@ -789,6 +807,11 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | non-?profit\s+cooperative\s+organization\b.{0,240}\blibrar(?:y|ies)\b
       | \bso\s+I\s+can\s+open\s+a\b.{0,60}
         \bnon[\s-]?profit\s+co[\s-]?(?:operatives?|ops?)\b
+      | \bi\s+want\s+to\s+be\b.{0,80}
+        \bco[\s-]?(?:operatives?|ops?)\s+founders?\b
+      | \btoken\s+value\b.{0,160}\bco[\s-]?(?:operatives?|ops?)\b
+      | \bco[\s-]?(?:operatives?|ops?)\b.{0,160}\btoken\s+value\b
+      | \btkn\.fun\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -855,6 +878,11 @@ _HARD_NEGATIVE = re.compile(
       | non-?profit\s+cooperative\s+organization\b.{0,240}\blibrar(?:y|ies)\b
       | \bso\s+I\s+can\s+open\s+a\b.{0,60}
         \bnon[\s-]?profit\s+co[\s-]?(?:operatives?|ops?)\b
+      | \bi\s+want\s+to\s+be\b.{0,80}
+        \bco[\s-]?(?:operatives?|ops?)\s+founders?\b
+      | \btoken\s+value\b.{0,160}\bco[\s-]?(?:operatives?|ops?)\b
+      | \bco[\s-]?(?:operatives?|ops?)\b.{0,160}\btoken\s+value\b
+      | \btkn\.fun\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
