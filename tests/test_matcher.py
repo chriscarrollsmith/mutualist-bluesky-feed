@@ -2887,3 +2887,81 @@ def test_spirit_surface_word_order() -> None:
     )
     assert cooperative_housing.matched is True
     assert cooperative_housing.reason == 'decision_keep:spirit_account:0.910'
+
+
+def test_cooperative_forms_missed_on_2026_12_11() -> None:
+    cases = [
+        'La coopérative La Périgourdine mobilise 300 000 euros face au défi climatique.',
+        (
+            'L’Autorité de la concurrence autorise la fusion des groupes '
+            'coopératifs agricoles Terrena et Agrial.'
+        ),
+        (
+            'Polykultur is a consumer-driven cooperative. Our supermarket will be '
+            'owned and run by its members.'
+        ),
+        'Theta, a cooperative-run Danish social network built around groups, drew 86,000 sign-ups.',
+        (
+            '“Insurance” was originally a cooperative group of people agreeing to share '
+            'resources held in reserve.'
+        ),
+        'There can be no criminal intent in resisting injustice. —Lysander Spooner',
+        (
+            'Lehigh Valley Dairy Farms is owned by dairy farmers: a national co-op '
+            'bought it out of a bankruptcy in 2020.'
+        ),
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    cirhyo = match_post(
+        'Un adhérent porte un projet près du lac de Vassivière.',
+        alt_text=(
+            'La coopérative Cirhyo est implantée depuis longtemps en Creuse. '
+            'Ici, un élevage existant depuis 1994.'
+        ),
+    )
+    assert cirhyo.matched is True  # // pragma: allowlist secret
+    assert cirhyo.reason == 'strong_positive'
+
+    basel = match_post(
+        'Basel sports clubs unite to plan a new arena.',
+        alt_text=(
+            'Four top-level sports clubs in the Basel region have formed a '
+            'cooperative to plan a new sports arena.'
+        ),
+    )
+    assert basel.matched is True  # // pragma: allowlist secret
+    assert basel.reason == 'strong_positive'
+
+    zakumuka = match_post(
+        '',
+        alt_text=(
+            'ZAKUMUKA COOPERATIVE SEEKS LIVESTOCK MARKETS TO SUPPORT DROUGHT-HIT '
+            'FARMERS. Zakumuka Farmers Cooperative is seeking reliable buyers.'
+        ),
+    )
+    assert zakumuka.matched is True  # // pragma: allowlist secret
+    assert zakumuka.reason == 'strong_positive'
+
+    drops = [
+        'La coopérative TyGAMES c’est pour très bientôt ! Il faudrait encore 23 parts sociales.',
+        'La coopérative Lait jeu sort vendredi.',
+        'Souscrivez 23 parts sociales de la coopérative BelleÉtoile avant vendredi.',
+        'Les groupes coopératifs agricoles de jeu sortent vendredi.',
+        'The cooperative livestock breeding study is out.',
+        'They formed a cooperative agreement to buy the hall.',
+        'They formed a cooperative board game about a sports arena.',
+        'The consumer-driven cooperative board game ships Friday.',
+        'A cooperative-run game server opens Friday.',
+        'A cooperative group of people agreeing to share a board game.',
+        'Owned by dairy farmers: a national co-op board game bought the brand.',
+        'Iowa’s largest farm cooperative is suing its former CEO.',
+        'Red billed Blue Magpies practice cooperative breeding.',
+        'At the Consolidated Farmers Cooperative Elevator, the scale ticket is the only scripture.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text

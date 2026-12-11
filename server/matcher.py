@@ -541,6 +541,36 @@ _STRONG_POSITIVE = re.compile(
       | own\s+the\s+cooperatives?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
         .{0,60}\bone\s+vote\s+each\b
+      | \bla\s+coop[eé]rative\s+
+        (?-i:
+          (?:La\s+|Le\s+|L['’])?
+          (?!(?i:\S*games?\b))
+          [A-ZÀ-ÖØ-Þ][\wÀ-ÿ'’-]{2,}\b
+        )
+        (?!\s+(?:jeu|jeux|games?|logements?|cr[eé]dits?|habitations?)\b)
+      | groupes?\s+coop[eé]ratifs?\s+agricoles\b
+        (?!(?:\s+\w+){0,6}\s+
+          (?:jeu|jeux|games?|logements?|cr[eé]dits?|habitations?)\b)
+      | \bcooperatives?\b
+        (?!\s+(?:breeding|(?:board\s+)?games?|mode|gameplay)\b)
+        (?:(?!\b(?:breeding|(?:board\s+)?games?)\b).){0,50}
+        \blivestock\b
+        (?!\s+breeding\b)
+      | formed\s+a\s+cooperatives?\b
+        (?!(?:\s+\w+){0,8}\s+
+          (?:(?:board\s+)?games?|mode|gameplay|agreements?|housing|apartments?)\b)
+      | consumer[\s-]driven\s+cooperatives?\b
+        (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative[\s-]run\b
+        (?!\s+(?:(?:board\s+)?games?|servers?|modes?|gameplay)\b)
+      | cooperative\s+group\s+of\s+people\s+agreeing\s+to\s+share\b
+        (?!(?:\s+\w+){0,6}\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bdairy\s+farmers\b
+        (?:(?!\b(?:(?:board\s+)?games?|gameplay)\b).){0,180}
+        \bnational\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | (?:resisting\s+injustice|criminal\s+intent)[\s\S]{0,120}lysander\s+spooner\b
+      | lysander\s+spooner\b[\s\S]{0,120}(?:resisting\s+injustice|criminal\s+intent)
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -604,6 +634,7 @@ _MUTUALIST_CONTEXT = re.compile(
       | proudhonian
       | josiah\s+warren
       | benjamin\s+tucker
+      | lysander\s+spooner
       | william\s+b\.?\s+greene
       | dyer\s+lum
       | kevin\s+carson
@@ -812,6 +843,7 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | \btoken\s+value\b.{0,160}\bco[\s-]?(?:operatives?|ops?)\b
       | \bco[\s-]?(?:operatives?|ops?)\b.{0,160}\btoken\s+value\b
       | \btkn\.fun\b
+      | \bparts?\s+sociales\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -883,6 +915,7 @@ _HARD_NEGATIVE = re.compile(
       | \btoken\s+value\b.{0,160}\bco[\s-]?(?:operatives?|ops?)\b
       | \bco[\s-]?(?:operatives?|ops?)\b.{0,160}\btoken\s+value\b
       | \btkn\.fun\b
+      | \bparts?\s+sociales\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,

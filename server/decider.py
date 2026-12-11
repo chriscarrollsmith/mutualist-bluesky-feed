@@ -31,7 +31,7 @@ DEFAULT_API_URL = 'https://openrouter.ai/api/alpha/decisions'
 DEFAULT_KEEP_MIN = 0.5
 DEFAULT_TIMEOUT_S = 8.0
 DEFAULT_MAX_TEXT_CHARS = 2000
-PROMPT_VERSION = 'institution-keep-v9'
+PROMPT_VERSION = 'institution-keep-v10'
 SPIRIT_PROMPT_VERSION = 'spirit-account-v2'
 SPIRIT_MIN = 0.58
 VOICE_MIN = 0.70
@@ -59,7 +59,9 @@ _KEEP_QUESTION: dict[str, Any] = {
             'federated commune; Bookchin, libertarian municipalism, and social ecology '
             'when the post is about communes or assemblies; democratic confederalism '
             "when the post is about councils, cooperatives, or women's institutions. "
-            'Contract and assembly both belong. ' + BIOLOGICAL_EXCLUSION + ' is out of scope. '
+            'Contract and assembly both belong. '
+            'A quotation from Lysander Spooner on resisting injustice stays in scope '
+            'when it does not celebrate violence. ' + BIOLOGICAL_EXCLUSION + ' is out of scope. '
             'A title that only captions wildlife, a trail camera, or interspecies '
             'cooperation stays out of scope. '
             'A joke, comic, or punchline that only names a cooperative as the gag is '
@@ -84,7 +86,8 @@ _KEEP_QUESTION: dict[str, Any] = {
                 'resistance are fine. Argument between contract and assembly is '
                 'fine. Collective org news without a personal hardship pitch is fine. '
                 'A co-op explaining that member dues fund the service is in scope, '
-                'including when the contrast is an ad-funded platform.'
+                'including when the contrast is an ad-funded platform. '
+                'A quotation from Lysander Spooner on non-violent resistance stays in scope.'
             ),
             'false': (
                 'Off-topic, hostile, unclear, or out of scope. Includes right-wing '
