@@ -5140,5 +5140,98 @@
     "split": "dev",
     "author_handle": "applevis.com.web.brid.gy",
     "expected": true, "note": "False negative 2026-12-10. A driver-owned taxi co-op app for everyday trips. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-11-perigourdine",
+    "text": "Boulazac-Isle-Manoire : la coopérative La Périgourdine mobilise 300 000 euros face au défi climatique",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "sudouest-24.bsky.social",
+    "expected": true, "note": "False negative 2026-12-11. The agricultural cooperative La Périgourdine funds member equipment at its general assembly. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-11-groupes-agricoles",
+    "text": "[Concentrations] L’Autorité de la concurrence donne son feu vert à la fusion des groupes coopératifs agricoles Terrena et Agrial, sous réserve d’engagements. La nouvelle entité issue de l’opération deviendra la coopérative la plus importante de France.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "autoritedelaconcurrence.fr",
+    "expected": true, "note": "False negative 2026-12-11. The competition authority cleared the Terrena and Agrial agricultural cooperative merger. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-11-polykultur",
+    "text": "What is Polykultur? Polykultur is a consumer-driven cooperative. This means our supermarket will be owned and run by its members.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "self-management.bsky.social",
+    "expected": true, "note": "False negative 2026-12-11. Polykultur is a member-owned consumer cooperative supermarket. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-11-cooperative-run",
+    "text": "Theta, a cooperative-run Danish social network built around groups, drew 86,000 sign-ups in two days against a goal of 50,000 for 2028.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "kraxla.eurosky.social",
+    "expected": true, "note": "False negative 2026-12-11. Theta is a cooperative-run Danish social network. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-11-cooperative-insurance",
+    "text": "“Insurance” was originally a cooperative group of people agreeing to share resources held in reserve in case members needed those reserves for hard times.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "athenaveritas.bsky.social",
+    "expected": true, "note": "False negative 2026-12-11. Insurance described as a cooperative group sharing reserves. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-11-lysander-spooner",
+    "text": "There can be no criminal intent in resisting injustice.\n—Lysander Spooner",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "sorinekant.bsky.social",
+    "expected": true, "note": "False negative 2026-12-11. Lysander Spooner on resisting injustice. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-11-dairy-national-coop",
+    "text": "Lehigh Valley Dairy Farms — the milk in eastern Pennsylvania supermarkets and corner stores — is owned by dairy farmers. Not because it started that way: a national co-op bought it out of a bankruptcy in 2020.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "cleartxt.bsky.social",
+    "expected": true, "note": "False negative 2026-12-11. Dairy farmers own the brand because a national co-op bought it. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-11-cirhyo",
+    "text": "Elle a été mise récemment sous le feu des projecteurs à la suite du projet porté par l’un de ses adhérents près du lac de Vassivière.",
+    "alt_text": "La coopérative Cirhyo est implantée depuis longtemps en Creuse. Ici, un élevage existant depuis 1994 à Jouillat.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "lamontagne-creuse.bsky.social",
+    "expected": true, "note": "False negative 2026-12-11. The livestock cooperative Cirhyo, established in Creuse. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-11-basel-cooperative",
+    "text": "Basel sports clubs unite to plan a new arena",
+    "alt_text": "Four top-level sports clubs in the Basel region have formed a cooperative to plan a new sports arena and address the shortage of suitable halls.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "dailyalpine.com",
+    "expected": true, "note": "False negative 2026-12-11. Sports clubs formed a cooperative to plan a shared arena. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-11-zakumuka",
+    "text": "",
+    "alt_text": "ZAKUMUKA COOPERATIVE SEEKS LIVESTOCK MARKETS TO SUPPORT DROUGHT-HIT FARMERS. Zakumuka Farmers Cooperative is seeking reliable buyers to help farmers.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "namibiannews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-11. Zakumuka Farmers Cooperative is seeking livestock markets for drought-hit farmers. // pragma: allowlist secret"
   }
 ]
