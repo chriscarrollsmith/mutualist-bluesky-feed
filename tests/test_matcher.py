@@ -2965,3 +2965,95 @@ def test_cooperative_forms_missed_on_2026_12_11() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def _math_bold(text: str) -> str:
+    """Mathematical sans-serif bold, the styled header some posts use."""
+    out: list[str] = []
+    for char in text:
+        if 'A' <= char <= 'Z':
+            out.append(chr(0x1D5D4 + ord(char) - ord('A')))
+        elif 'a' <= char <= 'z':
+            out.append(chr(0x1D5EE + ord(char) - ord('a')))
+        else:
+            out.append(char)
+    return ''.join(out)
+
+
+def test_cooperative_forms_missed_on_2026_12_12() -> None:
+    cases = [
+        '76% said they were interested in joining or establishing a cooperative.',
+        'Joining the Sakri sugar mill cooperative means committing to supply cane.',
+        'The association proposed an ONDC-linked Bharat Kirana cooperative.',
+        (
+            'The cooperative economy we forgot: farmers who once pooled a shipment '
+            'of sheep came to own dairies, shops and factories.'
+        ),
+        'The Lexington Cooperative Market has become a foothold for local food startups.',
+        (
+            'Takaful is co-operative insurance: members cooperate for their common good '
+            'and hold the reserves together.'
+        ),
+        'Yamato Fisheries Cooperative will repurpose its salmon hatchery.',
+        'Une cartographie des plateformes coopératives est en ligne.',
+        'L’annuaire des coopératives recense les SCOP et les SCIC.',
+        (
+            'Community investment co-operatives, or opportunity development '
+            'co-operatives, help rural communities access local capital.'
+        ),
+        'La coopérative du haricot de Tarbes fait face aux canicules.',
+        'La coopérative des planteurs de choux de la région lyonnaise.',
+        'Une coopérative alimentaire locale avertit ses clients d’une pénurie.',
+        'Vizianagaram is preparing elections to 65 cooperative societies.',
+        'La ricerca ha coinvolto 250 cooperative, su nuove generazioni di lavoratori.',
+        'Dutch dairy co-op FrieslandCampina sold its Romanian operations.',
+        'The East London GPU Co-op provides local AI to its members.',
+        (
+            'Theta hit 86,000 signups, so the open question is governance: '
+            "Os&Data's cooperative model has to absorb them."
+        ),
+        'Présentation de la coopérative à l’école E2C, pour de nouvelles vocations.',
+        _math_bold('Presentation de la cooperative a l ecole.'),
+        'Pennsylvania made starting a worker co\u2011op easier.',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    drops = [
+        'They are establishing a cooperative housing project on the block.',
+        'They are establishing a cooperative board game this fall.',
+        'The sugar mill cooperative board game ships Friday.',
+        'The Kirana cooperative board game ships Friday.',
+        'The cooperative economy board game ships Friday.',
+        'Read the cooperative market economy chapter.',
+        'The cooperative market board game ships Friday.',
+        'The co-operative insurance board game ships Friday.',
+        'The fisheries cooperative board game ships Friday.',
+        'Les plateformes coopératives de jeu sortent vendredi.',
+        'The community investment co-operative housing lottery closed.',
+        'The opportunity development co-operative board game ships Friday.',
+        'La coopérative du jeu sort vendredi.',
+        'La coopérative du logement est complète.',
+        'La coopérative des planteurs de jeu sort vendredi.',
+        'La coopérative alimentaire de jeu sort vendredi.',
+        'The housing cooperative societies board meets Friday.',
+        'The electric cooperative societies filed a rate case.',
+        'The 12 cooperative board game ships Friday.',
+        'Notes on 12 cooperative breeding pairs.',
+        'The dairy co-op board game ships Friday.',
+        'The GPU co-op board game ships Friday.',
+        "Theta's cooperative model board game ships Friday.",
+        'Présentation de la coopérative de jeu vendredi.',
+        (
+            'The Alliance co-op is handing out millions to its farmer shareholders, '
+            'a meaty dividend. #Satire'
+        ),
+        'Small Press Futures launched a crowdfunder for a cooperatively run bookshop.',
+        'Overflow is a cooperative ledger: earn points, then spend them on your own issues.',
+        "Ca l'Ordit cooperative housing reaches 60% completion.",
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
