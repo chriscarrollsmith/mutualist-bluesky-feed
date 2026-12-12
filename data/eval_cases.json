@@ -5233,5 +5233,176 @@
     "split": "holdout",
     "author_handle": "namibiannews.bsky.social",
     "expected": true, "note": "False negative 2026-12-11. Zakumuka Farmers Cooperative is seeking livestock markets for drought-hit farmers. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-olive-cooperative",
+    "text": "Kurdistan olive growers were asked about cooperative membership.",
+    "alt_text": "76.7% said they were interested in joining or establishing a cooperative, while 5% reported current membership.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "diningandcooking.bsky.social",
+    "expected": true, "note": "False negative 2026-12-12. Olive growers interested in joining or establishing a cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-sugar-mill",
+    "text": "Joining Bihar’s proposed Raiyam or Sakri sugar mill cooperative means committing to supply cane.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "makhanamornings.bsky.social",
+    "expected": true, "note": "False negative 2026-12-12. Farmer membership in a sugar mill cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-kirana",
+    "text": "It has also proposed an ONDC-linked Bharat Kirana cooperative for neighborhood stores.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "theceomagazine.bsky.social",
+    "expected": true, "note": "False negative 2026-12-12. A proposed cooperative of kirana stores. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-iceland",
+    "text": "Iceland — the cooperative economy we forgot.",
+    "alt_text": "How farmers who once pooled a shipment of sheep came to own dairies, shops and factories.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "proutistuniversal.bsky.social",
+    "expected": true, "note": "False negative 2026-12-12. Farmers who pooled a shipment and came to own dairies and shops. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-lexington",
+    "text": "The Lexington Cooperative Market has become a foothold for local food startups.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "buffalonews.com",
+    "expected": true, "note": "False negative 2026-12-12. A grocery cooperative market supporting local food businesses. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-takaful",
+    "text": "I learned about cooperative insurance in Muslim countries.",
+    "alt_text": "TAKAFUL (CO-OPERATIVE INSURANCE). Mutual insurance systems such as takaful: members cooperate for their common good.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "samiraali.bsky.social",
+    "expected": true, "note": "False negative 2026-12-12. Takaful as member-owned cooperative insurance. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-fisheries",
+    "text": "Smolt signed an agreement with Yamato Fisheries Cooperative to repurpose a salmon hatchery.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "blueeconomynews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-12. A fisheries cooperative putting its hatchery to work. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-coopnation",
+    "text": "Une cartographie des entreprises en SCOP, SCIC, CAE et plateformes coopératives.",
+    "alt_text": "L’annuaire des coopératives, avec un bouton pour référencer une coopérative.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "bearstech.com",
+    "expected": true, "note": "False negative 2026-12-12. A directory of SCOP, SCIC, CAE, and cooperative platforms. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-alberta-investment",
+    "text": "How cooperative structures can help rural communities access local capital.",
+    "alt_text": "Community investment co-operatives, or opportunity development co-operatives, in Alberta.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "cdjplus.bsky.social",
+    "expected": true, "note": "False negative 2026-12-12. Alberta community investment co-operatives. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-haricot",
+    "text": "Le haricot tarbais menacé par les canicules.",
+    "alt_text": "La coopérative du haricot de Tarbes fait face aux canicules.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "news-flows-fr.bsky.social",
+    "expected": true, "note": "False negative 2026-12-12. The Tarbes bean cooperative facing heat waves. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-planteurs",
+    "text": "Découvrez la création de la coopérative des planteurs de choux de la région lyonnaise.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "libtraitsdunion.bsky.social",
+    "expected": true, "note": "False negative 2026-12-12. A planters’ cooperative in the Lyon region. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-alimentaire",
+    "text": "Grippe aviaire : vers une pénurie de dindes ?",
+    "alt_text": "Une coopérative alimentaire locale avertit ses clients que la grippe aviaire pèse sur ses approvisionnements.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "mediasca.skyfleet.blue",
+    "expected": true, "note": "False negative 2026-12-12. A local food cooperative warning members about supply. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-societies",
+    "text": "Vizianagaram is preparing for elections to 65 cooperative societies, with about 90,000 voters.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "thechenabtimes.com",
+    "expected": true, "note": "False negative 2026-12-12. Elections in 65 cooperative societies. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-bologna",
+    "text": "Bologna: una ricerca ha coinvolto 250 cooperative, su nuove generazioni di lavoratori.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "massimomarciano.bsky.social",
+    "expected": true, "note": "False negative 2026-12-12. A study of 250 cooperatives and the next generation of workers. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-dairy-coop",
+    "text": "FrieslandCampina to sell its Romanian business.",
+    "alt_text": "Dutch dairy co-op FrieslandCampina has signed a deal to sell its Romanian operations.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "euwatch.live",
+    "expected": true, "note": "False negative 2026-12-12. A Dutch dairy co-op selling a subsidiary. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-gpu-coop",
+    "text": "Locally run co-operatives could democratise the tech.",
+    "alt_text": "This is the East London GPU Co-op, a co-operative active since this summer to provide AI locally.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "index.opendemocracy.net.ap.brid.gy",
+    "expected": true, "note": "False negative 2026-12-12. The East London GPU Co-op, a member compute cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-theta-model",
+    "text": "Theta hit 86,000 signups, so the open question is governance: Os&Data's cooperative model has to absorb a user base that arrived years ahead of plan.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "yomimonoid.bsky.social",
+    "expected": true, "note": "False negative 2026-12-12. Governance of Theta’s cooperative model after a signup surge. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-12-presentation",
+    "text": "Présentation de la coopérative. Elles étaient invitées à l’école E2C pour faire naître de nouvelles vocations.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "medicoopfrance.bsky.social",
+    "expected": true, "note": "False negative 2026-12-12. A cooperative presenting itself at a school. // pragma: allowlist secret"
   }
 ]

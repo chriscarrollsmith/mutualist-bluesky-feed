@@ -35,6 +35,7 @@ That lane runs only while a decider is active, and it fails closed otherwise.
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any, cast
@@ -569,6 +570,51 @@ _STRONG_POSITIVE = re.compile(
         (?:(?!\b(?:(?:board\s+)?games?|gameplay)\b).){0,180}
         \bnational\s+co-?ops?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | establishing\s+a\s+cooperatives?\b
+        (?!(?:\s+\w+){0,6}\s+
+          (?:housing|apartments?|(?:board\s+)?games?|mode|gameplay)\b)
+      | sugar\s+mill\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | kirana\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+economy\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+        .{0,80}\bfarmers\b
+      | cooperative\s+market\b
+        (?!\s+(?:econom(?:y|ies)|(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?operative\s+insurance\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | fisheries\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | plateformes?\s+coop[eé]ratives?\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?)\b)
+      | annuaire\s+des\s+coop[eé]ratives?\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?)\b)
+      | community\s+investment\s+co-?operatives?\b
+        (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay)\b)
+      | opportunity\s+development\s+co-?operatives?\b
+        (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay)\b)
+      | la\s+coop[eé]rative\s+du\s+
+        (?!(?:jeu|jeux|games?|cr[eé]dits?|logement|habitations?)\b)
+      | coop[eé]ratives?\s+des\s+planteurs?\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?)\b)
+      | coop[eé]rative\s+alimentaire\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?|habitations?)\b)
+      | (?<!housing\s)(?<!electric\s)(?<!utility\s)
+        cooperative\s+societies\b
+        (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay)\b)
+      | \b\d{2,}\s+cooperative\b
+        (?!\s+(?:breeding|(?:board\s+)?games?|mode|gameplay)\b)
+      | dairy\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | gpu\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \btheta\b
+        (?:(?!\b(?:(?:board\s+)?games?|gameplay)\b).){0,180}
+        \bcooperative\s+model\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | pr[eé]sentation\s+de\s+la\s+coop[eé]rative\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?)\b)
       | (?:resisting\s+injustice|criminal\s+intent)[\s\S]{0,120}lysander\s+spooner\b
       | lysander\s+spooner\b[\s\S]{0,120}(?:resisting\s+injustice|criminal\s+intent)
     )
@@ -1086,8 +1132,25 @@ _HANDLE_MENTION = re.compile(r'(?<![\w.])@[\w.-]+', flags=re.UNICODE)
 _EMBED_TEXT_MAX = 320
 
 
+# Compatibility forms (mathematical bold) and unicode hyphens otherwise hide
+# a co-op phrase from the same floor that plain text would hit.
+_UNICODE_HYPHENS = str.maketrans(
+    {
+        '\u2010': '-',
+        '\u2011': '-',
+        '\u2012': '-',
+        '\u2013': '-',
+        '\u2014': '-',
+        '\u2212': '-',
+        '\ufe63': '-',
+        '\uff0d': '-',
+    }
+)
+
+
 def _normalize(text: str) -> str:
-    return re.sub(r'\s+', ' ', text or '').strip()
+    folded = unicodedata.normalize('NFKC', text or '').translate(_UNICODE_HYPHENS)
+    return re.sub(r'\s+', ' ', folded).strip()
 
 
 # A capitalized given name plus Mondragon is a person. The federation is the
