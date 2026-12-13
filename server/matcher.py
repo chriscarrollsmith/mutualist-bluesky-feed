@@ -615,6 +615,24 @@ _STRONG_POSITIVE = re.compile(
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | pr[eé]sentation\s+de\s+la\s+coop[eé]rative\b
         (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?)\b)
+      | coop[eé]ratives?\s+porcines?\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?)\b)
+      | porcine\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | [eé]dit[eé]e?s?\b(?:\s+\S+){0,6}\s+par\s+une\s+coop[eé]rative\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?)\b)
+      | cooperative\s+nursery\s+schools?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | art\s+co[\s-]?ops?\s+galler(?:y|ies)\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?op\s+bookstores?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?op\s+booksellers?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | seminary\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | (?<!not\s)legally\s+a\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay|apartments?|buildings?|listings?|housing)\b)
       | (?:resisting\s+injustice|criminal\s+intent)[\s\S]{0,120}lysander\s+spooner\b
       | lysander\s+spooner\b[\s\S]{0,120}(?:resisting\s+injustice|criminal\s+intent)
     )
