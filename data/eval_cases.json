@@ -5404,5 +5404,72 @@
     "split": "holdout",
     "author_handle": "medicoopfrance.bsky.social",
     "expected": true, "note": "False negative 2026-12-12. A cooperative presenting itself at a school. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-13-porcine-cooperative",
+    "text": "Après Royère-de-Vassivière, l’opposition à Cirhyo gagne le secteur d’Évaux-les-Bains, où la coopérative porcine accompagne plusieurs projets d’agrandissement d’élevages.",
+    "alt_text": "Plusieurs exploitations sont accompagnées par la coopérative porcine Cirhyo dans l’est de la Creuse.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "lamontagne-creuse.bsky.social",
+    "expected": true, "note": "False negative 2026-12-13. The pig cooperative Cirhyo accompanying herd expansions. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-13-edited-by-cooperative",
+    "text": "Un média à lire : Alternatives économiques, mensuel et site d'information économique, sociale et écologique, édité depuis 1980 par une coopérative.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "lacrue.media",
+    "expected": true, "note": "False negative 2026-12-13. Alternatives économiques, a magazine edited by a cooperative since 1980. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-13-nursery-school",
+    "text": "The Cooperative Nursery School in Urbana is one of the oldest preschools in the area, and they have a series of events coming up.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "wcia3news.bsky.social",
+    "expected": true, "note": "False negative 2026-12-13. The Cooperative Nursery School in Urbana, a parent preschool. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-13-art-co-op-gallery",
+    "text": "our local art co op gallery has closed after 25 yrs support local art & artists",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "pmgibbs.bsky.social",
+    "expected": true, "note": "False negative 2026-12-13. A local art co-op gallery that closed after 25 years. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-13-seminary-bookstores",
+    "text": "Seminary Co-op Bookstores: the board had the option to bargain in good faith.",
+    "alt_text": "Board of Directors | Seminary Co-op Bookstores",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "restructures.bsky.social",
+    "expected": true, "note": "False negative 2026-12-13. The Seminary Co-op Bookstores board. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-13-seminary-booksellers",
+    "text": "Sem Co-op booksellers say union was busted after two years without a contract.",
+    "alt_text": "Management and the board at the Seminary Co-op had the option to bargain in good faith.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "restructures.bsky.social",
+    "expected": true, "note": "False negative 2026-12-13. Seminary Co-op booksellers on the board's refusal to bargain. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-13-legally-a-coop",
+    "text": "The signup process might look weird to non-UK folk because it's legally a co-op, but co-ops are awesome so stick with it",
+    "alt_text": "If you work in or around tech and want to build a better tech industry, join us. hopeful.technology",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "miaout.bsky.social",
+    "expected": true, "note": "False negative 2026-12-13. Joining a tech group that is legally a co-op. // pragma: allowlist secret"
   }
 ]

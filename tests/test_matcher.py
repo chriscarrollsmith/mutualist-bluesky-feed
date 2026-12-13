@@ -3057,3 +3057,41 @@ def test_cooperative_forms_missed_on_2026_12_12() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_13() -> None:
+    cases = [
+        'Plusieurs exploitations sont accompagnées par la coopérative porcine Cirhyo.',
+        'The porcine cooperative is expanding three existing herds.',
+        'Alternatives économiques, mensuel édité depuis 1980 par une coopérative.',
+        'The Cooperative Nursery School in Urbana is one of the oldest preschools in the area.',
+        'Our local art co op gallery has closed after 25 years.',
+        'Management at Seminary Co-op Bookstores refused to bargain.',
+        'Sem Co-op booksellers say the union was busted after two years without a contract.',
+        'The board at the Seminary Co-op had the option to bargain in good faith.',
+        "The signup looks odd to non-members because it's legally a co-op.",
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    drops = [
+        'La coopérative porcine de jeu sort vendredi.',
+        'Un mensuel édité depuis 1980 par une coopérative de jeu.',
+        'The cooperative nursery school board game ships Friday.',
+        'The cooperative nursery opened for spring seedlings.',
+        'The art co op gallery board game ships Friday.',
+        'The co-op bookstore board game ships Friday.',
+        'The co-op bookseller board game ships Friday.',
+        'The seminary co-op board game ships Friday.',
+        "It's legally a co-op apartment, so the board must approve the sublet.",
+        "It's legally a co-op building with a rental unit.",
+        "It's not legally a co-op, just a group chat.",
+        'Pub quiz cooperative returned a surplus spent on curry.',
+        'The Rego Park co-op upgraded its attic insulation.',
+        'Brie was half price in the co op.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
