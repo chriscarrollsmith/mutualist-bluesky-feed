@@ -633,6 +633,24 @@ _STRONG_POSITIVE = re.compile(
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | (?<!not\s)legally\s+a\s+co-?ops?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay|apartments?|buildings?|listings?|housing)\b)
+      | \bcocoa\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bworker(?:s['’]?|['’]s)?\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \brepair[\s-]co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bace\s+hardwares?\b.{0,160}\bco-?ops?\b
+      | \bshifts?\s+at\s+my\s+art\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bco-?op\s+authors?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bon\s+our\s+shelves\b.{0,280}\bour\s+co-?ops?\b
+      | \bseaweed\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bcooperative\s+marketing\s+organizations?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \blocal\s+farm\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | (?:resisting\s+injustice|criminal\s+intent)[\s\S]{0,120}lysander\s+spooner\b
       | lysander\s+spooner\b[\s\S]{0,120}(?:resisting\s+injustice|criminal\s+intent)
     )
@@ -846,7 +864,8 @@ _INSTITUTION_CUE = re.compile(
 # A register round-up is checkout charity, not the cooperative.
 # Mondragon the federation is not a given name followed by Mondragon.
 # A fuel-price board that names a community cooperative is a rate notice.
-# A Kropotkin title on wildlife or interspecies cooperation is biology.
+# A Kropotkin title on wildlife, interspecies cooperation, or an evolutionary
+# superpower in organisms is biology.
 # A comic punchline about a co-op Hooters is not a cooperative.
 # A first-person plan to open a non-profit co-op is a personal wish,
 # not an institution people can use. Wanting to be a co-op founder is
@@ -895,6 +914,7 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | co-?(?:operatives?|ops?)\b.{0,200}\b\d+(?:\.\d+)?p/l\b
       | interspecies\s+cooperation\b
       | fascinating\s+bit\s+of\s+biology\b
+      | \bkropotkin\b.{0,240}\bevolutionary\s+superpower\b.{0,80}\borganisms\b
       | co-?ops?\s+hooters\b
       | \bregister\s+round[\s-]?ups?\b
       | \bfrom\s+the\s+food\s+co[\s-]?(?:operatives?|ops?)(?:['’]s)?\s+hot\s+bars?\b
@@ -967,6 +987,7 @@ _HARD_NEGATIVE = re.compile(
       | co-?(?:operatives?|ops?)\b.{0,200}\b\d+(?:\.\d+)?p/l\b
       | interspecies\s+cooperation\b
       | fascinating\s+bit\s+of\s+biology\b
+      | \bkropotkin\b.{0,240}\bevolutionary\s+superpower\b.{0,80}\borganisms\b
       | co-?ops?\s+hooters\b
       | \bregister\s+round[\s-]?ups?\b
       | \bfrom\s+the\s+food\s+co[\s-]?(?:operatives?|ops?)(?:['’]s)?\s+hot\s+bars?\b

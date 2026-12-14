@@ -3095,3 +3095,69 @@ def test_cooperative_forms_missed_on_2026_12_13() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_14() -> None:
+    cases = [
+        (
+            'Cocoa cooperatives in Uganda’s Rwenzori region help smallholder '
+            'farmers meet Organic and Fairtrade standards.'
+        ),
+        'Worker co-operatives for the 21st century address inequality through worker-ownership.',
+        'Most Ace Hardwares are independently owned and the governing structure is a co-op.',
+        "I'm working one of my shifts at my art co-op.",
+        (
+            'One of my co-op authors moved to a traditional publisher. '
+            'We vote in January on whether we remain a co-op.'
+        ),
+        (
+            "Want a book that isn't on our shelves? Special orders close today "
+            "if you aren't local to our co-op."
+        ),
+        'Former Apple store workers launched a repair co-op for out-of-warranty repairs.',
+        'They are opening a tech repair co-op after the unionized store closed.',
+        'Can a seaweed cooperative trace a rejected lot through its post-harvest training?',
+        (
+            'Cooperative marketing organizations for Hopi craftspeople are '
+            'available on-reservation and off.'
+        ),
+        (
+            'In Burin, the local farm cooperative is hosting solidarity presence '
+            'volunteers and demanding a farmer’s freedom.'
+        ),
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    title = match_post('"Mutual Aid As A Factor Of Evolution", Kropotkin (1902)')
+    assert title.matched is True  # // pragma: allowlist secret
+    assert title.reason == 'strong_positive'
+
+    biology = match_post(
+        'Not to get all Kropotkin up in this discourse, but an ability to work '
+        'together is an evolutionary superpower, both in organisms and political movements.'
+    )
+    assert biology.matched is False
+    assert biology.reason == 'hard_negative'
+
+    drops = [
+        'The cocoa cooperative board game ships Friday.',
+        'The worker co-operative board game ships Friday.',
+        'The repair co-op board game ships Friday.',
+        'The co-op authors board game ships Friday.',
+        'A story in Writers Co-op Production’s anthology is out this week.',
+        'The seaweed cooperative board game ships Friday.',
+        'The cooperative marketing organization board game ships Friday.',
+        'The local farm cooperative board game ships Friday.',
+        "Iowa's largest farm cooperative is suing its former CEO.",
+        'The Lansing Bike Co-op gave away free bikes to local families.',
+        'Say a bike co-op takes requests by email and sorts them with a model.',
+        'Visited a basement pool at a 1920s co-op.',
+        'Go to your local co-op and buy a bag of cinnamon.',
+        'At a repair café, volunteers fix lamps on Saturday.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
