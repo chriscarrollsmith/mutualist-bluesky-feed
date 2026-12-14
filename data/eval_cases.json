@@ -5471,5 +5471,114 @@
     "split": "dev",
     "author_handle": "miaout.bsky.social",
     "expected": true, "note": "False negative 2026-12-13. Joining a tech group that is legally a co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-14-kropotkin-organisms",
+    "text": "Not to get all Kropotkin up in this discourse, but an ability to work together across differences is an evolutionary superpower, both in organisms and political movements.",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "mrjohnmuller.bsky.social",
+    "expected": false, "note": "False positive 2026-12-14. Kropotkin invoked for an evolutionary superpower in organisms. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-14-cocoa-cooperatives",
+    "text": "Cocoa cooperatives in Uganda’s Rwenzori region help smallholder farmers meet Organic and Fairtrade standards.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "apoideanews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-14. Cocoa cooperatives helping Ugandan farmers meet certification standards. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-14-worker-co-operatives",
+    "text": "In his review of Cooperatives in the 21st Century, Colin Talbot explores how worker-ownership can support healthy free markets.",
+    "alt_text": "Worker co-operatives for the 21st Century? A review of how worker-ownership can address economic inequality.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "apoideanews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-14. A review of worker co-operatives and worker-ownership. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-14-ace-hardware",
+    "text": "Most Ace Hardwares are independently owned and the governing structure is a co-op.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "jesseraub.online",
+    "expected": true, "note": "False negative 2026-12-14. Ace Hardware’s governing structure is a co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-14-art-co-op-shift",
+    "text": "I'm working one of my shifts at my art co-op and our newly elected representative bought prints.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "anatotitan.bsky.social",
+    "expected": true, "note": "False negative 2026-12-14. A member working a shift at their art co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-14-co-op-authors",
+    "text": "One of my co-op authors moved to a traditional publisher. We vote in January on whether we remain a co-op.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "originallabgrrl.bsky.social",
+    "expected": true, "note": "False negative 2026-12-14. A publishing co-op voting on whether to remain a co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-14-our-shelves",
+    "text": "Want a book that isn't on our shelves? Special orders close today if you aren't local to our co-op.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "firestorm.coop",
+    "expected": true, "note": "False negative 2026-12-14. A bookshop co-op closing special orders for people who are not local. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-14-repair-co-op",
+    "text": "Ex-Apple Towson workers launch a repair co-op for out-of-warranty repairs.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "thedailytechfeed.com",
+    "expected": true, "note": "False negative 2026-12-14. Former Apple store workers launching a repair co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-14-tech-repair-co-op",
+    "text": "Former Apple employees are preparing to get back to work by opening a tech repair co-op.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "appleinsider.com",
+    "expected": true, "note": "False negative 2026-12-14. A tech repair co-op opened by former unionized Apple store workers. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-14-seaweed-cooperative",
+    "text": "Can a seaweed cooperative trace a rejected lot? An FAO programme covered seaweed farming and post-harvest practices.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "circularstream.bsky.social",
+    "expected": true, "note": "False negative 2026-12-14. A seaweed cooperative tracing lots through post-harvest training. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-14-hopi-marketing",
+    "text": "Cooperative marketing organizations and various enterprises for Hopi craftspeople are available on-reservation and off.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "americanourstory.bsky.social",
+    "expected": true, "note": "False negative 2026-12-14. Cooperative marketing organizations for Hopi craftspeople. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-14-burin-farm",
+    "text": "In Burin, the local farm cooperative is hosting solidarity presence volunteers and demanding a farmer’s freedom.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "shaneburley.bsky.social",
+    "expected": true, "note": "False negative 2026-12-14. Burin’s local farm cooperative and a demand to free an arrested farmer. // pragma: allowlist secret"
   }
 ]
