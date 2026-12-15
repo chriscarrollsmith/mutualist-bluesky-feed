@@ -651,6 +651,21 @@ _STRONG_POSITIVE = re.compile(
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | \blocal\s+farm\s+cooperatives?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+restaurants?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | restaurant\s+to\s+go\s+co-?ops?\b
+      | \bcooperative\s+land[\s-]ownership\s+model\b
+        (?!\s+(?:for\s+)?(?:housing|apartments?|(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+and\s+mutual\s+insurance\b
+      | cooperative\s+enterprise\s+and\s+market\s+economy\b
+      | \bsouharda\b
+      | co-?op\s+farms?\b
+        (?!\s+(?:(?:board\s+)?games?|sim|simulator|mode|gameplay)\b)
+      | co-?op\s+cloud\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | consumer\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay|housing|apartments?)\b)
+      | \bbig\s+solar\s+co-?op\b
       | (?:resisting\s+injustice|criminal\s+intent)[\s\S]{0,120}lysander\s+spooner\b
       | lysander\s+spooner\b[\s\S]{0,120}(?:resisting\s+injustice|criminal\s+intent)
     )
@@ -855,9 +870,11 @@ _INSTITUTION_CUE = re.compile(
 # at a food co-op is a sighting, not the cooperative. Going to a food co-op
 # and buying groceries is a diary errand, not the cooperative. Buying an item
 # at the food co-op is the same errand. Taking a meal from the food co-op hot
-# bar is the same errand. Chilling at a co-op coffee shop is the same kind of
-# diary. A library catalog consortium, including OCLC, is not a mutualist
-# institution. A chamber
+# bar is the same errand. Complimenting the cookies at a food co-op is the
+# same errand. Chilling at a co-op coffee shop is the same kind of
+# diary. A Bookchin line that only captions supermarket bananas left out at
+# varying ripeness is a grocery note. A library catalog consortium, including
+# OCLC, is not a mutualist institution. A chamber
 # anniversary feature that calls a store a local business and community
 # cooperative is an ad for the shop. A matching-gift drive is a pledge.
 # "Give monthly, matched" is that pledge even when the post says worker-owner.
@@ -918,6 +935,9 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | co-?ops?\s+hooters\b
       | \bregister\s+round[\s-]?ups?\b
       | \bfrom\s+the\s+food\s+co[\s-]?(?:operatives?|ops?)(?:['’]s)?\s+hot\s+bars?\b
+      | \bcookies\s+for\s+the\b.{0,60}\bfood\s+co[\s-]?(?:operatives?|ops?)\b
+      | \bbookchin\b.{0,500}\bbananas?\b.{0,120}\bripeness\b
+      | \bbananas?\b.{0,120}\bripeness\b.{0,500}\bbookchin\b
       | \boclc\b
       | non-?profit\s+cooperative\s+organization\b.{0,240}\blibrar(?:y|ies)\b
       | \bso\s+I\s+can\s+open\s+a\b.{0,60}
@@ -991,6 +1011,9 @@ _HARD_NEGATIVE = re.compile(
       | co-?ops?\s+hooters\b
       | \bregister\s+round[\s-]?ups?\b
       | \bfrom\s+the\s+food\s+co[\s-]?(?:operatives?|ops?)(?:['’]s)?\s+hot\s+bars?\b
+      | \bcookies\s+for\s+the\b.{0,60}\bfood\s+co[\s-]?(?:operatives?|ops?)\b
+      | \bbookchin\b.{0,500}\bbananas?\b.{0,120}\bripeness\b
+      | \bbananas?\b.{0,120}\bripeness\b.{0,500}\bbookchin\b
       | \boclc\b
       | non-?profit\s+cooperative\s+organization\b.{0,240}\blibrar(?:y|ies)\b
       | \bso\s+I\s+can\s+open\s+a\b.{0,60}
