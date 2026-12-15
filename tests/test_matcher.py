@@ -3161,3 +3161,74 @@ def test_cooperative_forms_missed_on_2026_12_14() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_15() -> None:
+    cases = [
+        (
+            'The Rendezvous is going co-op. Cooperative restaurants are rare, '
+            'especially in a multi-stakeholder format.'
+        ),
+        "Turners Falls' Rendezvous restaurant to go co-op after nineteen years.",
+        (
+            'Éiru Farm is a cooperative land-ownership model being pioneered '
+            'for new agricultural entrants with no access to land.'
+        ),
+        (
+            'Vienna Insurance Group joins the International Cooperative and '
+            'Mutual Insurance Federation.'
+        ),
+        (
+            'Luis Razeto’s Cooperative Enterprise and Market Economy is a tool '
+            'for building a world beyond capitalism.'
+        ),
+        (
+            'The Karnataka Souharda Amendment Bill proposes stricter audit '
+            'follow-up for co-operative institutions.'
+        ),
+        (
+            'Jamie Encinas teaches which mesquite pods are safe to eat at '
+            'San Xavier Co-op Farm south of Tucson.'
+        ),
+        ('Co-op Cloud is holding another call for its Prefigurative Governance panel.'),
+        ('Union Coop, the UAE’s largest consumer co-op, opened a gym at its Dubai centre.'),
+        'Be the friendly face of the Big Solar Co-op.',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    bookchin = match_post('Bookchin called this municipalism a rational society of assemblies.')
+    assert bookchin.matched is True  # // pragma: allowlist secret
+    assert bookchin.reason == 'strong_positive'
+
+    cookies = match_post('Whoever makes the cookies for the olympia food co-op deserves an award')
+    assert cookies.matched is False
+    assert cookies.reason == 'hard_negative'
+
+    bananas = match_post(
+        'This is what Bookchin referred to as Socialism (or a Rational Society).',
+        alt_text=(
+            'In South Korea, supermarkets often offer bananas at varying levels '
+            'of ripeness so customers can eat them over several days.'
+        ),
+    )
+    assert bananas.matched is False
+    assert bananas.reason == 'hard_negative'
+
+    drops = [
+        'Halo is going co-op mode in the December update.',
+        'The cooperative restaurants board game ships Friday.',
+        'A cooperative land-ownership model for housing apartments opened.',
+        'We build finance systems from cooperative enterprise to crypto-aware accounting.',
+        "Britain's Co-op, the member-owned food retailer, named a new chief executive.",
+        'The co-op farm board game ships Friday.',
+        'The co-op cloud board game ships Friday.',
+        'The consumer co-op board game ships Friday.',
+        'The electric co-op suspects an osprey knocked out the transformer.',
+        'I would join a co-op where everyone pooled their VHS tapes.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text

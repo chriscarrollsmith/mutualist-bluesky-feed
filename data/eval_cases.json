@@ -4659,8 +4659,7 @@
     "split": "dev",
     "author_handle": "popeguilty.bsky.social",
     "alt_text": "A coyote & badger pair were captured on a trailcam. Look, I would absolutely watch a movie about these two, but there's also a fascinating bit of biology here. Interspecies cooperation is well established between these two species.",
-    "expected": false,
-    "note": "False positive 2026-12-04. A Kropotkin title captions a coyote and badger trail camera. Biological mutualism. // pragma: allowlist secret"
+    "expected": false, "note": "False positive 2026-12-04. A Kropotkin title captions a coyote and badger trail camera. Biological mutualism. // pragma: allowlist secret"
   },
   {
     "id": "fp-2026-12-04-coop-hooters",
@@ -5580,5 +5579,105 @@
     "split": "holdout",
     "author_handle": "shaneburley.bsky.social",
     "expected": true, "note": "False negative 2026-12-14. Burin’s local farm cooperative and a demand to free an arrested farmer. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-15-food-coop-cookies",
+    "text": "Whoever makes the cookies for the olympia food co-op deserves an award",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "farren.bsky.social",
+    "expected": false, "note": "False positive 2026-12-15. A compliment for the cookies at a food co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-15-bookchin-bananas",
+    "text": "This is what Bookchin referred to as Socialism (or a Rational Society).",
+    "alt_text": "In South Korea, supermarkets often offer bananas at varying levels of ripeness so customers can eat them over several days and reduce food waste.",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "holdout",
+    "author_handle": "femalehighwayman.bsky.social",
+    "expected": false, "note": "False positive 2026-12-15. Bookchin captions a supermarket note about banana ripeness. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-15-cooperative-restaurants",
+    "text": "The Rendezvous is going co-op. Cooperative restaurants are rare, especially in a multi-stakeholder format.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "andrew-varnon.bsky.social",
+    "expected": true, "note": "False negative 2026-12-15. A restaurant converting to a multi-stakeholder co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-15-land-ownership",
+    "text": "Éiru Farm is a cooperative land-ownership model being pioneered for new agricultural entrants with no access to land.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "capnetworkireland.bsky.social",
+    "expected": true, "note": "False negative 2026-12-15. A cooperative land-ownership model for new farmers. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-15-mutual-insurance",
+    "text": "Vienna Insurance Group joins the International Cooperative and Mutual Insurance Federation.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "euwatch.live",
+    "expected": true, "note": "False negative 2026-12-15. A mutual joining the cooperative and mutual insurance federation. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-15-razeto",
+    "text": "Luis Razeto’s Cooperative Enterprise and Market Economy is a tool for building a world beyond capitalism.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "charleskeener.bsky.social",
+    "expected": true, "note": "False negative 2026-12-15. Razeto’s Cooperative Enterprise and Market Economy. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-15-souharda",
+    "text": "The Karnataka Souharda Amendment Bill proposes stricter audit follow-up for co-operative institutions.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "nammaward.bsky.social",
+    "expected": true, "note": "False negative 2026-12-15. The Souharda amendment on cooperative-institution audits. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-15-co-op-farm",
+    "text": "Jamie Encinas teaches which mesquite pods are safe to eat at San Xavier Co-op Farm south of Tucson.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "azluminaria.org",
+    "expected": true, "note": "False negative 2026-12-15. A lesson at San Xavier Co-op Farm. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-15-co-op-cloud",
+    "text": "Co-op Cloud is holding another call for its Prefigurative Governance panel.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "coopcloud.social.coop.ap.brid.gy",
+    "expected": true, "note": "False negative 2026-12-15. A Co-op Cloud governance call. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-15-consumer-co-op",
+    "text": "Union Coop, the UAE’s largest consumer co-op, opened a gym at its Dubai centre.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "coopnews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-15. The UAE’s largest consumer co-op opening a gym. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-15-big-solar",
+    "text": "Be the friendly face of the Big Solar Co-op.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "bigsolarcoop.bsky.social",
+    "expected": true, "note": "False negative 2026-12-15. A hiring post for the Big Solar Co-op. // pragma: allowlist secret"
   }
 ]
