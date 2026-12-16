@@ -3232,3 +3232,78 @@ def test_cooperative_forms_missed_on_2026_12_15() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_16() -> None:
+    cases = [
+        (
+            'all set up to switch my Etsy store over to Artisan’s Coop. '
+            'The seller terms of service finally loaded.'
+        ),
+        (
+            'Tracy McIntyre, executive director of the Montana Council of '
+            'Cooperatives and the Montana Cooperative Development Center.'
+        ),
+        (
+            'A workspace where small co-ops form, vote and share ownership '
+            'of software they build together.'
+        ),
+        (
+            'Turn it over to the employees who do the work to, through a '
+            'cooperative, lead, manage and run it.'
+        ),
+        'Cooperative label: Red Brick Records, a musicians’ collective.',
+        (
+            'In Mozambique, women organized in cooperatives like Real Reciclagem '
+            'are turning waste collection into a livelihood.'
+        ),
+        (
+            'Ten thousand garages, one cooperative. electr0motiv helps builders '
+            'convert older cars, trucks, boats and bikes to electric, together.'
+        ),
+        (
+            'Rencontre avec les acteurs de la coopérative À Té Matnik, '
+            'spécialisée dans la transition énergétique.'
+        ),
+        (
+            'Le centre plein air ouvre mercredi. Selon la directrice générale '
+            'de la coopérative, Céline Parent, la pluie ne change rien.'
+        ),
+        'Yolla Co-op is opening another rural merchandise store.',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    perigord = match_post(
+        'La coopérative La Périgourdine mobilise 300 000 euros face au défi climatique.'
+    )
+    assert perigord.matched is True  # // pragma: allowlist secret
+    assert perigord.reason == 'strong_positive'
+
+    care = match_post(
+        'The Prime Minister committed to putting co-operative principles at the '
+        'heart of the new National Care Service.'
+    )
+    assert care.matched is False
+    assert care.reason == 'hard_negative'
+
+    principles = match_post('The worker co-op posted its co-operative principles on the shop wall.')
+    assert principles.matched is True  # // pragma: allowlist secret
+    assert principles.reason == 'strong_positive'
+
+    drops = [
+        "Artisan's co-op game ships Friday.",
+        'It will help with my editing for Payday Report, a labour news co-op.',
+        'They signed through a cooperative agreement with the county.',
+        'I would love to join a compute co-op and buy the GPUs together.',
+        'La coopérative TyGAMES c’est pour très bientôt.',
+        'La directrice générale de la coopérative de logement a signé.',
+        'The electric co-op suspects an osprey knocked out the transformer.',
+        "Britain's Co-op named a new chief executive.",
+        'Whoever makes the cookies for the olympia food co-op deserves an award',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
