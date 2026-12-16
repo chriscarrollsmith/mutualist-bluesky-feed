@@ -5679,5 +5679,104 @@
     "split": "dev",
     "author_handle": "bigsolarcoop.bsky.social",
     "expected": true, "note": "False negative 2026-12-15. A hiring post for the Big Solar Co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-16-national-care-service",
+    "text": "The Prime Minister committed to putting co-operative principles at the heart of the new National Care Service.",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "coopparty.party.coop",
+    "expected": false, "note": "False positive 2026-12-16. A Co-operative Party carousel puts co-operative principles inside the National Care Service. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-16-artisans-coop",
+    "text": "All set up to switch my Etsy store over to Artisan's Coop. The seller terms of service finally loaded.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "frostyplum.bsky.social",
+    "expected": true, "note": "False negative 2026-12-16. A seller moving a shop onto Artisan's Coop. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-16-council-of-cooperatives",
+    "text": "Tracy McIntyre, executive director of the Montana Council of Cooperatives and the Montana Cooperative Development Center, is on Everything Co-op.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "apoideanews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-16. The Montana Council of Cooperatives and its development center. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-16-co-ops-form-vote",
+    "text": "A workspace where small co-ops form, vote and share ownership of software they build together.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "bskycheck.com",
+    "expected": true, "note": "False negative 2026-12-16. Co-op Source Network, where small co-ops form and vote. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-16-through-a-cooperative",
+    "text": "Turn it over to the employees who do the work to, through a cooperative, lead, manage and run it.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "hugh258.bsky.social",
+    "expected": true, "note": "False negative 2026-12-16. A proposal that workers run the plants through a cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-16-cooperative-label",
+    "text": "Cooperative label: Red Brick Records, a musicians' collective.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "austinrobey.xyz",
+    "expected": true, "note": "False negative 2026-12-16. Red Brick Records, a cooperative label and musicians' collective. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-16-organized-in-cooperatives",
+    "text": "In Mozambique, women organized in cooperatives like Real Reciclagem are turning waste collection into a livelihood.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "apoideanews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-16. Women organized in the Real Reciclagem recycling cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-16-convert-older-cars",
+    "text": "Ten thousand garages, one cooperative. electr0motiv helps builders convert older cars, trucks, boats and bikes to electric, together.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "electr0motiv.bsky.social",
+    "expected": true, "note": "False negative 2026-12-16. A cooperative that helps garages convert older cars to electric. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-16-te-matnik",
+    "text": "Rencontre avec les acteurs de la coopérative À Té Matnik, spécialisée dans la transition énergétique.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "mbompard.bsky.social",
+    "expected": true, "note": "False negative 2026-12-16. The À Té Matnik energy cooperative in Martinique. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-16-directrice-cooperative",
+    "text": "Le centre plein air ouvre mercredi. Selon la directrice générale de la coopérative, Céline Parent, la pluie ne change rien.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "acadienouvelle.bsky.social",
+    "expected": true, "note": "False negative 2026-12-16. The director of the mont Farlagne outdoor-centre cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-16-yolla-co-op",
+    "text": "Yolla Co-op is opening another rural merchandise store.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "theadvocatetas.bsky.social",
+    "expected": true, "note": "False negative 2026-12-16. Yolla Co-op, a rural merchandise cooperative, opening a store. // pragma: allowlist secret"
   }
 ]

@@ -173,6 +173,8 @@ _STRONG_POSITIVE = re.compile(
       | publishing\s+cooperatives?\b
       | reprise\s+en\s+coop[eé]rative\b
       | pr[eé]sident\s+de\s+la\s+coop[eé]rative\b
+      | direct(?:eur|rice)\s+g[eé]n[eé]ral(?:e)?\s+de\s+la\s+coop[eé]rative\b
+        (?!\s+(?:de\s+)?(?:logements?|habitations?|jeu|jeux|games?|cr[eé]dits?)\b)
       | cooperative\s+equity\b
       | cooperative\s+community\s+planned\b
       | bring\s+cooperative\s+practice\b
@@ -301,6 +303,8 @@ _STRONG_POSITIVE = re.compile(
       | our\s+cooperative\s+model\b(?!\s+(?:of\s+)?(?:play|gameplay|game|gaming)\b)
       | \bartisans\s+cooperatives?\b
       | \bartisans?['’]s?\s+cooperatives?\b
+      | \bartisans?['’]?s?\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | \balmond\s+cooperatives?\b
       | cooperative\s+of\s+farm\s+business\s+owners\b
       | community\s+enterprises?\s+co(?:-?ops?|operatives?)\b
@@ -544,9 +548,16 @@ _STRONG_POSITIVE = re.compile(
         .{0,60}\bone\s+vote\s+each\b
       | \bla\s+coop[eé]rative\s+
         (?-i:
-          (?:La\s+|Le\s+|L['’])?
-          (?!(?i:\S*games?\b))
-          [A-ZÀ-ÖØ-Þ][\wÀ-ÿ'’-]{2,}\b
+          (?:
+            À\s+
+            (?!(?i:\S*games?\b))
+            [A-ZÀ-ÖØ-Þ][\wÀ-ÿ'’-]{1,}
+            |
+            (?:La\s+|Le\s+|L['’])?
+            (?!(?i:\S*games?\b))
+            [A-ZÀ-ÖØ-Þ][\wÀ-ÿ'’-]{2,}
+          )
+          \b
         )
         (?!\s+(?:jeu|jeux|games?|logements?|cr[eé]dits?|habitations?)\b)
       | groupes?\s+coop[eé]ratifs?\s+agricoles\b
@@ -666,6 +677,21 @@ _STRONG_POSITIVE = re.compile(
       | consumer\s+co-?ops?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay|housing|apartments?)\b)
       | \bbig\s+solar\s+co-?op\b
+      | \bcouncils?\s+of\s+co-?operatives\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?operative\s+development\s+cent(?:er|re)s?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bco-?ops?\s+form,?\s+vote\b
+      | through\s+a\s+co-?operative,\s+lead,?\s+manage\s+and\s+run\b
+      | co-?operative\s+labels?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+        .{0,80}\b(?:records?|musicians)\b
+      | organized\s+in\s+co-?operatives\b
+        (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay)\b)
+      | \bco-?operatives?\b[\s\S]{0,180}\bconvert\s+older\s+(?:cars|trucks|boats|bikes)\b
+      | \bconvert\s+older\s+(?:cars|trucks|boats|bikes)\b[\s\S]{0,180}\bco-?operatives?\b
+      | \byolla\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | (?:resisting\s+injustice|criminal\s+intent)[\s\S]{0,120}lysander\s+spooner\b
       | lysander\s+spooner\b[\s\S]{0,120}(?:resisting\s+injustice|criminal\s+intent)
     )
@@ -936,6 +962,7 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | \bregister\s+round[\s-]?ups?\b
       | \bfrom\s+the\s+food\s+co[\s-]?(?:operatives?|ops?)(?:['’]s)?\s+hot\s+bars?\b
       | \bcookies\s+for\s+the\b.{0,60}\bfood\s+co[\s-]?(?:operatives?|ops?)\b
+      | \bnational\s+care\s+service\b
       | \bbookchin\b.{0,500}\bbananas?\b.{0,120}\bripeness\b
       | \bbananas?\b.{0,120}\bripeness\b.{0,500}\bbookchin\b
       | \boclc\b
@@ -1012,6 +1039,7 @@ _HARD_NEGATIVE = re.compile(
       | \bregister\s+round[\s-]?ups?\b
       | \bfrom\s+the\s+food\s+co[\s-]?(?:operatives?|ops?)(?:['’]s)?\s+hot\s+bars?\b
       | \bcookies\s+for\s+the\b.{0,60}\bfood\s+co[\s-]?(?:operatives?|ops?)\b
+      | \bnational\s+care\s+service\b
       | \bbookchin\b.{0,500}\bbananas?\b.{0,120}\bripeness\b
       | \bbananas?\b.{0,120}\bripeness\b.{0,500}\bbookchin\b
       | \boclc\b
