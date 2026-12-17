@@ -5778,5 +5778,131 @@
     "split": "dev",
     "author_handle": "theadvocatetas.bsky.social",
     "expected": true, "note": "False negative 2026-12-16. Yolla Co-op, a rural merchandise cooperative, opening a store. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-17-worker-coop-clients",
+    "text": "In 2028, I want to have at least one worker co-op amongst my clients.",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "gotmyniinaa.bsky.social",
+    "expected": false, "note": "False positive 2026-12-17. A personal wish to have a worker co-op among one's clients. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-17-worker-owned-businesses",
+    "text": "ACORE will be the first co-op created since legislators changed Maryland law last year to streamline the creation of worker-owned businesses.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "thebaltimorebanner.com",
+    "expected": true, "note": "False negative 2026-12-17. The first co-op created under Maryland's worker-owned business law. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-17-first-coop-formed",
+    "text": "Those same workers at Apple’s Towson store who made history are uniting again to be the first co-op formed under a new Maryland law!",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "seiu.org",
+    "expected": true, "note": "False negative 2026-12-17. Unionized Apple workers forming the first co-op under a new Maryland law. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-17-insurance-coop",
+    "text": "Cabbies plan to form insurance co-op to counter surging premiums.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "jmartineznyc.bsky.social",
+    "expected": true, "note": "False negative 2026-12-17. New York taxi drivers planning an insurance co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-17-outdoor-coop-ownership",
+    "text": "From 23 Seattle climbers and a single ice axe to a global outdoor co-op: REI’s founding story shows how shared ownership can build stronger communities.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "seattleru.bsky.social",
+    "expected": true, "note": "False negative 2026-12-17. REI's founding story as a shared-ownership outdoor co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-17-workers-run-cooperative",
+    "text": "The Parallax Photographic Co-op was set up by four friends as a workers-run co-operative focussing on selling film and photographic supplies.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "brixtonbuzz.bsky.social",
+    "expected": true, "note": "False negative 2026-12-17. Parallax Photographic Co-op, a workers-run film co-operative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-17-farmer-owned-controlled",
+    "text": "Tirlán and Lakeland Dairies are exploring a potential merger that could create an Irish farmer-owned and controlled co-op with the scale to compete internationally.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "coopnews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-17. A proposed merger into an Irish farmer-owned and controlled dairy co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-17-worker-owned-cooperative-law",
+    "text": "Former employees of Apple's first unionized store have filed paperwork to open Acore, a worker-owned tech repair shop in Hampden, under Maryland's new cooperative law.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "baltimorefocal.bsky.social",
+    "expected": true, "note": "False negative 2026-12-17. A worker-owned tech repair shop opening under Maryland cooperative law. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-17-cooperative-business-model",
+    "text": "Come meet our members and learn about how the cooperative business model is the future of Vtuber orgs!",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "virtualtalentcooperative.com",
+    "expected": true, "note": "False negative 2026-12-17. A talent cooperative explaining its cooperative business model. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-17-owned-by-its-members",
+    "text": "Public AI Switzerland is a pioneering AI cooperative owned by its members.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "sgenner.bsky.social",
+    "expected": true, "note": "False negative 2026-12-17. An AI cooperative owned by its members. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-17-cooperative-viticole",
+    "text": "Lors de l'assemblée générale de la coopérative viticole Les Hauts de Montrouge, le président a présenté le millésime.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "lejournaldugers.bsky.social",
+    "expected": true, "note": "False negative 2026-12-17. The general assembly of the Hauts de Montrouge wine cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-17-health-cooperative",
+    "text": "The federal government has partnered with Ontario to support the Matawa Health Cooperative to expand community gardens, and help communities preserve and store food grown on the land.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "pattyhajdu.bsky.social",
+    "expected": true, "note": "False negative 2026-12-17. The Matawa Health Cooperative expanding community gardens. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-17-workers-own-the-platform",
+    "text": "Colorado Drivers Cooperative proves what happens when workers own the platform.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "coloradodrivers.bsky.social",
+    "expected": true, "note": "False negative 2026-12-17. Colorado Drivers Cooperative, a rideshare whose workers own the platform. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-17-cooperative-winery",
+    "text": "The Italian cooperative said its acquisition of the Monteforte winery helped lift sales.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "vineturglobal.bsky.social",
+    "expected": true, "note": "False negative 2026-12-17. An Italian wine cooperative's acquisition of the Monteforte winery. // pragma: allowlist secret"
   }
 ]

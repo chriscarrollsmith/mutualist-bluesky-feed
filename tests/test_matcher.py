@@ -3307,3 +3307,84 @@ def test_cooperative_forms_missed_on_2026_12_16() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_17() -> None:
+    cases = [
+        (
+            'ACORE will be the first co-op created since legislators changed '
+            'Maryland law last year to streamline the creation of worker-owned businesses.'
+        ),
+        (
+            'Those same workers at Apple’s Towson store who made history are '
+            'uniting again to be the first co-op formed under a new Maryland law!'
+        ),
+        'Cabbies plan to form an insurance co-op to counter surging premiums.',
+        (
+            'From 23 Seattle climbers and a single ice axe to a global outdoor '
+            'co-op: REI’s founding story shows how shared ownership can build '
+            'stronger communities.'
+        ),
+        (
+            'The Parallax Photographic Co-op was set up by four friends as a '
+            'workers-run co-operative focussing on selling film and photographic supplies.'
+        ),
+        (
+            'Tirlán and Lakeland Dairies are exploring a merger that could create '
+            'an Irish farmer-owned and controlled co-op with the scale to compete.'
+        ),
+        (
+            'Former employees filed paperwork to open Acore, a worker-owned tech '
+            "repair shop in Hampden, under Maryland's new cooperative law."
+        ),
+        (
+            'Come meet our members and learn about how the cooperative business '
+            'model is the future of Vtuber orgs!'
+        ),
+        'Public AI Switzerland is a pioneering AI cooperative owned by its members.',
+        (
+            "Lors de l'assemblée générale de la coopérative viticole Les Hauts "
+            'de Montrouge, le président a présenté le millésime.'
+        ),
+        (
+            'Ontario is supporting the Matawa Health Cooperative to expand '
+            'community gardens and help communities store food.'
+        ),
+        'Colorado Drivers Cooperative proves what happens when workers own the platform.',
+        (
+            'The Italian cooperative said its acquisition of the Monteforte '
+            'winery helped lift sales.'
+        ),
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    wish = match_post('In 2028, I want to have at least one worker co-op amongst my clients.')
+    assert wish.matched is False
+    assert wish.reason == 'hard_negative'
+
+    still = match_post('We want to be a worker co-op that our members actually run.')
+    assert still.matched is True  # // pragma: allowlist secret
+    assert still.reason == 'strong_positive'
+
+    drops = [
+        'AMERICA NEEDS TO FIND COOPERATIVE LAW ENFORCEMENT AND MILITARY STAFFS.',
+        'REI Co-Op Members: REI Outlet Extra Savings on One Item - 20% Off',
+        'The farmer-owned and controlled co-op board game ships Friday.',
+        'The insurance co-op board game ships Friday.',
+        'The workers-run co-operative board game ships Friday.',
+        'The health cooperative board game ships Friday.',
+        'The cooperative business model board game ships Friday.',
+        'Play the cooperative board game where workers own the platform.',
+        "Help Colorado's driver-owned rideshare: new monthly gifts matched 100%.",
+        'The worker owned electric cooperative posted a new rate notice.',
+        'A judge granted the state receivership of the health insurance co-op.',
+        'Surgeres - Laiterie coopérative à Surgères, Charente-Maritime.',
+        'The electric co-op suspects an osprey knocked out the transformer.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
