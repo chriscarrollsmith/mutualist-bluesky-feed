@@ -694,6 +694,37 @@ _STRONG_POSITIVE = re.compile(
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | (?:resisting\s+injustice|criminal\s+intent)[\s\S]{0,120}lysander\s+spooner\b
       | lysander\s+spooner\b[\s\S]{0,120}(?:resisting\s+injustice|criminal\s+intent)
+      | workers[\s-]run\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | farmer[\s-]owned(?:\s+and\s+[a-z]+){1,2}\s+co[\s-]?(?:operative|op)s?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+        .{0,160}\bworker[\s-]owned\b
+      | worker[\s-]owned\b
+        (?:(?!\b(?:electric|utility|rural|housing)\b).){0,180}
+        \bco-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay|law\s+enforcement)\b)
+      | \bfirst\s+co-?ops?\s+formed\s+under\b
+      | (?<!health\s)insurance\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperatives?\s+owned\s+by\s+(?:its|their)\s+members\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | coop[eé]ratives?\s+viticoles?\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?)\b)
+      | health\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay|breeding)\b)
+      | outdoor\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+        .{0,160}\bshared\s+ownership\b
+      | co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+        .{0,120}\bwiner(?:y|ies)\b
+      | cooperative\s+business\s+models?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+        .{0,80}\bworkers\s+own\s+the\s+platform\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -912,7 +943,8 @@ _INSTITUTION_CUE = re.compile(
 # A comic punchline about a co-op Hooters is not a cooperative.
 # A first-person plan to open a non-profit co-op is a personal wish,
 # not an institution people can use. Wanting to be a co-op founder is
-# the same wish. A token-priced cooperative, including a tkn.fun pitch,
+# the same wish. Wanting a worker co-op among one's clients is the same
+# wish. A token-priced cooperative, including a tkn.fun pitch,
 # is a crypto offering.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
@@ -971,6 +1003,9 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
         \bnon[\s-]?profit\s+co[\s-]?(?:operatives?|ops?)\b
       | \bi\s+want\s+to\s+be\b.{0,80}
         \bco[\s-]?(?:operatives?|ops?)\s+founders?\b
+      | \bi\s+want\s+to\s+have\b.{0,60}
+        \bworker(?:s['’]?|['’]s)?\s+co[\s-]?ops?\b.{0,40}
+        \b(?:amongst|among)\s+my\s+clients\b
       | \btoken\s+value\b.{0,160}\bco[\s-]?(?:operatives?|ops?)\b
       | \bco[\s-]?(?:operatives?|ops?)\b.{0,160}\btoken\s+value\b
       | \btkn\.fun\b
@@ -1048,6 +1083,9 @@ _HARD_NEGATIVE = re.compile(
         \bnon[\s-]?profit\s+co[\s-]?(?:operatives?|ops?)\b
       | \bi\s+want\s+to\s+be\b.{0,80}
         \bco[\s-]?(?:operatives?|ops?)\s+founders?\b
+      | \bi\s+want\s+to\s+have\b.{0,60}
+        \bworker(?:s['’]?|['’]s)?\s+co[\s-]?ops?\b.{0,40}
+        \b(?:amongst|among)\s+my\s+clients\b
       | \btoken\s+value\b.{0,160}\bco[\s-]?(?:operatives?|ops?)\b
       | \bco[\s-]?(?:operatives?|ops?)\b.{0,160}\btoken\s+value\b
       | \btkn\.fun\b
