@@ -5904,5 +5904,69 @@
     "split": "holdout",
     "author_handle": "vineturglobal.bsky.social",
     "expected": true, "note": "False negative 2026-12-17. An Italian wine cooperative's acquisition of the Monteforte winery. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-18-cae-coop-alpha",
+    "text": "Heureuse de vous annoncer qu'hier, je suis devenue associée de la CAE COOP'ALPHA. Et ça, j’avais envie de le fêter ici.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "unevoixquiporte.bsky.social",
+    "expected": true, "note": "False negative 2026-12-18. A new associate of the CAE COOP'ALPHA worker cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-18-cooperative-transformation",
+    "text": "La première coopérative de transformation du fumier en gaz naturel au Québec permettra d’éliminer chaque année 6500 tonnes d’équivalent CO2, ce qui revient au retrait d’environ 1500 voitures sur les routes du Québec.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "db-vadimap.bsky.social",
+    "expected": true, "note": "False negative 2026-12-18. Twelve dairy farmers and a cheesemaker opened a manure-to-gas processing cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-18-dairy-producers-cooperative",
+    "text": "Ce genre de petites prouesses, c’était inspirant en 2002. Aujourd’hui, c’est juste inquiétant.",
+    "alt_text": "Après des années d’embûches, 12 producteurs laitiers et un fromager peuvent enfin s’attaquer au fumier de vache. La première coopérative de transformatio",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "gauchechalet.bsky.social",
+    "expected": true, "note": "False negative 2026-12-18. A clipped card still names the dairy producers' manure cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-18-coapi-activites",
+    "text": "La Rochelle : en dix ans, l’innovante coopérative d’activités et d’emplois Coapi a vu passer près de 90 entrepreneurs-salariés.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "sudouest-17.bsky.social",
+    "expected": true, "note": "False negative 2026-12-18. Coapi, a cooperative of activity and employment, and its entrepreneur-employees. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-18-agrial",
+    "text": "L'immense coopérative normande Agrial (17 500 salariés) doit entériner l'absorption de sa voisine Terrena. À la clé, un mastodonte agricole de 13 milliards d'euros.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "lepoulpemedia.bsky.social",
+    "expected": true, "note": "False negative 2026-12-18. The agricultural cooperative Agrial absorbing Terrena. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-18-milk-marketing-federation",
+    "text": "The Gujarat Cooperative Milk Marketing Federation (GCMMF), the apex dairy body that markets milk and milk products, Amul Dairy, is planning a dairy development initiative in Tripura.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "thesbhatar.bsky.social",
+    "expected": true, "note": "False negative 2026-12-18. Amul's Gujarat Cooperative Milk Marketing Federation dairy initiative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-18-worker-owned-operated-coop",
+    "text": "Former Apple workers who lost their jobs after unionizing the first store are setting up a rival repair service. It's a worker-owned and operated co-op.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "authenticphoto.mastodon.social.ap.brid.gy",
+    "expected": true, "note": "False negative 2026-12-18. A worker-owned and operated repair co-op started by former Apple store workers. // pragma: allowlist secret"
   }
 ]
