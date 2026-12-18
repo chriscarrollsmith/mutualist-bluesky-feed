@@ -347,7 +347,15 @@ _STRONG_POSITIVE = re.compile(
       | coop[eé]ratives?\b.{0,180}\b(?:bl[eé]\s+tendre|boulangeries|boulang[eè]re)\b
       | \b(?:bl[eé]\s+tendre|boulangeries|boulang[eè]re)\b.{0,180}\bcoop[eé]ratives?\b
       | coop[eé]rative\s+maritime\b
-      | coop[eé]rative\s+d['’]activit[eé]\s+et\s+d['’]emploi\b
+      | coop[eé]ratives?\s+d['’]activit[eé]s?\s+et\s+d['’]emplois?\b
+      | coop[eé]ratives?\s+de\s+transformation\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logements?|cr[eé]dits?|habitations?)\b)
+      | producteurs\s+laitiers\b.{0,220}\bcoop[eé]ratives?\b
+      | coop[eé]ratives?\b.{0,80}\bagrial\b
+      | \bagrial\b.{0,120}\bcoop[eé]ratives?\b
+      | cooperative\s+milk\s+marketing\s+federations?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | associ[eé]e?s?\s+de\s+la\s+cae\b
       | renewable\s+energy\s+cooperatives?\b
       | \blongo\s+ma[iï]\b
       | wine\s+producers?\s+and\s+cooperatives?\b
@@ -705,6 +713,10 @@ _STRONG_POSITIVE = re.compile(
         (?:(?!\b(?:electric|utility|rural|housing)\b).){0,180}
         \bco-?operatives?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay|law\s+enforcement)\b)
+      | worker[\s-]owned\b
+        (?:(?!\b(?:electric|utility|rural|housing)\b).){0,180}
+        \bco-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay|law\s+enforcement)\b)
       | \bfirst\s+co-?ops?\s+formed\s+under\b
       | (?<!health\s)insurance\s+co-?ops?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
@@ -934,7 +946,7 @@ _INSTITUTION_CUE = re.compile(
 # OCLC, is not a mutualist institution. A chamber
 # anniversary feature that calls a store a local business and community
 # cooperative is an ad for the shop. A matching-gift drive is a pledge.
-# "Give monthly, matched" is that pledge even when the post says worker-owner.
+# "Give monthly" is that pledge even when the post says worker-owner.
 # A register round-up is checkout charity, not the cooperative.
 # Mondragon the federation is not a given name followed by Mondragon.
 # A fuel-price board that names a community cooperative is a rate notice.
@@ -973,7 +985,7 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | \bshare\s+offers?\b
       | \bkickstarters?\b
       | monthly\s+gifts?\b.{0,40}\bmatch(?:ed|ing)?\b
-      | \bgive\s+monthly\b.{0,80}\bmatch(?:ed|ing)?\b
+      | \bgive\s+monthly\b
       | bipartisan.{0,200}community\s+land\s+trusts?
       | brought\s+up\s+community\s+land\s+trusts?
       | \bsaw\b.{0,60}\bchecking\s+out\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b
@@ -1053,7 +1065,7 @@ _HARD_NEGATIVE = re.compile(
       | \bshare\s+offers?\b
       | \bkickstarters?\b
       | monthly\s+gifts?\b.{0,40}\bmatch(?:ed|ing)?\b
-      | \bgive\s+monthly\b.{0,80}\bmatch(?:ed|ing)?\b
+      | \bgive\s+monthly\b
       | bipartisan.{0,200}community\s+land\s+trusts?
       | brought\s+up\s+community\s+land\s+trusts?
       | \bsaw\b.{0,60}\bchecking\s+out\b.{0,80}\bfood\s+co[\s-]?(?:operatives?|ops?)\b

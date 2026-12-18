@@ -3388,3 +3388,62 @@ def test_cooperative_forms_missed_on_2026_12_17() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_18() -> None:
+    cases = [
+        ("Heureuse de vous annoncer qu'hier, je suis devenue associée de la CAE COOP'ALPHA."),
+        (
+            'La première coopérative de transformation du fumier en gaz naturel '
+            'au Québec réunit douze producteurs laitiers et un fromager.'
+        ),
+        (
+            'La Rochelle : en dix ans, l’innovante coopérative d’activités et '
+            'd’emplois Coapi a vu passer près de 90 entrepreneurs-salariés.'
+        ),
+        (
+            "L'immense coopérative normande Agrial doit entériner l'absorption "
+            'de Terrena, un géant agricole coopératif.'
+        ),
+        (
+            'The Gujarat Cooperative Milk Marketing Federation, the apex body '
+            'that markets Amul, is planning a dairy development initiative.'
+        ),
+        (
+            'Former Apple store workers are setting up a repair service. '
+            "It's a worker-owned and operated co-op."
+        ),
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    clipped = match_post(
+        (
+            "Ce genre de petites prouesses, c'était inspirant en 2002. "
+            "Aujourd'hui, c'est juste inquiétant."
+        ),
+        alt_text=(
+            'Après des années d’embûches, 12 producteurs laitiers et un fromager '
+            'peuvent enfin s’attaquer au fumier de vache. La première coopérative de transformatio'
+        ),
+    )
+    assert clipped.matched is True  # // pragma: allowlist secret
+    assert clipped.reason == 'strong_positive'
+
+    singular = match_post('Le moyen, rejoindre la coopérative d’activité et d’emploi coop alpha.')
+    assert singular.matched is True  # // pragma: allowlist secret
+    assert singular.reason == 'strong_positive'
+
+    drops = [
+        'Une coopérative de transformation de jeu sort vendredi.',
+        'The cooperative milk marketing federation board game ships Friday.',
+        'The worker-owned and operated co-op board game ships Friday.',
+        'The worker-owned electric co-op posted a new rate notice.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+        "Help Colorado's driver-owned rideshare: new monthly gifts matched 100%.",
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
