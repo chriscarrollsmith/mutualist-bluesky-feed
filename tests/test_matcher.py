@@ -3447,3 +3447,73 @@ def test_cooperative_forms_missed_on_2026_12_18() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_19() -> None:
+    cases = [
+        (
+            "ShopRite isn't one company. It's a co-op: about 50 grocery companies "
+            'jointly own Wakefern, the buying and warehouse operation behind the '
+            'ShopRite name.'
+        ),
+        'The East London GPU Cooperative is a great idea.',
+        'Co-ops are owned by their members so the people who work in them have a real stake.',
+        'Westminster Council is backing a new community energy co-op set to launch in 2027.',
+        'THE key role played by the East Clare Co-op and its Store Manager, Pakie Minogue.',
+        'Nikola is running a filmmaking co-op in Belgrade as Serbian film funding has been halted.',
+        'I Street Art Studios becomes artist-cooperative and starts an affiliate program.',
+        'New Cooperative Insider: 15 stories from across the movement and the new ICA Board.',
+        'INCOM, la coopérative qui fait des chauffeurs VTC des entrepreneurs-salariés.',
+        (
+            'Renaud Keutgen a lancé une coopérative visant à relocaliser la chaîne '
+            'de production de pain.'
+        ),
+        (
+            'Cascadia and Greater Vancouver Community credit unions will combine, '
+            'merging with a Vancouver cooperative.'
+        ),
+        ('Joint-stock templates distort Civil Law cooperative CET1 reserves and mutual own funds.'),
+        'Joint-stock English templates distort cooperative balance sheets.',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    gpu_card = match_post(
+        'Co-op AI is a great idea!',
+        alt_text='The East London GPU Cooperative is a great idea: a trusted community.',
+    )
+    assert gpu_card.matched is True  # // pragma: allowlist secret
+    assert gpu_card.reason == 'strong_positive'
+
+    bakery_card = match_post(
+        'Quatre personnes réunies dans une cuisine aimeraient faire de la boulangerie.',
+        alt_text=(
+            'Renaud Keutgen a lancé une coopérative visant à relocaliser la chaîne '
+            'de production de pain.'
+        ),
+    )
+    assert bakery_card.matched is True  # // pragma: allowlist secret
+    assert bakery_card.reason == 'strong_positive'
+
+    drops = [
+        'The East London GPU Cooperative board game ships Friday.',
+        'The filmmaking co-op board game ships Friday.',
+        'The community energy co-op share offer closes Friday.',
+        'The artist-cooperative board game ships Friday.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+        'Housing co-ops are owned by their members.',
+        'Student co-ops are owned by their members.',
+        'The worker-owned electric co-op posted a new rate notice.',
+        'East of England Co-op partners with Deliveroo to grow express delivery.',
+        'A holiday gift guide of watercolors at a lovely cooperative #BayArea gallery.',
+        'The credit union cyberattack also hit a cooperative bank.',
+        (
+            'The credit union outage left members without online banking '
+            'and the cooperative issued a notice.'
+        ),
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text

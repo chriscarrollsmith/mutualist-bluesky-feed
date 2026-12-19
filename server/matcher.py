@@ -413,7 +413,9 @@ _STRONG_POSITIVE = re.compile(
       | (?:cooperatives?\b|worker-?led\b).{0,240}co-?op\s+studio\s+development\b
       | (?<!martial\s)arts\s+cooperatives?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
-      | filmmaking\s+cooperatives?\b
+      | filmmaking\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | filmmaking\s+co-?ops?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | (?<!social\s)media\s+cooperatives?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
@@ -628,6 +630,8 @@ _STRONG_POSITIVE = re.compile(
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | gpu\s+co-?ops?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | gpu\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | \btheta\b
         (?:(?!\b(?:(?:board\s+)?games?|gameplay)\b).){0,180}
         \bcooperative\s+model\b
@@ -737,6 +741,26 @@ _STRONG_POSITIVE = re.compile(
       | co-?operatives?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
         .{0,80}\bworkers\s+own\s+the\s+platform\b
+      | community\s+energy\s+co-?ops?\b
+        (?!\s+(?:shares?|(?:board\s+)?games?|mode|gameplay)\b)
+      | community\s+energy\s+co-?operatives?\b
+        (?!\s+(?:shares?|(?:board\s+)?games?|mode|gameplay)\b)
+      | (?<!housing\s)(?<!student\s)(?<!apartment\s)
+        co-?ops?\s+are\s+owned\s+by\s+(?:their|its)\s+members\b
+      | artist-cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+insider\b
+      | jointly\s+own\s+wakefern\b
+      | east\s+clare\s+co-?ops?\b
+      | coop[eé]rative\s+qui\s+fait\s+des\s+chauffeurs\b
+      | lanc[eé]\s+une\s+coop[eé]rative\b
+        .{0,120}\b(?:pain|boulangerie)\b
+      | credit\s+unions?\b
+        .{0,240}\b(?:merging|merged|merges|merge)\s+with\s+(?:\w+\s+){0,4}cooperative\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+balance\s+sheets?\b
+      | cooperative\s+cet1\b
+      | mutual\s+own\s+funds?\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
