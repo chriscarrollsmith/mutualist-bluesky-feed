@@ -5968,5 +5968,119 @@
     "split": "dev",
     "author_handle": "authenticphoto.mastodon.social.ap.brid.gy",
     "expected": true, "note": "False negative 2026-12-18. A worker-owned and operated repair co-op started by former Apple store workers. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-19-shoprite-wakefern",
+    "text": "ShopRite isn't one company. It's a co-op: about 50 grocery companies jointly own Wakefern, the buying and warehouse operation behind the ShopRite name. It turned 80 this year.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "cleartxt.bsky.social",
+    "expected": true, "note": "False negative 2026-12-19. ShopRite grocers jointly own the Wakefern buying cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-19-gpu-cooperative",
+    "text": "Co-op AI is a great idea! Up for this… richard.dallaway.com/blog/bedroom...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "olly.world",
+    "alt_text": "Bedroom datacentres, Chinese models: Can co-ops save AI from our tech overlords? The East London GPU Cooperative is a great idea: A trusted community, organising as a...",
+    "expected": true, "note": "False negative 2026-12-19. The East London GPU Cooperative on the link card. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-19-coops-owned-by-members",
+    "text": "What makes a co-op work better than a privately owned business?\n\nCo-ops are owned by their members so the people who work in them, who use them and who benefit from them have a real stake in the future of the business.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "coopfinance.bsky.social",
+    "expected": true, "note": "False negative 2026-12-19. Co-ops owned by their members, explained against a privately owned business. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-19-community-energy-coop",
+    "text": "Westminster Council is backing a new community energy co-op set to launch in 2027.\n\nWhile the council admits it will miss its 2030 operational net-zero target, this move aims to help keep the broader goal of a net-zero city by 2040 alive.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "younityuk.bsky.social",
+    "alt_text": "Westminster Council backs new community energy co-operative to launch in 2027",
+    "expected": true, "note": "False negative 2026-12-19. A community energy co-op launching in Westminster. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-19-east-clare-coop",
+    "text": "Former co-op manager Pakie remembered for his role in building a ‘local institution’\n\nTHE key role played by the East Clare Co-op and its Store Manager, Pakie Minogue improving the social and economic life of people in the locality was recalled by former committee member Timmy Treacy during a “trip…",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "clarechampion.ie",
+    "expected": true, "note": "False negative 2026-12-19. The East Clare Co-op as a local institution. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-19-filmmaking-coop",
+    "text": "I loved talking with Nikola Lezaic this evening.\n\nWe will launch the interview as our audio podcast 'Meet the Makers' this weekend on Spotify & Holocene\n\nNikola is running a filmmaking co-op in Belgrade as Serbian film funding has been halted due to the recent government protests! #filmsky",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "fas.bsky.social",
+    "expected": true, "note": "False negative 2026-12-19. A filmmaking co-op in Belgrade. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-19-artist-cooperative",
+    "text": "A Midtown Sacramento art space that has lasted 40+ years is now artist-owned—and making room for more local work.\nhttps://sacramento.newsreview.com/artsculture/i-street-art-studios-becomes-artist-cooperative-starts-affiliate-program-85218351",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "sacnewsreview.bsky.social",
+    "expected": true, "note": "False negative 2026-12-19. I Street Art Studios becoming an artist-cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-19-cooperative-insider",
+    "text": "📬 New Cooperative Insider: 15 stories from across the movement: Cooperative AI, the new ICA Board, gender equality, climate action, cultural heritage, new members, research, law, regional updates, #ICAPanama2026 & more",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "icacoop.bsky.social",
+    "expected": true, "note": "False negative 2026-12-19. The ICA Cooperative Insider movement newsletter. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-19-incom-chauffeurs",
+    "text": "Avec INCOM, les chauffeurs VTC peuvent enfin profiter des droits d'un salarié tout en conservant leur indépendance. 🚖\n\nLire l'article : https://www.jaimelesstartups.fr/incom-la-cooperative-qui-fait-des-chauffeurs-vtc-des-entrepreneurs-salaries/",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "jaimelesstartups.bsky.social",
+    "alt_text": "Illustration de l'article : INCOM, la coopérative qui fait des chauffeurs VTC des entrepreneurs-salariés",
+    "expected": true, "note": "False negative 2026-12-19. INCOM, a cooperative of VTC drivers as employee-entrepreneurs. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-19-bakery-cooperative",
+    "text": "”C’est l’histoire de quatre personnes réunies dans une cuisine et qui aimeraient faire de la boulangerie mais avec quelle farine ?”",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "lalibre.be",
+    "alt_text": "Renaud Keutgen, économiste de formation, a lancé une coopérative visant à relocaliser la chaîne de production de pain.",
+    "expected": true, "note": "False negative 2026-12-19. A cooperative launched to relocalize bread production. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-19-credit-union-cooperative",
+    "text": "Members of the Greater Vancouver Community Credit Union have voted overwhelmingly in favour of merging with Revelstoke’s Cascadia Credit Union in the new year & will adopt the business’s name, along with combining their clients & branches on both sides of B.C.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "revelstokereview.bsky.social",
+    "alt_text": "Credit union for Revelstoke, Summerland, Osoyoos to merge with Vancouver cooperative - Revelstoke Review Cascadia and Greater Vancouver Community credit unions will combine forces in January 2027",
+    "expected": true, "note": "False negative 2026-12-19. Community credit unions merging, named as a cooperative on the card. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-19-cooperative-balance-sheets",
+    "text": "⚖️ New Library Analysis – Lost in Prudential Translation: why joint-stock English templates distort Civil Law cooperative CET1 reserves, IAS 32 / IFRIC 2 member shares, Solvency II mutual own funds, and CSRD disclosures:\n\nrootandbranch.online/library/lost...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "shaunmurdock.bsky.social",
+    "alt_text": "Lost in Prudential Translation – Root & Branch Translation Why joint-stock English templates distort cooperative balance sheets and mutual own funds. A structural guide to IAS 32, Basel III CET1, Solvency II, and CSRD reporting.",
+    "expected": true, "note": "False negative 2026-12-19. Cooperative balance sheets, member shares, and mutual own funds. // pragma: allowlist secret"
   }
 ]
