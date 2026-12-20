@@ -6082,5 +6082,93 @@
     "author_handle": "shaunmurdock.bsky.social",
     "alt_text": "Lost in Prudential Translation – Root & Branch Translation Why joint-stock English templates distort cooperative balance sheets and mutual own funds. A structural guide to IAS 32, Basel III CET1, Solvency II, and CSRD reporting.",
     "expected": true, "note": "False negative 2026-12-19. Cooperative balance sheets, member shares, and mutual own funds. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-20-politis-cooperative",
+    "text": "Média indépendant depuis 1988, Politis est une coopérative qui appartient à ses salarié-es, ses lectrices et lecteurs, et plus de trente associations partenaires.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "politis.fr",
+    "expected": true, "note": "False negative 2026-12-20. Politis is a cooperative owned by its staff, readers, and partner associations. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-20-limagrain-innovation",
+    "text": "Limagrain décroche l’or aux Trophées de l’innovation coopérative 2026 avec LifyWheat, un blé naturellement riche en fibres, fruit de vingt ans de recherche, qui entend améliorer notre alimentation.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "lamontagne-fr.bsky.social",
+    "alt_text": "Limagrain décroche l’or aux Trophées de l’innovation coopérative avec son blé riche en fibres",
+    "expected": true, "note": "False negative 2026-12-20. Limagrain wins a cooperative innovation prize. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-20-subvert-coop",
+    "text": "My goal for 2027 is to grow Subvert co-op to 100,000 members \n\nand to figure out how we can own a building in New York and/or Berlin",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "austinrobey.xyz",
+    "expected": true, "note": "False negative 2026-12-20. Growing Subvert co-op membership. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-20-moscow-investment-coop",
+    "text": "This POS has his cult in my town... once again, a reminder that if you live in #Idaho and are interested in helping us keep our local culture in the face of big fascist money, check out moscowinvestment.coop",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "antarcticempire.net",
+    "alt_text": "Moscow, Idaho edit of the \"Brazil Mentioned\" reaction image. The background is an aerial view of the city in summer, with a pale blue sky meeting low mountains at the horizon. \"MOSCOW, IDAHO MENTIONED\" is at the top in forest green. The girl is wearing a white and gold shirt with the Vandals logo on it, a trucker cap w Pete Hegseth invited Christian nationalist Doug Wilson to preach at the Pentagon TWICE this year.\n\nHe wants to revoke women’s right to vote & turn America into a theocracy. \n\nMore than 40 former members of his church described experiencing or witnessing abuse, including marital rape & incest.",
+    "expected": true, "note": "False negative 2026-12-20. Moscow Community Investment Co-op, one vote each. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-20-become-a-coop",
+    "text": "Big advocate for the idea that after a business reaches a certain dollar amount in gross profit, it has to become a co-op (if it isn't already) or become government run and then become a co-op. There are things that I haven't considered, but that part is non-negotiable.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "adamcadmon1.bsky.social",
+    "expected": true, "note": "False negative 2026-12-20. Advocacy that large firms become a co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-20-boise-coop",
+    "text": "Keepin' It Local with the Boise Co-Op\n\nyoutu.be/s49LbB2PvXI",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "markld97123.bsky.social",
+    "alt_text": "Keepin' It Local with the Boise Co-Op YouTube video by KTVB",
+    "expected": true, "note": "False negative 2026-12-20. Local television feature on the Boise Co-Op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-20-yoga-coop",
+    "text": "Free today in Chicago:\r\nhttps://gratisor.com/listings/community-yoga-with-collective-yoga-co-op-at-edgebrook-dec-19-3ad20b/\r\nCommunity Yoga with Collective Yoga Co-Op at Edgebrook (Dec 19)\r\n#Chicago #FreeThingsToDo",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "gratisor.bsky.social",
+    "alt_text": "Community Yoga with Collective Yoga Co-Op at Edgebrook (Dec 19)",
+    "expected": true, "note": "False negative 2026-12-20. Community yoga with the Collective Yoga Co-Op, a worker-owned yoga cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-20-dolls-dining-coop",
+    "text": "[Event] Doll's Dining Co-op\n\n📅 2027-02-22 19:00 – 21:00 UTC\n📍 Sumac Centre, 245 Gladstone St, New Basford, Nottingham NG7 6HX",
+    "signal": "event",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "relay.fireflynotts.cc.ap.brid.gy",
+    "alt_text": "Doll's Dining Co-op Small Nottingham non-profit cooperative providing free dinners to all trans-fem identifying people every second and fourth Monday of the month.\n\nhttps://www.instagram.com/dollsdiningcoop\n\nhttps://ko-fi.com/dollsdiningnottingham",
+    "expected": false, "note": "False positive 2026-12-20. A non-profit cooperative providing free dinners, with a ko-fi link. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-20-green-festival-planning",
+    "text": "[Event] Nottingham Green Festival Planning\n\n📅 2027-01-13 18:30 – 20:00 UTC\n📍 Sumac Centre, 245 Gladstone St, New Basford, Nottingham NG7 6HX",
+    "signal": "event",
+    "bucket": "hard_negative",
+    "split": "holdout",
+    "author_handle": "relay.fireflynotts.cc.ap.brid.gy",
+    "author_did": "did:plc:g55fymykx2rktriwctbng4f2",
+    "alt_text": "Nottingham Green Festival Planning Planning meetings continue for Nottingham Green Festival, a sustainable-themed festival, organised by a volunteer cooperative planning group.\n\nNottingham Green Festival will be held at The Arboretum on 13th September 2026.\n\nJoin us at Sumac Centre or contact us to join the meeting online on Zoom.",
+    "soft_prior": true, "expected": false, "note": "False positive 2026-12-20. A volunteer cooperative planning group for a festival, kept by a soft prior. // pragma: allowlist secret"
   }
 ]
