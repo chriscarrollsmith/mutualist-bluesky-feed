@@ -3517,3 +3517,77 @@ def test_cooperative_forms_missed_on_2026_12_19() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_20() -> None:
+    cases = [
+        (
+            'Média indépendant depuis 1988, Politis est une coopérative qui '
+            'appartient à ses salarié-es, ses lectrices et lecteurs, et plus '
+            'de trente associations partenaires.'
+        ),
+        (
+            'My goal for 2027 is to grow Subvert co-op to 100,000 members '
+            'and to figure out how we can own a building in New York and/or Berlin'
+        ),
+        (
+            'Limagrain décroche l’or aux Trophées de l’innovation coopérative '
+            '2026 avec LifyWheat, un blé naturellement riche en fibres.'
+        ),
+        (
+            'Big advocate for the idea that after a business reaches a certain '
+            'dollar amount in gross profit, it has to become a co-op '
+            "(if it isn't already)."
+        ),
+        "Keepin' It Local with the Boise Co-Op",
+        'check out moscowinvestment.coop',
+        'Community Yoga with Collective Yoga Co-Op at Edgebrook (Dec 19)',
+    ]
+    for text in cases:
+        result = match_post(text)
+        assert result.matched is True, text  # // pragma: allowlist secret
+        assert result.reason == 'strong_positive', text
+
+    drops = [
+        'Une coopérative qui appartient au jeu sort vendredi.',
+        'The Subvert co-op board game ships Friday.',
+        'The innovation coopérative board game ships Friday.',
+        'The sequel has to become a co-op game next year.',
+        'The Boise Co-Op board game ships Friday.',
+        'The yoga co-op board game ships Friday.',
+        (
+            'Small Nottingham non-profit cooperative providing free dinners '
+            'to all trans-fem identifying people.'
+        ),
+        (
+            'Planning meetings continue for Nottingham Green Festival, '
+            'organised by a volunteer cooperative planning group.'
+        ),
+        'Housing cooperatives are ready to deliver affordable homes.',
+        'The worker-owned electric co-op posted a new rate notice.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+    dining = match_post(
+        "[Event] Doll's Dining Co-op",
+        alt_text=(
+            "Doll's Dining Co-op Small Nottingham non-profit cooperative "
+            'providing free dinners to all trans-fem identifying people. '
+            'https://ko-fi.com/dollsdiningnottingham'
+        ),
+    )
+    assert dining.matched is False
+
+    festival = match_post(
+        '[Event] Nottingham Green Festival Planning',
+        alt_text=(
+            'Planning meetings continue for Nottingham Green Festival, '
+            'a sustainable-themed festival, organised by a volunteer '
+            'cooperative planning group.'
+        ),
+        author_did='did:plc:softpriorfestival000000000001',
+        soft_prior_dids={'did:plc:softpriorfestival000000000001'},
+    )
+    assert festival.matched is False

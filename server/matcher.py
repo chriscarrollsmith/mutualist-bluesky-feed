@@ -761,6 +761,19 @@ _STRONG_POSITIVE = re.compile(
       | cooperative\s+balance\s+sheets?\b
       | cooperative\s+cet1\b
       | mutual\s+own\s+funds?\b
+      | coop[eé]rative\s+qui\s+appartient\b
+        (?!\s+(?:(?:au|aux|de|du)\s+)?(?:jeu|jeux|(?:board\s+)?games?|logement|cr[eé]dits?|habitations?)\b)
+      | subvert\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | innovation\s+coop[eé]rative\b
+        (?!\s+(?:(?:au|aux|de|du)\s+)?(?:jeu|jeux|(?:board\s+)?games?|logement|cr[eé]dits?|habitations?)\b)
+      | become\s+a\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | boise\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | yoga\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | moscowinvestment\.coop\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -981,7 +994,9 @@ _INSTITUTION_CUE = re.compile(
 # not an institution people can use. Wanting to be a co-op founder is
 # the same wish. Wanting a worker co-op among one's clients is the same
 # wish. A token-priced cooperative, including a tkn.fun pitch,
-# is a crypto offering.
+# is a crypto offering. A non-profit cooperative that only
+# provides free dinners is charity. A volunteer cooperative
+# planning group for a festival is not a durable institution.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
@@ -1046,6 +1061,8 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | \bco[\s-]?(?:operatives?|ops?)\b.{0,160}\btoken\s+value\b
       | \btkn\.fun\b
       | \bparts?\s+sociales\b
+      | providing\s+free\s+dinners\b
+      | volunteer\s+cooperative\s+planning\s+group\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -1126,6 +1143,8 @@ _HARD_NEGATIVE = re.compile(
       | \bco[\s-]?(?:operatives?|ops?)\b.{0,160}\btoken\s+value\b
       | \btkn\.fun\b
       | \bparts?\s+sociales\b
+      | providing\s+free\s+dinners\b
+      | volunteer\s+cooperative\s+planning\s+group\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
