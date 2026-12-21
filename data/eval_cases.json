@@ -6170,5 +6170,62 @@
     "author_did": "did:plc:g55fymykx2rktriwctbng4f2",
     "alt_text": "Nottingham Green Festival Planning Planning meetings continue for Nottingham Green Festival, a sustainable-themed festival, organised by a volunteer cooperative planning group.\n\nNottingham Green Festival will be held at The Arboretum on 13th September 2026.\n\nJoin us at Sumac Centre or contact us to join the meeting online on Zoom.",
     "soft_prior": true, "expected": false, "note": "False positive 2026-12-20. A volunteer cooperative planning group for a festival, kept by a soft prior. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-21-free-food-coop-farm-slogan",
+    "text": "A FREE FOOD COOP FARM. HOUSING for unhomed people. Pro-democracy activist university.",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "kneeldonotheel.bsky.social",
+    "expected": false, "note": "False positive 2026-12-21. A slogan listing a free food co-op farm and housing for unhomed people. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-21-ergo-labs-cooperative",
+    "text": "\"Science has always been a collective effort. It is time the ownership was too.\" 🔥\n@ergolabs.bsky.social",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "ronentk.me",
+    "alt_text": "Ergo: a map of what science has established, contested and not yet explored Ergo Labs Cooperative is building a map of what science has established, what is contested, and what nobody has explored. Owned by the people who build it. Closed alpha.",
+    "expected": true, "note": "False negative 2026-12-21. Ergo Labs Cooperative, owned by the people who build it. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-21-olive-oil-mill-cooperative",
+    "text": "Le 20 décembre 1900, Countea de Nissa : Fondation du moulin à huile coopératif de Saint-Jean-la-Rivière. Vallée de la Vésubie.\nLa première coopérative oléicole créée dans le département des Alpes-Maritimes.\n#Nice #NiceRendezVous® #Nice06",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "nicerendezvous.bsky.social",
+    "expected": true, "note": "False negative 2026-12-21. Founding of an olive-oil mill cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-21-foodstuffs-supermarket-cooperative",
+    "text": "New Zealand regulator told to reconsider Foodstuffs merger application",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "vespernews.bsky.social",
+    "alt_text": "New Zealand regulator told to reconsider Foodstuffs merger application New Zealand's Commerce Commission has been directed to reconsider a merger application from Foodstuffs, a major supermarket cooperative. Foodstuffs said the outcome was not what it had sought from the process. The decision sends the merger review back for fresh reassessment by th",
+    "expected": true, "note": "False negative 2026-12-21. Foodstuffs as a supermarket cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-21-lancaster-music-coop",
+    "text": "Lancaster Music Co-op will re-open in 2027 and a last bit of fundraising has created this new compilation album! I have an instrumental track on on it called 'The Aftermath'. There's plenty of great music from the North West of England on it! #music\nlancastermusiccoop.bandcamp.com/album/co-opi...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "stuartanthony.bsky.social",
+    "alt_text": "Co-Opilation Vol. #2, by Lancaster Music Co-Op 23 track album",
+    "expected": true, "note": "False negative 2026-12-21. Lancaster Music Co-op reopening. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-21-colorado-employee-coop",
+    "text": "“Most small businesses shutter when the owners retire.” In rural Colorado, this co-op is keeping jobs alive. Watch the full story: https://youtu.be/dLnYIVcKwmo #RuralEconomy #EmployeeOwnership #RMEOC",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "rmeoc.bsky.social",
+    "expected": true, "note": "False negative 2026-12-21. A rural Colorado co-op keeping jobs through employee ownership. // pragma: allowlist secret"
   }
 ]

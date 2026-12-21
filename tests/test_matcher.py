@@ -3591,3 +3591,76 @@ def test_cooperative_forms_missed_on_2026_12_20() -> None:
         soft_prior_dids={'did:plc:softpriorfestival000000000001'},
     )
     assert festival.matched is False
+
+
+def test_cooperative_forms_missed_on_2026_12_21() -> None:
+    cases = [
+        ('"Science has always been a collective effort. It is time the ownership was too."'),
+        (
+            'Le 20 décembre 1900 : Fondation du moulin à huile coopératif '
+            'de Saint-Jean-la-Rivière. La première coopérative oléicole '
+            'créée dans le département des Alpes-Maritimes.'
+        ),
+        'New Zealand regulator told to reconsider Foodstuffs merger application',
+        (
+            'Lancaster Music Co-op will re-open in 2027 and a last bit of '
+            'fundraising has created this new compilation album!'
+        ),
+        (
+            'Most small businesses shutter when the owners retire. In rural '
+            'Colorado, this co-op is keeping jobs alive. #EmployeeOwnership'
+        ),
+    ]
+    ergo = match_post(
+        cases[0],
+        alt_text=(
+            'Ergo Labs Cooperative is building a map of what science has '
+            'established. Owned by the people who build it.'
+        ),
+    )
+    assert ergo.matched is True  # // pragma: allowlist secret
+    assert ergo.reason == 'strong_positive'
+
+    olive = match_post(cases[1])
+    assert olive.matched is True  # // pragma: allowlist secret
+    assert olive.reason == 'strong_positive'
+
+    foodstuffs = match_post(
+        cases[2],
+        alt_text=(
+            "New Zealand's Commerce Commission has been directed to "
+            'reconsider a merger application from Foodstuffs, a major '
+            'supermarket cooperative.'
+        ),
+    )
+    assert foodstuffs.matched is True  # // pragma: allowlist secret
+    assert foodstuffs.reason == 'strong_positive'
+
+    music = match_post(cases[3])
+    assert music.matched is True  # // pragma: allowlist secret
+    assert music.reason == 'strong_positive'
+
+    employee = match_post(cases[4])
+    assert employee.matched is True  # // pragma: allowlist secret
+    assert employee.reason == 'strong_positive'
+
+    drops = [
+        'The Labs Cooperative board game ships Friday.',
+        'The supermarket cooperative board game ships Friday.',
+        'Une coopérative oléicole de jeu sort vendredi.',
+        'The music co-op board game ships Friday.',
+        'The employee ownership co-op board game ships Friday.',
+        ('A FREE FOOD COOP FARM. HOUSING for unhomed people. Pro-democracy activist university.'),
+        'Housing cooperatives are ready to deliver affordable homes.',
+        'The worker-owned electric co-op posted a new rate notice.',
+        'PDG de Coopérative U : la raclette remplacera les plats de fête.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+    slogan = match_post(
+        'A FREE FOOD COOP FARM. HOUSING for unhomed people. Pro-democracy activist university.'
+    )
+    assert slogan.matched is False
+    assert slogan.reason == 'hard_negative'

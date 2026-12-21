@@ -774,6 +774,22 @@ _STRONG_POSITIVE = re.compile(
       | yoga\s+co-?ops?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | moscowinvestment\.coop\b
+      | labs\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | supermarket\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | coop[eé]ratives?\s+ol[eé]icoles?\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logements?|cr[eé]dits?|habitations?)\b)
+      | moulin\s+[àa]\s+huile\s+coop[eé]ratifs?\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logements?|cr[eé]dits?|habitations?)\b)
+      | music\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | employee[\s-]?ownership\b
+        .{0,160}\bco-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bco-?ops?\b
+        .{0,160}\bemployee[\s-]?ownership\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -997,6 +1013,8 @@ _INSTITUTION_CUE = re.compile(
 # is a crypto offering. A non-profit cooperative that only
 # provides free dinners is charity. A volunteer cooperative
 # planning group for a festival is not a durable institution.
+# A slogan that lists a free food co-op farm with housing for
+# unhomed people is not a cooperative people can use.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
@@ -1063,6 +1081,8 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | \bparts?\s+sociales\b
       | providing\s+free\s+dinners\b
       | volunteer\s+cooperative\s+planning\s+group\b
+      | free\s+food\s+co-?ops?\s+farm\b.{0,120}
+        \bhousing\s+for\s+unhomed\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -1145,6 +1165,8 @@ _HARD_NEGATIVE = re.compile(
       | \bparts?\s+sociales\b
       | providing\s+free\s+dinners\b
       | volunteer\s+cooperative\s+planning\s+group\b
+      | free\s+food\s+co-?ops?\s+farm\b.{0,120}
+        \bhousing\s+for\s+unhomed\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
