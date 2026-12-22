@@ -3664,3 +3664,126 @@ def test_cooperative_forms_missed_on_2026_12_21() -> None:
     )
     assert slogan.matched is False
     assert slogan.reason == 'hard_negative'
+
+
+def test_cooperative_forms_missed_on_2026_12_22() -> None:
+    peninsula = match_post(
+        'Peninsula Co-op is planning to open a new small-format grocery '
+        "and convenience store in Victoria's Chinatown next summer."
+    )
+    assert peninsula.matched is True  # // pragma: allowlist secret
+    assert peninsula.reason == 'strong_positive'
+
+    grocery = match_post(
+        "New Co-op grocery store coming to Victoria's Chinatown",
+        alt_text=(
+            "Peninsula Co-op planning new grocery store in Victoria's Chinatown "
+            'Peninsula Co-op is planning to open a new small-format grocery '
+            "and convenience store in Victoria's Chinatown next summer."
+        ),
+    )
+    assert grocery.matched is True  # // pragma: allowlist secret
+    assert grocery.reason == 'strong_positive'
+
+    rochdale = match_post(
+        'On 21 December 1844, the Rochdale Society of Equitable Pioneers '
+        "opened their first consumers' cooperative store at 31 Toad Lane."
+    )
+    assert rochdale.matched is True  # // pragma: allowlist secret
+    assert rochdale.reason == 'strong_positive'
+
+    retail = match_post(
+        'It was the 1st successful cooperative retail store to be run by its working class members.'
+    )
+    assert retail.matched is True  # // pragma: allowlist secret
+    assert retail.reason == 'strong_positive'
+
+    subvert = match_post('Subvert is a cooperative-owned music marketplace.')
+    assert subvert.matched is True  # // pragma: allowlist secret
+    assert subvert.reason == 'strong_positive'
+
+    french = match_post(
+        'Média 100 % indépendant constitué en coopérative et appartenant '
+        'à ses salariés, Alternatives Economiques fait figure d exception.'
+    )
+    assert french.matched is True  # // pragma: allowlist secret
+    assert french.reason == 'strong_positive'
+
+    our_table = match_post(
+        'Narendra Varma, co-founder of Our Table Cooperative near Portland, '
+        "Oregon, has seen his farm's harvests cut in half."
+    )
+    assert our_table.matched is True  # // pragma: allowlist secret
+    assert our_table.reason == 'strong_positive'
+
+    catalyst = match_post(
+        'Back by popular demand, we bring you 2026 edition of PUDL Wrapped.',
+        alt_text='2026 PUDL Wrapped - Catalyst Cooperative',
+    )
+    assert catalyst.matched is True  # // pragma: allowlist secret
+    assert catalyst.reason == 'strong_positive'
+
+    mec = match_post('I miss the old MEC, when Mountain Equipment was actually a Co-Op.')
+    assert mec.matched is True  # // pragma: allowlist secret
+    assert mec.reason == 'strong_positive'
+
+    medicoop = match_post(
+        'La journée marathon de MEDICOOP France. Elles sont allées à la '
+        'rencontre de divers publics pour faire connaître la coopérative.'
+    )
+    assert medicoop.matched is True  # // pragma: allowlist secret
+    assert medicoop.reason == 'strong_positive'
+
+    mutuals = match_post(
+        "More responses from the UK #coops and #mutuals sector to Burnham's ten-year plan"
+    )
+    assert mutuals.matched is True  # // pragma: allowlist secret
+    assert mutuals.reason == 'strong_positive'
+
+    drops = [
+        'The Peninsula Co-op board game ships Friday.',
+        'The Co-op grocery store in Doune was closed after the theft.',
+        'I bought milk at the Co-op grocery store.',
+        "The consumers' cooperative board game ships Friday.",
+        'The cooperative retail store board game ships Friday.',
+        'The cooperative-owned board game ships Friday.',
+        'Une coopérative constituée en coopérative de jeu sort vendredi.',
+        'The Our Table Cooperative board game ships Friday.',
+        'The Catalyst Cooperative board game ships Friday.',
+        'Mountain Equipment co-op board game ships Friday.',
+        (
+            'I was the bulk-food buyer for my housing co-op for years. '
+            'A $4 liter of the almond milk people wanted contained 9 almonds.'
+        ),
+        (
+            "[Event] Notts Dining Co-op We're building a community where we "
+            'can feed each other. Come down for some pay-what-you-can vegan food.'
+        ),
+        'Housing cooperatives are ready to deliver affordable homes.',
+        'The worker-owned electric co-op posted a new rate notice.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
+
+    almond = match_post(
+        'I was the bulk-food buyer for my housing co-op for years. Based on '
+        'the fat + protein content, a $4 liter of the almond milk people '
+        'wanted contained 9 almonds.'
+    )
+    assert almond.matched is False
+    assert almond.reason == 'hard_negative'
+
+    dining = match_post(
+        '[Event] Notts Dining Co-op',
+        alt_text=(
+            'Notts Dining Co-op Lacking community? Struggling to afford good '
+            "food? We're building a community where we can feed each other "
+            'and make new friends. Why not come down for some pay-what-you-can '
+            'vegan food?'
+        ),
+        author_did='did:plc:softpriordining0000000000001',
+        soft_prior_dids={'did:plc:softpriordining0000000000001'},
+    )
+    assert dining.matched is False
+    assert dining.reason == 'hard_negative'

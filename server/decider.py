@@ -32,7 +32,7 @@ DEFAULT_KEEP_MIN = 0.5
 DEFAULT_TIMEOUT_S = 8.0
 DEFAULT_MAX_TEXT_CHARS = 2000
 PROMPT_VERSION = 'institution-keep-v10'
-SPIRIT_PROMPT_VERSION = 'spirit-account-v2'
+SPIRIT_PROMPT_VERSION = 'spirit-account-v3'
 SPIRIT_MIN = 0.58
 VOICE_MIN = 0.70
 ACCOUNT_MIN = 0.70
@@ -129,7 +129,9 @@ _SPIRIT_QUESTIONS: dict[str, Any] = {
             'on firms, landlords, or the state: cooperative or cohousing life, a '
             'tool library, a repair cafe, a community fridge or community pantry '
             'used as a commons, or commoning. The practice has to be the subject '
-            'of the post, not one stop in a personal diary. A metaphor does not '
+            'of the post, not one stop in a personal diary. A housing co-op '
+            'named only as the setting of a grocery, nutrition, or plant-milk '
+            'anecdote is a personal diary and is out of scope. A metaphor does not '
             'count (a software tool library, a personal book library, '
             "'community' as an audience). A hypothetical repair cafe, tool "
             'library, community fridge, or cohousing scene used to illustrate '
@@ -151,7 +153,9 @@ _SPIRIT_QUESTIONS: dict[str, Any] = {
                 'False friend, news brief, policy, fundraising, charity appeal, '
                 'street charity, a personal errand log, a leftover drop-off '
                 'mentioned in passing, academic aside, slogan, the practice '
-                'is only a metaphor, or a hypothetical example of another model.'
+                'is only a metaphor, a hypothetical example of another model, '
+                'or a housing co-op named only as the setting of a grocery, '
+                'nutrition, or plant-milk anecdote.'
             ),
         },
     },
