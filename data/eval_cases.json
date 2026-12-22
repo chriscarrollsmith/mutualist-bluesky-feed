@@ -6227,5 +6227,160 @@
     "split": "dev",
     "author_handle": "rmeoc.bsky.social",
     "expected": true, "note": "False negative 2026-12-21. A rural Colorado co-op keeping jobs through employee ownership. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-22-housing-coop-almond-milk",
+    "text": "I was the bulk-food buyer for my housing co-op for years. Based on the fat + protein content, a $4 liter of the almond milk people wanted contained 9 almonds. But I couldn't convince anybody to take on making almond milk from scratch from bulk almonds as a stewardship.",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "zaneselvans.org",
+    "expected": false, "note": "False positive 2026-12-22. A housing co-op named only as the setting of an almond-milk anecdote. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-22-notts-dining-coop-jan",
+    "text": "[Event] Notts Dining Co-op\n\n📅 2027-01-19 19:00 – 21:00 UTC\n📍 Sumac Centre, 245 Gladstone St, New Basford, Nottingham NG7 6HX",
+    "signal": "event",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "relay.fireflynotts.cc.ap.brid.gy",
+    "author_did": "did:plc:g55fymykx2rktriwctbng4f2",
+    "alt_text": "Notts Dining Co-op Lacking community?\n\nStruggling to afford good food?\n\nWe're building a community where we can feed each other and make new friends.\n\nWhy not come down for some pay-what-you-can vegan food?",
+    "soft_prior": true, "expected": false, "note": "False positive 2026-12-22. A dining co-op serving pay-what-you-can community meals. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-22-notts-dining-coop-feb",
+    "text": "[Event] Notts Dining Co-op\n\n📅 2027-02-02 19:00 – 21:00 UTC\n📍 Sumac Centre, 245 Gladstone St, New Basford, Nottingham NG7 6HX",
+    "signal": "event",
+    "bucket": "hard_negative",
+    "split": "holdout",
+    "author_handle": "relay.fireflynotts.cc.ap.brid.gy",
+    "author_did": "did:plc:g55fymykx2rktriwctbng4f2",
+    "alt_text": "Notts Dining Co-op Lacking community?\n\nStruggling to afford good food?\n\nWe're building a community where we can feed each other and make new friends.\n\nWhy not come down for some pay-what-you-can vegan food?",
+    "soft_prior": true, "expected": false, "note": "False positive 2026-12-22. A second Notts Dining Co-op pay-what-you-can meal card. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-22-peninsula-coop-grocery",
+    "text": "Peninsula Co-op is planning to open a new small-format grocery and convenience store in Victoria's Chinatown next summer.\n\nhttps://cheknews.ca/peninsula-co-op-planning-new-grocery-store-in-victorias-chinatown-1370823/",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "cheknews.ca",
+    "alt_text": "Peninsula Co-op planning new grocery store in Victoria’s Chinatown Peninsula Co-op is planning to open a new small-format grocery and convenience store in Victoria's Chinatown next summer.",
+    "expected": true, "note": "False negative 2026-12-22. Peninsula Co-op opening a grocery store. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-22-peninsula-coop-headline",
+    "text": "Peninsula Co-op planning new grocery store in Victoria's Chinatown cheknews.ca/peninsula-co...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "iamsalome.bsky.social",
+    "alt_text": "Peninsula Co-op planning new grocery store in Victoria's Chinatown Peninsula Co-op is planning to open a new small-format grocery and convenience store in Victoria's Chinatown next summer.",
+    "expected": true, "note": "False negative 2026-12-22. Peninsula Co-op grocery opening headline. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-22-coop-grocery-store",
+    "text": "New Co-op grocery store coming to Victoria’s Chinatown\ncheknews.ca/peninsula-co...\n#yyj",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "davethompsonvic.bsky.social",
+    "alt_text": "Peninsula Co-op planning new grocery store in Victoria's Chinatown Peninsula Co-op is planning to open a new small-format grocery and convenience store in Victoria's Chinatown next summer.",
+    "expected": true, "note": "False negative 2026-12-22. A co-op grocery store opening. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-22-rochdale-consumers-coop",
+    "text": "On 21 December 1844, the Rochdale Society of Equitable Pioneers opened their first consumers' cooperative store at 31 Toad Lane. It became a model for the thousands that followed in the UK and beyond.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "municipaldreams.bsky.social",
+    "expected": true, "note": "False negative 2026-12-22. The Rochdale Pioneers consumers' cooperative store. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-22-rochdale-retail-store",
+    "text": "21 December 1844. Rochdale Pioneers commenced business at Toad Lane, Rochdale. It was the 1st successful cooperative retail store to be run by its working class members. It was opened at a time of chronic unemployment, poverty, hunger and social inequality.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "fxmc1957.bsky.social",
+    "expected": true, "note": "False negative 2026-12-22. The Rochdale Pioneers cooperative retail store. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-22-rochdale-card",
+    "text": "#OTD  #Cooperative  #Retail",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "shivajishivalaw.bsky.social",
+    "alt_text": "On 21 December 1844, the Rochdale Society of Equitable Pioneers opened their first consumers' cooperative store at 31 Toad Lane. It became a model for the thousands that followed in the UK and beyond.",
+    "expected": true, "note": "False negative 2026-12-22. A Rochdale consumers' cooperative card. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-22-subvert-cooperative-owned",
+    "text": "Just learned about #Subvert, the music platform owned by its community (to use its tagline.) Checking it it out now.\n\nFrom Subert's FAQ: Subvert is a cooperative-owned music marketplace. Artists and labels sell digital music directly to listeners. Listeners buy and own what they pay for. The […]",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "liamdempsey.mstdn.social.ap.brid.gy",
+    "alt_text": "Original post on mstdn.social",
+    "expected": true, "note": "False negative 2026-12-22. Subvert as a cooperative-owned music marketplace. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-22-alternatives-economiques",
+    "text": "Média 100 % indépendant constitué en coopérative et appartenant à ses salariés, Alternatives Economiques fait figure d'exception dans le paysage médiatique de la presse économique. \n🎁Offrez une information libre et indépendante.\n👉 https://www.altereco.media/odG",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "alternatives-economiques.fr",
+    "expected": true, "note": "False negative 2026-12-22. Alternatives Economiques constituted as a worker-owned cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-22-mec-coop",
+    "text": "I bought a membership in the early days, when I was in high-school.   I miss the old MEC, when Mountain Equipment was actually a Co-Op.  It's just not the same today.\n\nwww.youtube.com/watch?v=HkD-...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "bernardoverda.bsky.social",
+    "alt_text": "MEC Took $5 From 5 Million Canadians... Then Sold Without a Vote YouTube video by Mapple Decline",
+    "expected": true, "note": "False negative 2026-12-22. Mountain Equipment as a member co-op sold without a vote. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-22-our-table-cooperative",
+    "text": "The Pacific Northwest is known for its mild, damp climate, which is ideal for growing leafy greens. Lately, summer has brought elevated temperatures to the region. Narendra Varma, co-founder of Our Table Cooperative near Portland, Oregon, has seen his farm's harvests cut in half.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "magiccanoe.bsky.social",
+    "expected": true, "note": "False negative 2026-12-22. Our Table Cooperative farm harvests. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-22-catalyst-cooperative",
+    "text": "🧮 Like any good data nerds, we're celebrating the end of the year by crunching some numbers. Back by popular demand, we bring you 2026's edition of PUDL Wrapped: catalyst.coop/2026/12/21/2...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "catalyst.coop",
+    "alt_text": "2026 PUDL Wrapped - Catalyst Cooperative The leaves have fallen, the days are shorter, and it’s that time of year again. Here at PUDL HQ its been a year of fruitful collaborations, exciting firsts and of course, terabytes of energy data.",
+    "expected": true, "note": "False negative 2026-12-22. Catalyst Cooperative year-end PUDL note. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-22-medicoop-france",
+    "text": "🏃‍♀️ 𝗟𝗮 𝗷𝗼𝘂𝗿𝗻𝗲́𝗲 𝗺𝗮𝗿𝗮𝘁𝗵𝗼𝗻 𝗱𝗲 𝗠𝗘𝗗𝗜𝗖𝗢𝗢𝗣 𝗙𝗿𝗮𝗻𝗰𝗲 𝗣𝗼𝗶𝘁𝗼𝘂-𝗖𝗵𝗮𝗿𝗲𝗻𝘁𝗲 / 𝗩𝗲𝗻𝗱𝗲́𝗲\n\nHannah Bouniol, Responsable de secteur et son adjointe Emilie Moal sont allées à la rencontre de divers publics pour faire connaître la coopérative et ses débouchés.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "medicoopfrance.bsky.social",
+    "expected": true, "note": "False negative 2026-12-22. MEDICOOP France introducing the cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-22-uk-coops-mutuals",
+    "text": "More responses from the UK #coops and #mutuals sector to Burnham's ten-year plan\n\nwww.thenews.coop/co-op-and-mu...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "coopnews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-22. UK coops and mutuals responding to a ten-year plan. // pragma: allowlist secret"
   }
 ]

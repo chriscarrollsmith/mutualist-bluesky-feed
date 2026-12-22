@@ -266,7 +266,7 @@ def test_match_post_without_decider_does_not_fetch_images(monkeypatch: pytest.Mo
 
 
 def test_spirit_questions_name_the_explainer_path() -> None:
-    assert SPIRIT_PROMPT_VERSION == 'spirit-account-v2'
+    assert SPIRIT_PROMPT_VERSION == 'spirit-account-v3'
     account = _SPIRIT_QUESTIONS['account']
     assert 'plain language' in account['instructions']
     assert 'broke ground' in account['instructions']
@@ -276,7 +276,10 @@ def test_spirit_questions_name_the_explainer_path() -> None:
     assert 'hypothetical repair cafe' in spirit['instructions']
     assert 'tool library' in spirit['instructions']
     assert 'errand list' in spirit['instructions']
+    assert 'plant-milk anecdote' in spirit['instructions']
+    assert 'out of scope' in spirit['instructions']
     assert 'hypothetical example of another model' in spirit['criteria']['false']
+    assert 'plant-milk anecdote' in spirit['criteria']['false']
     assert 'street charity' in spirit['criteria']['false']
     lift = _SPIRIT_QUESTIONS['lift']
     assert 'Warmth alone is not lift' in lift['instructions']

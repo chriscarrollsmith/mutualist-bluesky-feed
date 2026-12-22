@@ -790,6 +790,25 @@ _STRONG_POSITIVE = re.compile(
       | \bco-?ops?\b
         .{0,160}\bemployee[\s-]?ownership\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | peninsula\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | consumers['’]?\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+retail\s+stores?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | rochdale\s+(?:society\s+of\s+equitable\s+)?pioneers\b
+      | cooperative-owned\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | constitu[eé]e?\s+en\s+coop[eé]rative\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logements?|cr[eé]dits?|habitations?)\b)
+      | our\s+table\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | catalyst\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | mountain\s+equipment.{0,40}co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bmedicoop\b
+      | \#?coops?\s+and\s+\#?mutuals\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -1015,6 +1034,9 @@ _INSTITUTION_CUE = re.compile(
 # planning group for a festival is not a durable institution.
 # A slogan that lists a free food co-op farm with housing for
 # unhomed people is not a cooperative people can use.
+# A housing co-op named only as the setting of a plant-milk
+# or nutrition anecdote is a personal diary. A dining co-op
+# that serves pay-what-you-can community meals is charity.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
@@ -1083,6 +1105,12 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | volunteer\s+cooperative\s+planning\s+group\b
       | free\s+food\s+co-?ops?\s+farm\b.{0,120}
         \bhousing\s+for\s+unhomed\b
+      | housing\s+co[\s-]?ops?\b.{0,240}\b(?:almond|soy|oat|plant)\s+milks?\b
+      | \b(?:almond|soy|oat|plant)\s+milks?\b.{0,240}housing\s+co[\s-]?ops?\b
+      | pay[\s-]what[\s-]you[\s-]can\b.{0,200}
+        (?:dining\s+co[\s-]?ops?|vegan\s+food|feed\s+each\s+other)
+      | (?:dining\s+co[\s-]?ops?|feed\s+each\s+other).{0,200}
+        pay[\s-]what[\s-]you[\s-]can
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -1167,6 +1195,12 @@ _HARD_NEGATIVE = re.compile(
       | volunteer\s+cooperative\s+planning\s+group\b
       | free\s+food\s+co-?ops?\s+farm\b.{0,120}
         \bhousing\s+for\s+unhomed\b
+      | housing\s+co[\s-]?ops?\b.{0,240}\b(?:almond|soy|oat|plant)\s+milks?\b
+      | \b(?:almond|soy|oat|plant)\s+milks?\b.{0,240}housing\s+co[\s-]?ops?\b
+      | pay[\s-]what[\s-]you[\s-]can\b.{0,200}
+        (?:dining\s+co[\s-]?ops?|vegan\s+food|feed\s+each\s+other)
+      | (?:dining\s+co[\s-]?ops?|feed\s+each\s+other).{0,200}
+        pay[\s-]what[\s-]you[\s-]can
     )
     """,
     re.IGNORECASE | re.VERBOSE,
