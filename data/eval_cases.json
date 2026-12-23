@@ -6382,5 +6382,136 @@
     "split": "dev",
     "author_handle": "coopnews.bsky.social",
     "expected": true, "note": "False negative 2026-12-22. UK coops and mutuals responding to a ten-year plan. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-23-district-heating-cooperative",
+    "text": "\"Rochester District Heating Cooperative - or RDH - is the only customer-owned, nonprofit thermal energy cooperative in New York State, and provides reliable, cost-effective thermal energy to dozens of buildings in downtown Rochester, NY totaling more than 8.5 million square feet.\"",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "wmichellewho.blacksky.app",
+    "alt_text": "District Steam in Rochester",
+    "expected": true, "note": "False negative 2026-12-23. Rochester District Heating Cooperative as a customer-owned thermal energy cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-23-farm-co-op",
+    "text": "Alternative flours made of almonds, hazelnuts and pecans can all be found on specialty grocery store shelves. But one nut has gone largely unutilized: the acorn.\n\nRoute 9 Cooperative, a farm co-op in eastern Ohio’s Carroll County, is working to remedy that oversight.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "woubnews.bsky.social",
+    "alt_text": "A Carroll County farming co-op looks to acorns as an alternative flour source Route 9 Cooperative in eastern Ohio’s Carroll County, is working to produce acorn flour.",
+    "expected": true, "note": "False negative 2026-12-23. Route 9 Cooperative as a farm co-op producing acorn flour. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-23-fishermans-cooperative",
+    "text": "Fisherman’s Co-operative suing Manitoba, alleging activity from Hydro has devastated fishing industry",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "ctvnewswinnipeg.bsky.social",
+    "alt_text": "Fisherman’s Co-operative suing Manitoba, alleging activity from Hydro has devastated fishing industry A fishermen’s co-op is suing Manitoba Hydro, the federal government and the province, alleging water regulation on Lake Winnipeg has devastated its fishery.",
+    "expected": true, "note": "False negative 2026-12-23. Fisherman's Co-operative suing over a devastated fishery. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-23-co-op-creameries",
+    "text": "Nerd Nite: Mpls.\n\nDecember edition!\n\nFirst presentation is Phyllie talking about the history of  Co-op Creameries (butter, not cheese or ice cream)",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "devomase.bsky.social",
+    "expected": true, "note": "False negative 2026-12-23. History of co-op creameries. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-23-co-op-refinery",
+    "text": "[December 22nd, 1986] Five 750-ton ARDS reactors built in Japan for the Co-op Refinery Complex's NewGrade Upgrader in Regina made a massive journey—crossing the ocean, through the Great Lakes to Duluth for a record-breaking port lift, and onto specialized railcars through Manitoba to Saskatchewan.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "40yearsago.bsky.social",
+    "expected": true, "note": "False negative 2026-12-23. Co-op Refinery Complex equipment move. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-23-co-op-sector",
+    "text": "One week left to participate in our Top Co-op Issues survey. \n\nIt asks co-op leaders to help us to identify the most pressing challenges facing the Canadian co-op sector each year and helps to guide efforts in addressing those challenges. Take the survey: www.surveymonkey.ca/r/2026TopCoo...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "coopstudies.bsky.social",
+    "expected": true, "note": "False negative 2026-12-23. Canadian co-op sector issues survey. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-23-brass-strap-coop",
+    "text": "NEWS: The Brass Strap Co-op has announced that they have signed a lease to open a lesbian and queer bar in Minneapolis! I’ve been following this story & researching MN lesbian history I will have more updates when they release the name and location in a few weeks! www.instagram.com/reel/DhQuQj7...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "samstroozas.bsky.social",
+    "expected": true, "note": "False negative 2026-12-23. Brass Strap Co-op leasing a queer bar. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-23-west-chester-coop",
+    "text": "We ended our small business tour at the West Chester Co-Op, a community-owned full service grocery store that sells local produce, snacks, baked goods, dog treats, and so much more.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "houlahan.house.gov",
+    "expected": true, "note": "False negative 2026-12-23. West Chester Co-Op as a community-owned grocery. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-23-cooperative-finance",
+    "text": "Attention, credit unions, CUSOs and others: Just a reminder that one of the most 'Wonderful' tutorials and training films on how cooperative finance (and CUs) work is now airing 24/7 on multiple channels (as required by federal law) thecudaily.com/the-other-ho...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "frankoncus.bsky.social",
+    "alt_text": "The Other Holiday Tradition: A 'Wonderful' Explanation of Just How a Cooperative Financial Institution Works - Credit Union Daily BEDFORD FALLS, N.Y.–It’s a passionate speech that sums up credit unions as well as any other—and yet it’s not about a credit union. Halfway through 1946’s  It’s a Wonderful Life, the […]",
+    "expected": true, "note": "False negative 2026-12-23. Cooperative finance and cooperative financial institutions. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-23-cooperative-alternatives",
+    "text": "How do we build #cooperative alternatives for #AI in a world dominated by #bigtech? Report from the Solidarity AI conference in Bangkok\n\nwww.thenews.coop/co-ops-and-a...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "coopnews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-23. Cooperative alternatives for AI ownership. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-23-sydney-coop-of-20",
+    "text": "Luca Corby says a Sydney co-op of 20 cut weekly fruit and veg spending by about 80%. It spans eight share houses. #CostOfLiving\n\nhttps://olive-tiger-918318.hostingersite.com/collective-shopping-helps-households-save-on-groceries-and-build-community/",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "demonewsroom.bsky.social",
+    "expected": true, "note": "False negative 2026-12-23. A buying co-op of 20 cutting grocery spending. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-23-minnesota-coop-stores",
+    "text": "Kwik Trip got into the 1-35 corridor just south of Duluth the same way when the Little Stores sold out.\n\nbringmethenews.com/minnesota-li...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "justplainbob.bsky.social",
+    "alt_text": "Small Minnesota co-op sells all of its convenience stores to Kwik Trip The move will give Kwik Trip its first locations in two Minnesota cities.",
+    "expected": true, "note": "False negative 2026-12-23. A Minnesota co-op selling its convenience stores. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-23-minnesota-coop-url",
+    "text": "The move will give Kwik Trip its first locations in two Minnesota cities.\n\nhttps://bringmethenews.com/minnesota-lifestyle/small-minnesota-co-op-sells-all-of-its-convenience-stores-to-kwik-trip",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "bringmethenews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-23. Minnesota co-op convenience-store sale named in the link. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-23-cooperative-wildfire",
+    "text": "Daggett County wildfire plan carries $50,714 commitment Daggett County was scheduled to consider a 2027 Cooperative Wildfire System commitment valued at $50,714.",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "citizenptnewsut.bsky.social",
+    "expected": false, "note": "Year-plus-cooperative false friend. A Cooperative Wildfire System is a county compact, not a cooperative institution. // pragma: allowlist secret"
   }
 ]

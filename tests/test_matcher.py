@@ -3787,3 +3787,101 @@ def test_cooperative_forms_missed_on_2026_12_22() -> None:
     )
     assert dining.matched is False
     assert dining.reason == 'hard_negative'
+
+
+def test_cooperative_forms_missed_on_2026_12_23() -> None:
+    heating = match_post(
+        'Rochester District Heating Cooperative is the only customer-owned, '
+        'nonprofit thermal energy cooperative in New York State.'
+    )
+    assert heating.matched is True  # // pragma: allowlist secret
+    assert heating.reason == 'strong_positive'
+
+    farm = match_post(
+        'Route 9 Cooperative, a farm co-op in eastern Ohio, is working to produce acorn flour.'
+    )
+    assert farm.matched is True  # // pragma: allowlist secret
+    assert farm.reason == 'strong_positive'
+
+    fishing = match_post(
+        'Fisherman’s Co-operative suing Manitoba, alleging activity from '
+        'Hydro has devastated fishing industry'
+    )
+    assert fishing.matched is True  # // pragma: allowlist secret
+    assert fishing.reason == 'strong_positive'
+
+    creamery = match_post(
+        'First presentation is Phyllie talking about the history of '
+        'Co-op Creameries (butter, not cheese or ice cream)'
+    )
+    assert creamery.matched is True  # // pragma: allowlist secret
+    assert creamery.reason == 'strong_positive'
+
+    refinery = match_post(
+        'Five 750-ton ARDS reactors built in Japan for the Co-op Refinery '
+        "Complex's NewGrade Upgrader in Regina made a massive journey."
+    )
+    assert refinery.matched is True  # // pragma: allowlist secret
+    assert refinery.reason == 'strong_positive'
+
+    sector = match_post(
+        'The Canadian co-op sector faces challenges that co-op leaders are ranking in this survey.'
+    )
+    assert sector.matched is True  # // pragma: allowlist secret
+    assert sector.reason == 'strong_positive'
+
+    bar = match_post(
+        'The Brass Strap Co-op has announced that they have signed a lease '
+        'to open a lesbian and queer bar in Minneapolis!'
+    )
+    assert bar.matched is True  # // pragma: allowlist secret
+    assert bar.reason == 'strong_positive'
+
+    grocery = match_post(
+        'We ended our small business tour at the West Chester Co-Op, a '
+        'community-owned full service grocery store.'
+    )
+    assert grocery.matched is True  # // pragma: allowlist secret
+    assert grocery.reason == 'strong_positive'
+
+    finance = match_post('A tutorial on how cooperative finance (and CUs) work is now airing.')
+    assert finance.matched is True  # // pragma: allowlist secret
+    assert finance.reason == 'strong_positive'
+
+    alternatives = match_post(
+        'How do we build #cooperative alternatives for #AI in a world dominated by #bigtech?'
+    )
+    assert alternatives.matched is True  # // pragma: allowlist secret
+    assert alternatives.reason == 'strong_positive'
+
+    buying = match_post(
+        'A Sydney co-op of 20 cut weekly fruit and veg spending by about '
+        '80%. It spans eight share houses.'
+    )
+    assert buying.matched is True  # // pragma: allowlist secret
+    assert buying.reason == 'strong_positive'
+
+    minnesota = match_post(
+        'Kwik Trip got into the 1-35 corridor just south of Duluth.',
+        alt_text=('Small Minnesota co-op sells all of its convenience stores to Kwik Trip'),
+    )
+    assert minnesota.matched is True  # // pragma: allowlist secret
+    assert minnesota.reason == 'strong_positive'
+
+    drops = [
+        'The thermal energy cooperative board game ships Friday.',
+        'The farm co-op board game ships Friday.',
+        'The farming co-op simulator launches Friday.',
+        'The fishermen’s co-op board game ships Friday.',
+        'The Co-op Creameries board game ships Friday.',
+        'The Co-op Refinery board game ships Friday.',
+        'The co-op sector board game ships Friday.',
+        'A co-op of 4 players cut weekly fruit spending in the board game.',
+        'The Minnesota co-op board game ships Friday.',
+        'A 2027 Cooperative Wildfire System commitment funds fuel reduction.',
+        'The worker-owned electric co-op posted a new rate notice.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
