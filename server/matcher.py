@@ -625,7 +625,7 @@ _STRONG_POSITIVE = re.compile(
         cooperative\s+societies\b
         (?!\s+(?:housing|(?:board\s+)?games?|mode|gameplay)\b)
       | \b\d{2,}\s+cooperative\b
-        (?!\s+(?:breeding|(?:board\s+)?games?|mode|gameplay)\b)
+        (?!\s+(?:breeding|wildfire|(?:board\s+)?games?|mode|gameplay)\b)
       | dairy\s+co-?ops?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | gpu\s+co-?ops?\b
@@ -809,6 +809,35 @@ _STRONG_POSITIVE = re.compile(
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | \bmedicoop\b
       | \#?coops?\s+and\s+\#?mutuals\b
+      | thermal\s+energy\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | district\s+heating\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | (?<!stardew\s)farm(?:ing)?\s+co-?ops?\b
+        (?!\s+(?:with|(?:board\s+)?games?|sim|simulator|mode|gameplay)\b)
+      | fisherm[ae]n(?:['’]s|s['’])?\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?op\s+creamer(?:y|ies)\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?op\s+refiner(?:y|ies)\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?op\s+sectors?\b
+        (?!\s+(?:of\s+)?(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | brass\s+strap\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | west\s+chester\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+finance\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+financial\s+institutions?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \#?cooperative\s+alternatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?ops?\s+of\s+\d+\b
+        (?!\s+(?:players?|(?:board\s+)?games?|mode|gameplay)\b)
+        .{0,160}\b(?:share\s+houses?|fruit|veg(?:etables?)?|grocer(?:y|ies)|buying|shopping)\b
+      | minnesota[\s-]+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
     )
     """,
     re.IGNORECASE | re.VERBOSE,
