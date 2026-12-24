@@ -3885,3 +3885,148 @@ def test_cooperative_forms_missed_on_2026_12_23() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_cooperative_forms_missed_on_2026_12_24() -> None:
+    insurance = match_post(
+        'Facing rising insurance premiums and the financial instability of '
+        'New York City’s largest taxi insurer, drivers are organizing an '
+        'insurance cooperative of their own to lower costs and protect '
+        'their livelihoods.'
+    )
+    assert insurance.matched is True  # // pragma: allowlist secret
+    assert insurance.reason == 'strong_positive'
+
+    repair = match_post(
+        'nice! #maryland #apple #unions #righttorepair #co-ops',
+        alt_text=(
+            'Apple’s First Unionized Store Closed in Maryland. Now Former '
+            'Employees Are Launching Their Own Business Seven former Apple '
+            'employees are taking advantage of a new Maryland law to launch '
+            'their own co-op repair shop.'
+        ),
+    )
+    assert repair.matched is True  # // pragma: allowlist secret
+    assert repair.reason == 'strong_positive'
+
+    rei = match_post(
+        'www.coworker.org/petitions/de...',
+        alt_text=(
+            'Democratic Control of REI Co-op Matters! REI is a '
+            '&#39;member-owned&#39; co-op, which means something to many of us.'
+        ),
+    )
+    assert rei.matched is True  # // pragma: allowlist secret
+    assert rei.reason == 'strong_positive'
+
+    democracy = match_post(
+        "I heard about democracy but I've never seen it in practice except at a co-op"
+    )
+    assert democracy.matched is True  # // pragma: allowlist secret
+    assert democracy.reason == 'strong_positive'
+
+    farm = match_post(
+        'The Webatuck Valley Farm Collaborative is reshaping the food system '
+        'by investing in essential infrastructure and farm cooperative '
+        'development in the Hudson Valley.'
+    )
+    assert farm.matched is True  # // pragma: allowlist secret
+    assert farm.reason == 'strong_positive'
+
+    grain = match_post(
+        'Punjab plans 5.29 lakh tonnes of cooperative grain storage; hiring '
+        'assurances cover about two lakh tonnes.'
+    )
+    assert grain.matched is True  # // pragma: allowlist secret
+    assert grain.reason == 'strong_positive'
+
+    finance = match_post(
+        'NCDC disbursed ₹70,710 crore in Apr–Nov 2026; 77.3% went to marketing. '
+        'How cooperative loans and the ₹2,000 crore government grant differ: '
+        'https://makhanamornings.com/stories/ncdc-cooperative-finance-disbursements-november-2026-loan-application/'
+    )
+    assert finance.matched is True  # // pragma: allowlist secret
+    assert finance.reason == 'strong_positive'
+
+    car = match_post(
+        'As a Vancouver old timer, I remember visiting the Vancouver car coop '
+        '(Cooperative auto network, now Modo) in its East Van office.'
+    )
+    assert car.matched is True  # // pragma: allowlist secret
+    assert car.reason == 'strong_positive'
+
+    data = match_post(
+        'NASA Acres received a $936,310 USDA grant for its 4-C System, a '
+        'secure data cooperative that lets farmers use agricultural data and '
+        'keep control of it.'
+    )
+    assert data.matched is True  # // pragma: allowlist secret
+    assert data.reason == 'strong_positive'
+
+    nef = match_post(
+        'La banque éthique lyonnaise La Nef en pleine transformation',
+        alt_text=(
+            'La Nef, banque éthique coopérative, reste fidèle à son credo de '
+            "donner du sens à l'argent en finançant des projets à impacts positifs."
+        ),
+    )
+    assert nef.matched is True  # // pragma: allowlist secret
+    assert nef.reason == 'strong_positive'
+
+    publishing = match_post(
+        'Les statuts de la coopérative (SCIC) sont signés ! '
+        "Mais la première coopérative d'édition et de distribution de jeux "
+        'est officiellement lancée !!!'
+    )
+    assert publishing.matched is True  # // pragma: allowlist secret
+    assert publishing.reason == 'strong_positive'
+
+    recycling = match_post(
+        '',
+        alt_text=(
+            'The municipality of Saint-Colomban has secured the permanent '
+            'protection of approximately 31 hectares following a capital '
+            'injection of $553,785 from the Tricentris recycling cooperative.'
+        ),
+    )
+    assert recycling.matched is True  # // pragma: allowlist secret
+    assert recycling.reason == 'strong_positive'
+
+    women = match_post(
+        'MOZAMBICO | Il mare a chi lo custodisce',
+        alt_text=(
+            'Sette riserve marine, cooperative a prevalenza femminile e un '
+            'modello di sviluppo che concilia tutela della biodiversità.'
+        ),
+    )
+    assert women.matched is True  # // pragma: allowlist secret
+    assert women.reason == 'strong_positive'
+
+    worker = match_post(
+        'Should management or labor own AI gains???',
+        alt_text=(
+            'A worker-owned software company in Argentina says AI helped it '
+            'increase capacity by 30% without firing anyone.'
+        ),
+    )
+    assert worker.matched is True  # // pragma: allowlist secret
+    assert worker.reason == 'strong_positive'
+
+    drops = [
+        'The insurance cooperative board game ships Friday.',
+        'The co-op repair shop board game ships Friday.',
+        'The farm cooperative development board game ships Friday.',
+        'The cooperative grain storage board game ships Friday.',
+        'The data cooperative board game ships Friday.',
+        'The recycling cooperative board game ships Friday.',
+        'The car co-op board game ships Friday.',
+        "Iowa's largest farm cooperative is suing its former CEO.",
+        'The Lansing Bike Co-op gave away free bikes to local families.',
+        'Say a bike co-op takes requests by email and sorts them with a model.',
+        'A judge granted the state receivership of the health insurance co-op.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+        'The worker-owned electric co-op posted a new rate notice.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text

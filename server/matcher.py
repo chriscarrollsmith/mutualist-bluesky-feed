@@ -34,6 +34,7 @@ That lane runs only while a decider is active, and it fails closed otherwise.
 
 from __future__ import annotations
 
+import html
 import re
 import unicodedata
 from collections.abc import Iterable
@@ -157,7 +158,7 @@ _STRONG_POSITIVE = re.compile(
       | socially\s+responsible\s+cooperative\s+business\b
       | solar\s+co-?ops?\b.{0,160}\bbulk[\s-]purchase
       | community\s+co-?ops?\b
-      | member-owned\s+co-?ops?\b
+      | member-owned['"’]?\s+co-?ops?\b
       | co-?ops?\b.{0,80}\bmember\s+dues\b
       | co-?op\b.{0,180}\bfamily\s+dairy\s+farms\b
       | energy\s+services\s+co-?op\b
@@ -838,6 +839,35 @@ _STRONG_POSITIVE = re.compile(
         .{0,160}\b(?:share\s+houses?|fruit|veg(?:etables?)?|grocer(?:y|ies)|buying|shopping)\b
       | minnesota[\s-]+co-?ops?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | (?<!health\s)insurance\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?ops?\s+repair\s+shops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | farm\s+cooperative\s+development\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+grain\s+storage\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative[\s-]finance\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+loans?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | banque\s+[eé]thique\s+coop[eé]rative\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?|habitations?)\b)
+      | coop[eé]ratives?\s+d['’][eé]dition\b
+        (?!\s+(?:de\s+)?(?:logement|cr[eé]dits?|habitations?)\b)
+      | car\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+auto\s+network\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | data\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | recycling\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperatives?\s+a\s+prevalenza\s+femminile\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | democracy\b.{0,80}\bat\s+a\s+co-?ops?\b
+      | worker[\s-]owned\s+software\s+compan(?:y|ies)\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -1417,7 +1447,8 @@ _UNICODE_HYPHENS = str.maketrans(
 
 
 def _normalize(text: str) -> str:
-    folded = unicodedata.normalize('NFKC', text or '').translate(_UNICODE_HYPHENS)
+    unescaped = html.unescape(text or '')
+    folded = unicodedata.normalize('NFKC', unescaped).translate(_UNICODE_HYPHENS)
     return re.sub(r'\s+', ' ', folded).strip()
 
 
