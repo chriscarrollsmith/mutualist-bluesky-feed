@@ -6513,5 +6513,138 @@
     "split": "dev",
     "author_handle": "citizenptnewsut.bsky.social",
     "expected": false, "note": "Year-plus-cooperative false friend. A Cooperative Wildfire System is a county compact, not a cooperative institution. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-insurance-cooperative",
+    "text": "Facing rising insurance premiums and the financial instability of New York City’s largest taxi insurer, drivers are organizing an insurance cooperative of their own to lower costs and protect their livelihoods.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "jacobinmag.bsky.social",
+    "alt_text": "NYC Taxi Drivers Have a New Plan for the Affordability Crisis The New York Taxi Workers Alliance is establishing a driver-owned insurance cooperative.",
+    "expected": true, "note": "False negative 2026-12-24. Drivers organizing an insurance cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-coop-repair-shop",
+    "text": "nice! #maryland #apple #unions #righttorepair #co-ops",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "boingball.bsky.social",
+    "alt_text": "Apple’s First Unionized Store Closed in Maryland. Now Former Employees Are Launching Their Own Business Seven former Apple employees are taking advantage of a new Maryland law to launch their own co-op repair shop.",
+    "expected": true, "note": "False negative 2026-12-24. Former Apple employees launching a co-op repair shop. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-rei-member-owned",
+    "text": "www.coworker.org/petitions/de...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "dalcg.bsky.social",
+    "alt_text": "Democratic Control of REI Co-op Matters! REI is a &#39;member-owned&#39; co-op, which means something to many of us. Let us stand united in holding our board accountable and begin the process of forging a new path forward together where memb...",
+    "expected": true, "note": "False negative 2026-12-24. REI as a member-owned co-op, with HTML apostrophes on the card. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-democracy-at-coop",
+    "text": "I heard about democracy but I've never seen it in practice except at a co-op",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "josephscript.com",
+    "expected": true, "note": "False negative 2026-12-24. Democracy practiced at a co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-farm-cooperative-development",
+    "text": "The Webatuck Valley Farm Collaborative is reshaping the food system by investing in essential infrastructure and farm cooperative development in the Hudson Valley.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "apoideanews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-24. Farm cooperative development in the Hudson Valley. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-cooperative-grain-storage",
+    "text": "Punjab plans 5.29 lakh tonnes of cooperative grain storage; hiring assurances cover about two lakh tonnes. Our district breakdown. https://makhanamornings.com/stories/punjab-cooperative-grain-storage-pacs-godown-hiring-assurance-districts-december-2026/",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "makhanamornings.bsky.social",
+    "expected": true, "note": "False negative 2026-12-24. Cooperative grain storage. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-cooperative-loans",
+    "text": "NCDC disbursed ₹70,710 crore in Apr–Nov 2026; 77.3% went to marketing. How cooperative loans and the ₹2,000 crore government grant differ: https://makhanamornings.com/stories/ncdc-cooperative-finance-disbursements-november-2026-loan-application/",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "makhanamornings.bsky.social",
+    "expected": true, "note": "False negative 2026-12-24. Cooperative loans and cooperative finance. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-car-coop",
+    "text": "As a Vancouver old timer, I remember visiting the Vancouver car coop (Cooperative auto network, now Modo) in its East Van office, complete with a map of the city with push pins showing their car locations, to get registered with the coop, (way) back in the day. Invaluable for car-light living",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "jean-b-anderson.bsky.social",
+    "expected": true, "note": "False negative 2026-12-24. A car coop and the Cooperative auto network. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-data-cooperative",
+    "text": "NASA Acres received a $936,310 USDA grant for its 4-C System, a secure data cooperative that lets farmers use agricultural data and keep control of it.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "farmlandnews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-24. A data cooperative that lets farmers keep control of agricultural data. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-banque-ethique",
+    "text": "La banque éthique lyonnaise La Nef en pleine transformation\n\nLa Nef reste fidèle à son credo de donner du sens à l'argent en finançant des projets à impacts positifs, mais a aussi ouvert plusieurs chantiers pour élargir son offre et développer son modèle.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "cjour.wsocial.eu",
+    "alt_text": "La banque éthique lyonnaise La Nef en pleine transformation La Nef, banque éthique coopérative, reste fidèle à son credo de donner du sens à l'argent en finançant des projets à impacts positifs et élargit son offre.",
+    "expected": true, "note": "False negative 2026-12-24. An ethical cooperative bank. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-cooperative-edition",
+    "text": "🇫🇷 Les statuts de la coopérative (SCIC) sont signés ! Démarrage au 1er janvier 2027, on vous en dit plus après les vacances. Mais la première coopérative d'édition et de distribution de jeux est officiellement lancée !!! 🎉",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "ty.games",
+    "expected": true, "note": "False negative 2026-12-24. A publishing and distribution cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-recycling-cooperative",
+    "text": "",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "english.pravda.ru.web.brid.gy",
+    "alt_text": "A major landscape shift looms in Quebec: the specific financial deal that saved 31 hectares of land The municipality of Saint-Colomban has secured the permanent protection of approximately 31 hectares-47% of the 67-hectare Arbic-Beaubien site-following a capital injection of $553,785 from the Tricentris recycling cooperative.",
+    "expected": true, "note": "False negative 2026-12-24. A recycling cooperative named on the link card. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-cooperative-femminile",
+    "text": "MOZAMBICO | Il mare a chi lo custodisce fotosintesi.info/mozambico-il...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "fotosintesi.bsky.social",
+    "alt_text": "MOZAMBICO | Il mare a chi lo custodisce - Fotosintesi Oltre 500 chilometri quadrati di mare affidati alla gestione delle comunità locali. Sette riserve marine, cooperative a prevalenza femminile e un modello di sviluppo che concilia tutela della biodiver...",
+    "expected": true, "note": "False negative 2026-12-24. Women's cooperatives managing marine reserves. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-24-worker-owned-software",
+    "text": "Ever get rewarded for finishing your work early with… more work?? 🙃\n\nOf all the things AI could do or be, the LEAST we can ask for is a three-day weekend with the same paycheck.\n\nShould management or labor own AI gains??? You can guess my answer…. 👍\n\n🍐 thelibertypear.com/2026/12/23/w...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "thelibertypear.com",
+    "alt_text": "If AI Saves You a Day’s Work, Who Gets Friday?? A worker-owned software company in Argentina says AI helped it increase capacity by 30% without firing anyone. Guess who gets to decide what to do with the extra time.",
+    "expected": true, "note": "False negative 2026-12-24. A worker-owned software company. // pragma: allowlist secret"
   }
 ]
