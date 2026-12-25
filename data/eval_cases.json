@@ -6647,4 +6647,53 @@
     "alt_text": "If AI Saves You a Day’s Work, Who Gets Friday?? A worker-owned software company in Argentina says AI helped it increase capacity by 30% without firing anyone. Guess who gets to decide what to do with the extra time.",
     "expected": true, "note": "False negative 2026-12-24. A worker-owned software company. // pragma: allowlist secret"
   }
+,
+  {
+    "id": "fp-2026-12-25-tokenized-free-banking",
+    "text": "Free banking with tokenized money: Zelzner, Sebastian",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "repec-nep-fdg.bsky.social",
+    "alt_text": "NEP/RePEc link to paper",
+    "expected": false, "note": "Served false positive 2026-12-25. A tokenized-money free-banking paper is not mutual credit. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-25-cooperative-economy",
+    "text": "Thank you to our supporters, investors, partners, and most of all our members for a 2026 full of activity. Lending, investing, conference attendance, & capacity all increased, empowering us to support members in creating a cooperative economy meant for all.  #gocoop #cooperatives #cooperativecapital",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "sharedcapitalco-op.bsky.social",
+    "expected": true, "note": "False negative 2026-12-25. Shared Capital supporting a cooperative economy. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-25-coop-economics",
+    "text": "www.thenews.coop/kwanzaa-afri... #Kwanzaa",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "caffeinehusky.bsky.social",
+    "alt_text": "Kwanzaa: African Americans end the year with celebration of co-op economics The festival, created by leaders of the Black Power movement in the 1960s, is focused on ways to benefit communities",
+    "expected": true, "note": "False negative 2026-12-25. Kwanzaa as a celebration of co-op economics. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-25-bicycle-cooperative",
+    "text": "Merry Christmas from the Village Bicycle Cooperative! As we wind down the year, we want to thank all our volunteers, donors, and partner organizations for making our work possible and helping advance our mission.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "villagebicyclecoop.bsky.social",
+    "expected": true, "note": "False negative 2026-12-25. A bicycle cooperative year-end note. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-25-multi-state-cooperatives",
+    "text": "MSCARO starts with 53 multi-state cooperatives; 34 are credit and thrift societies. Deposits and advances count as well as receipts.\n\nhttps://makhanamornings.com/stories/mscaro-2026-multi-state-cooperative-audit-rules-53-societies-deposit-threshold/",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "makhanamornings.bsky.social",
+    "alt_text": "Post Image",
+    "expected": true, "note": "False negative 2026-12-25. Multi-state cooperatives, including credit and thrift societies. // pragma: allowlist secret"
+  }
 ]
