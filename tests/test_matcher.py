@@ -4030,3 +4030,62 @@ def test_cooperative_forms_missed_on_2026_12_24() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_feed_audit_2026_12_25() -> None:
+    shared = match_post(
+        'Thank you to our supporters, investors, partners, and most of all '
+        'our members for a 2026 full of activity. Lending, investing, '
+        'conference attendance, & capacity all increased, empowering us to '
+        'support members in creating a cooperative economy meant for all.'
+    )
+    assert shared.matched is True  # // pragma: allowlist secret
+    assert shared.reason == 'strong_positive'
+
+    kwanzaa = match_post(
+        'www.thenews.coop/kwanzaa-afri... #Kwanzaa',
+        alt_text=(
+            'Kwanzaa: African Americans end the year with celebration of '
+            'co-op economics The festival, created by leaders of the Black '
+            'Power movement in the 1960s, is focused on ways to benefit '
+            'communities'
+        ),
+    )
+    assert kwanzaa.matched is True  # // pragma: allowlist secret
+    assert kwanzaa.reason == 'strong_positive'
+
+    bicycle = match_post(
+        'Merry Christmas from the Village Bicycle Cooperative! As we wind '
+        'down the year, we want to thank all our volunteers, donors, and '
+        'partner organizations for making our work possible and helping '
+        'advance our mission.'
+    )
+    assert bicycle.matched is True  # // pragma: allowlist secret
+    assert bicycle.reason == 'strong_positive'
+
+    multi = match_post(
+        'MSCARO starts with 53 multi-state cooperatives; 34 are credit and '
+        'thrift societies. Deposits and advances count as well as receipts.'
+    )
+    assert multi.matched is True  # // pragma: allowlist secret
+    assert multi.reason == 'strong_positive'
+
+    banking = match_post('Free banking in Scotland: competitive note issue without a central bank.')
+    assert banking.matched is True  # // pragma: allowlist secret
+    assert banking.reason == 'strong_positive'
+
+    drops = [
+        'Free banking with tokenized money: Zelzner, Sebastian',
+        'Free banking with tokenized money: Zelzner, Sebastian NEP/RePEc link to paper',
+        'The cooperative economy board game ships Friday.',
+        'The co-op economics board game ships Friday.',
+        'The bicycle cooperative board game ships Friday.',
+        'The multi-state cooperative board game ships Friday.',
+        'The Lansing Bike Co-op gave away free bikes to local families.',
+        'Say a bike co-op takes requests by email and sorts them with a model.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+        'The worker-owned electric co-op posted a new rate notice.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text

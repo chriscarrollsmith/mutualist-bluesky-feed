@@ -601,7 +601,12 @@ _STRONG_POSITIVE = re.compile(
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | cooperative\s+economy\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
-        .{0,80}\bfarmers\b
+      | co-?op\s+economics\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | bicycle\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | multi-state\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | cooperative\s+market\b
         (?!\s+(?:econom(?:y|ies)|(?:board\s+)?games?|mode|gameplay)\b)
       | co-?operative\s+insurance\b
@@ -1096,6 +1101,8 @@ _INSTITUTION_CUE = re.compile(
 # A housing co-op named only as the setting of a plant-milk
 # or nutrition anecdote is a personal diary. A dining co-op
 # that serves pay-what-you-can community meals is charity.
+# Free banking of tokenized money is a payments paper, not
+# mutual credit or a mutual bank.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
@@ -1170,6 +1177,8 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
         (?:dining\s+co[\s-]?ops?|vegan\s+food|feed\s+each\s+other)
       | (?:dining\s+co[\s-]?ops?|feed\s+each\s+other).{0,200}
         pay[\s-]what[\s-]you[\s-]can
+      | \bfree\s+bank(?:ing|s)?\b.{0,80}\btokeni[sz]ed\s+money\b
+      | \btokeni[sz]ed\s+money\b.{0,80}\bfree\s+bank(?:ing|s)?\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -1260,6 +1269,8 @@ _HARD_NEGATIVE = re.compile(
         (?:dining\s+co[\s-]?ops?|vegan\s+food|feed\s+each\s+other)
       | (?:dining\s+co[\s-]?ops?|feed\s+each\s+other).{0,200}
         pay[\s-]what[\s-]you[\s-]can
+      | \bfree\s+bank(?:ing|s)?\b.{0,80}\btokeni[sz]ed\s+money\b
+      | \btokeni[sz]ed\s+money\b.{0,80}\bfree\s+bank(?:ing|s)?\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
