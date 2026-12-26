@@ -4089,3 +4089,50 @@ def test_feed_audit_2026_12_25() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_feed_audit_2026_12_26() -> None:
+    store = match_post(
+        'Patronize Subvert to support artists directly and get music downloads to play.',
+        alt_text=(
+            'It is a cooperative music store where members run the show: '
+            'each gets one vote, every group elects its own board seats.'
+        ),
+    )
+    assert store.matched is True  # // pragma: allowlist secret
+    assert store.reason == 'strong_positive'
+
+    members = match_post(
+        'Co-op members pay nothing. Ownership has its privileges.\n\n'
+        'www.subvert.fm/arcanesynthe...\n\n@subvert.fm'
+    )
+    assert members.matched is True  # // pragma: allowlist secret
+    assert members.reason == 'strong_positive'
+
+    village = match_post(
+        'A proposed cooperative in Kuching could help residents earn income '
+        'through services and maintenance work.',
+        alt_text='Kuching Village Cooperative Proposal Targets Local Incomes',
+    )
+    assert village.matched is True  # // pragma: allowlist secret
+    assert village.reason == 'strong_positive'
+
+    tasting = match_post('Stenroth Workers Cooperative Barley Wine. 10%. Lovely!')
+    assert tasting.matched is False
+    assert tasting.reason == 'hard_negative'
+
+    pub = match_post('My new local pub is a gem. It is a cooperative, and the beer is local.')
+    assert pub.matched is True  # // pragma: allowlist secret
+    assert pub.reason == 'strong_positive'
+
+    drops = [
+        'The cooperative music store board game ships Friday.',
+        'The village cooperative housing association opened a new block.',
+        'The village cooperative board game ships Friday.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+        'The worker-owned electric co-op posted a new rate notice.',
+        'CosyAI: Cooperative Self-Hosting',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text

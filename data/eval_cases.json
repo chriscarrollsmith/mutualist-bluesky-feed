@@ -6695,5 +6695,43 @@
     "author_handle": "makhanamornings.bsky.social",
     "alt_text": "Post Image",
     "expected": true, "note": "False negative 2026-12-25. Multi-state cooperatives, including credit and thrift societies. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-26-workers-cooperative-barley-wine",
+    "text": "Stenroth Workers Cooperative Barley Wine. 10%. Lovely!",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "ajshepherd.bsky.social",
+    "expected": false, "note": "Served false positive 2026-12-26. Tasting a workers-cooperative barley wine is a product compliment, not the cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-26-cooperative-music-store",
+    "text": "Patronize Subvert to support artists directly and get music downloads to play. #CooperativeMusic\n\nURL: adaptandverify.substack.com/p/buying-mus...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "highcl.bsky.social",
+    "alt_text": "If you want your music money to go to the people who made the record—and leave you with files nobody can pull from a catalog—take a look at Subvert. It is a cooperative music store where members run the show: each gets one vote, every group elects its own board seats, and AI music and art are banned. Subvert's platform",
+    "expected": true, "note": "False negative 2026-12-26. Subvert as a cooperative music store with one member, one vote. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-26-subvert-coop-members",
+    "text": "Co-op members pay nothing. Ownership has its privileges.\n\nwww.subvert.fm/arcanesynthe...\n\n@subvert.fm",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "arcanesynthetic.bandcamp.com",
+    "expected": true, "note": "False negative 2026-12-26. Subvert co-op members and ownership. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-26-village-cooperative",
+    "text": "A proposed cooperative in Kuching's Kampung Foochow Dayak could help residents earn income through services and maintenance work. Business stalls and a community centre are also under consideration.\n\nhttps://sarawakdaily.com/kuching-village-cooperative-local-incomes\n\n#SarawakDaily",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "sarawakdaily.bsky.social",
+    "alt_text": "Kuching Village Cooperative Proposal Targets Local Incomes",
+    "expected": true, "note": "False negative 2026-12-26. A village cooperative proposal for local incomes. // pragma: allowlist secret"
   }
 ]
