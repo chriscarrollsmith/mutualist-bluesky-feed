@@ -374,6 +374,8 @@ _STRONG_POSITIVE = re.compile(
       | join\s+the\s+co-?op\s+at\s+subvert\.fm\b
       | subvert\.fm\b.{0,240}\bmember\s+of\s+(?:this\s+)?co-?ops?\b
       | \bmember\s+of\s+(?:this\s+)?co-?ops?\b.{0,240}subvert\.fm\b
+      | subvert\.fm\b.{0,240}\bco-?op\s+members?\b
+      | \bco-?op\s+members?\b.{0,240}subvert\.fm\b
       | ace\s+hardware\s+cooperatives?\b
       | workshop\s+cooperatives?\b
         (?!\s+(?:game|games|board|mode|gameplay|agreement)\b)
@@ -388,6 +390,8 @@ _STRONG_POSITIVE = re.compile(
       | cooperative\s+news\s+organi[sz]ations?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | cooperative\s+music\s+platforms?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+music\s+stores?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | \bnew\s+(?!games?\b|school\b|engineering\b|internship\b|electric\b|utility\b|rural\b)
         [\w'’-]+\s+co-?ops?\s+opened\b
@@ -605,6 +609,8 @@ _STRONG_POSITIVE = re.compile(
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | bicycle\s+cooperatives?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | village\s+cooperatives?\b
+        (?!\s+(?:housing|apartments?|(?:board\s+)?games?|mode|gameplay)\b)
       | multi-state\s+cooperatives?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | cooperative\s+market\b
@@ -1103,6 +1109,8 @@ _INSTITUTION_CUE = re.compile(
 # that serves pay-what-you-can community meals is charity.
 # Free banking of tokenized money is a payments paper, not
 # mutual credit or a mutual bank.
+# Tasting a workers-cooperative beer or wine is a product
+# compliment, not the cooperative.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
@@ -1179,6 +1187,12 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
         pay[\s-]what[\s-]you[\s-]can
       | \bfree\s+bank(?:ing|s)?\b.{0,80}\btokeni[sz]ed\s+money\b
       | \btokeni[sz]ed\s+money\b.{0,80}\bfree\s+bank(?:ing|s)?\b
+      | worker(?:s['’]?|['’]s)?\s+cooperatives?\b.{0,80}
+        \b(?:barley\s+wines?|beers?|wines?|ipas?|ales?|lagers?|stouts?|ciders?)\b
+        .{0,40}\b(?:lovely|delicious|tasty)\b
+      | \b(?:lovely|delicious|tasty)\b.{0,40}
+        \b(?:barley\s+wines?|beers?|wines?|ipas?|ales?|lagers?|stouts?|ciders?)\b
+        .{0,80}worker(?:s['’]?|['’]s)?\s+cooperatives?\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -1271,6 +1285,12 @@ _HARD_NEGATIVE = re.compile(
         pay[\s-]what[\s-]you[\s-]can
       | \bfree\s+bank(?:ing|s)?\b.{0,80}\btokeni[sz]ed\s+money\b
       | \btokeni[sz]ed\s+money\b.{0,80}\bfree\s+bank(?:ing|s)?\b
+      | worker(?:s['’]?|['’]s)?\s+cooperatives?\b.{0,80}
+        \b(?:barley\s+wines?|beers?|wines?|ipas?|ales?|lagers?|stouts?|ciders?)\b
+        .{0,40}\b(?:lovely|delicious|tasty)\b
+      | \b(?:lovely|delicious|tasty)\b.{0,40}
+        \b(?:barley\s+wines?|beers?|wines?|ipas?|ales?|lagers?|stouts?|ciders?)\b
+        .{0,80}worker(?:s['’]?|['’]s)?\s+cooperatives?\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
