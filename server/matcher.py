@@ -611,6 +611,9 @@ _STRONG_POSITIVE = re.compile(
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | village\s+cooperatives?\b
         (?!\s+(?:housing|apartments?|(?:board\s+)?games?|mode|gameplay)\b)
+      | garden\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperatives?\s+vere\b
       | multi-state\s+cooperatives?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | cooperative\s+market\b
@@ -1111,6 +1114,10 @@ _INSTITUTION_CUE = re.compile(
 # mutual credit or a mutual bank.
 # Tasting a workers-cooperative beer or wine is a product
 # compliment, not the cooperative.
+# An intrusive-thought daydream about starting a farming
+# cooperative is a personal wish, not an institution people
+# can use. A legal requirement that large firms become worker
+# cooperatives is state-capacity reform.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
@@ -1193,6 +1200,10 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
       | \b(?:lovely|delicious|tasty)\b.{0,40}
         \b(?:barley\s+wines?|beers?|wines?|ipas?|ales?|lagers?|stouts?|ciders?)\b
         .{0,80}worker(?:s['’]?|['’]s)?\s+cooperatives?\b
+      | \bintrusive\s+thoughts\b.{0,240}
+        \b(?:farming\s+)?co-?operatives?\b
+      | \brequired\s+to\s+be\s+organi[sz]ed\s+as\s+
+        worker\s+co-?operatives?\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -1291,6 +1302,10 @@ _HARD_NEGATIVE = re.compile(
       | \b(?:lovely|delicious|tasty)\b.{0,40}
         \b(?:barley\s+wines?|beers?|wines?|ipas?|ales?|lagers?|stouts?|ciders?)\b
         .{0,80}worker(?:s['’]?|['’]s)?\s+cooperatives?\b
+      | \bintrusive\s+thoughts\b.{0,240}
+        \b(?:farming\s+)?co-?operatives?\b
+      | \brequired\s+to\s+be\s+organi[sz]ed\s+as\s+
+        worker\s+co-?operatives?\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,

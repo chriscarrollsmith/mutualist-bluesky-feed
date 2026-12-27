@@ -6733,5 +6733,42 @@
     "author_handle": "sarawakdaily.bsky.social",
     "alt_text": "Kuching Village Cooperative Proposal Targets Local Incomes",
     "expected": true, "note": "False negative 2026-12-26. A village cooperative proposal for local incomes. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-27-hydroponic-farming-daydream",
+    "text": "Having intrusive thoughts about dropping out of the tech industry, trying to get a hold of some old abandoned factory in a city somewhere, and turning it into a hydroponic farming cooperative",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "magnus919.com",
+    "expected": false, "note": "Served false positive 2026-12-27. An intrusive-thought daydream about starting a farming cooperative is a personal wish, not the cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-27-worker-cooperative-mandate",
+    "text": "The corporate structure and private equity should be illegal. \n\nAll businesses that employ more than 50 people should be required to be organized as worker cooperatives!",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "thruaglassdarkly.bsky.social",
+    "expected": false, "note": "Served false positive 2026-12-27. A legal requirement that large firms become worker cooperatives is state-capacity reform. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-27-garden-cooperative",
+    "text": "The Garden Cooperative are taking a break to rest and recharge before we resume operations in the new year and continue expanding. We feel so blessed after a huge year and all of the support, solidarity and collective dreaming and scheming.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "thegardenco-op.bsky.social",
+    "alt_text": "The co-op members pose for a photo at the Garden of Earthly Delights Gala",
+    "expected": true, "note": "False negative 2026-12-27. The Garden Cooperative pausing operations before the new year. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-27-cooperative-vere",
+    "text": "Cooperative vere a Ravenna? Art. 45 Costituzione, puntata 17 ITALIACIVICApod. Mutualità vera o etichetta senza mutualità? Segui gratis https://italiacivicapod.substack.com Spotify https://open.spotify.com/show/0iFFO3vZOprHBozClXdVAH #ITALIACIVICAPOD Autore: Fabrizio Fantini",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "sovranitadigitale.bsky.social",
+    "expected": true, "note": "False negative 2026-12-27. Italian note on true cooperatives and genuine mutuality. // pragma: allowlist secret"
   }
 ]
