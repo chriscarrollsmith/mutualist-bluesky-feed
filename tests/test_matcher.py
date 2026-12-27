@@ -4136,3 +4136,58 @@ def test_feed_audit_2026_12_26() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_feed_audit_2026_12_27() -> None:
+    garden = match_post(
+        'The Garden Cooperative are taking a break to rest and recharge '
+        'before we resume operations in the new year and continue expanding.',
+        alt_text='The co-op members pose for a photo at the Garden of Earthly Delights Gala',
+    )
+    assert garden.matched is True  # // pragma: allowlist secret
+    assert garden.reason == 'strong_positive'
+
+    ravenna = match_post(
+        'Cooperative vere a Ravenna? Art. 45 Costituzione, puntata 17. '
+        'Mutualità vera o etichetta senza mutualità?'
+    )
+    assert ravenna.matched is True  # // pragma: allowlist secret
+    assert ravenna.reason == 'strong_positive'
+
+    daydream = match_post(
+        'Having intrusive thoughts about dropping out of the tech industry, '
+        'trying to get a hold of some old abandoned factory in a city somewhere, '
+        'and turning it into a hydroponic farming cooperative'
+    )
+    assert daydream.matched is False
+    assert daydream.reason == 'hard_negative'
+
+    mandate = match_post(
+        'The corporate structure and private equity should be illegal. '
+        'All businesses that employ more than 50 people should be required '
+        'to be organized as worker cooperatives!'
+    )
+    assert mandate.matched is False
+    assert mandate.reason == 'hard_negative'
+
+    grocery = match_post(
+        'Now is a great time to check out your local grocery co-op. '
+        'A co-op will not gouge because it is not-for-profit.'
+    )
+    assert grocery.matched is True  # // pragma: allowlist secret
+    assert grocery.reason == 'strong_positive'
+
+    farm = match_post('The hydroponic farming cooperative opened a second greenhouse this spring.')
+    assert farm.matched is True  # // pragma: allowlist secret
+    assert farm.reason == 'strong_positive'
+
+    drops = [
+        'The garden cooperative board game ships Friday.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+        'The worker-owned electric co-op posted a new rate notice.',
+        'CosyAI: Cooperative Self-Hosting',
+        'Stenroth Workers Cooperative Barley Wine. 10%. Lovely!',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text
