@@ -545,6 +545,8 @@ _STRONG_POSITIVE = re.compile(
         .{0,200}\bsolar\b
       | \bsolar\b.{0,200}\bneighbors\s+co-?ops?\b
         (?!\s+(?:shares?|(?:board\s+)?games?|mode|gameplay)\b)
+      | neighbors\s+solar\s+co-?ops?\b
+        (?!\s+(?:shares?|(?:board\s+)?games?|mode|gameplay)\b)
       | customer-owned\s+cooperatives?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | driver-owned\s+taxi\s+co-?ops?\b
@@ -827,6 +829,10 @@ _STRONG_POSITIVE = re.compile(
       | thermal\s+energy\s+co-?operatives?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | district\s+heating\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | hydropower\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperatives?\s+to\s+provide\s+health\s+insurance\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | (?<!stardew\s)farm(?:ing)?\s+co-?ops?\b
         (?!\s+(?:with|(?:board\s+)?games?|sim|simulator|mode|gameplay)\b)
