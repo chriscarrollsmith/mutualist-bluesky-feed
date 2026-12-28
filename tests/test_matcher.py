@@ -4191,3 +4191,46 @@ def test_feed_audit_2026_12_27() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_feed_audit_2026_12_28() -> None:
+    solar = match_post(
+        'Leading a Neighbors Solar Co-op\n\n'
+        'A solar co-op is a group of neighbors who team up to learn together '
+        'and support each other throughout the process of going solar.',
+        alt_text=(
+            'Leading a Neighbors Solar Co-op A solar co-op is a group of neighbors '
+            'who team up to learn together and support each other throughout the '
+            'process of going solar.'
+        ),
+    )
+    assert solar.matched is True  # // pragma: allowlist secret
+    assert solar.reason == 'strong_positive'
+
+    hydro = match_post(
+        'Baglung hydropower co connected to national grid\n\n'
+        'The Girdindikhola Hydropower Cooperative in Baglung, Bardigaad '
+        'Municipality has been...'
+    )
+    assert hydro.matched is True  # // pragma: allowlist secret
+    assert hydro.reason == 'strong_positive'
+
+    health = match_post(
+        'Form a cooperative to provide health insurance at a local level '
+        'and start with maternity care.'
+    )
+    assert health.matched is True  # // pragma: allowlist secret
+    assert health.reason == 'strong_positive'
+
+    drops = [
+        'The neighbors solar co-op board game ships Friday.',
+        'The neighbors solar co-op share offer opened Friday.',
+        'The hydropower cooperative board game ships Friday.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+        'The worker-owned electric co-op posted a new rate notice.',
+        'The rural electric co-op is raising the kilowatt rate this winter.',
+        'Buy shares in our solar co-op. The offer closes Friday.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text

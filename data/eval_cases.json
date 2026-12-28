@@ -6770,5 +6770,33 @@
     "split": "holdout",
     "author_handle": "sovranitadigitale.bsky.social",
     "expected": true, "note": "False negative 2026-12-27. Italian note on true cooperatives and genuine mutuality. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-28-neighbors-solar-co-op",
+    "text": "Leading a Neighbors Solar Co-op\n\nA solar co-op is a group of neighbors who team up to learn together and support each other throughout the process of going solar.\n\nvia https://www.slrpnk.co.uk",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "slrpnk.bsky.social",
+    "alt_text": "Leading a Neighbors Solar Co-op A solar co-op is a group of neighbors who team up to learn together and support each other throughout the process of going solar.",
+    "expected": true, "note": "False negative 2026-12-28. Neighbors Solar Co-op as a group that learns and goes solar together. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-28-hydropower-cooperative",
+    "text": "सहकारीको ७५ किलोवाट विद्युत् राष्ट्रिय प्रसारण लाइनमा जोडियो\nBaglung hydropower co connected to national grid\n\nThe Girdindikhola Hydropower Cooperative in Baglung, Bardigaad Municipality has been...\n\nSource: Khabarhub, Clickmandu > Nepal > समाचार\nNot a News Agency. An Independent Feed.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "theairhishi.bsky.social",
+    "expected": true, "note": "False negative 2026-12-28. A hydropower cooperative connecting local generation to the grid. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-28-cooperative-health-insurance",
+    "text": "Form a cooperative to provide health insurance at a local level and start with maternity care.\n\nWhen you show caring, thoughtful results, you will have more money in the pot for everything else.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "portentious.eurosky.social",
+    "expected": true, "note": "False negative 2026-12-28. Forming a cooperative to provide local health insurance. // pragma: allowlist secret"
   }
 ]
