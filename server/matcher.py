@@ -888,6 +888,22 @@ _STRONG_POSITIVE = re.compile(
       | democracy\b.{0,80}\bat\s+a\s+co-?ops?\b
       | worker[\s-]owned\s+software\s+compan(?:y|ies)\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | coop[eé]ratives?\s+tiers[\s-]?lieux\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?|habitations?)\b)
+      | \bai\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | tech\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | tech\s+co-?operatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+software\s+network\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | robo[\s-]?co-?ops?(?![A-Za-z0-9])
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | micro[\s-]?harvests?\b.{0,200}\bcooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperatives?\b.{0,200}\bmicro[\s-]?harvests?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -1124,6 +1140,10 @@ _INSTITUTION_CUE = re.compile(
 # cooperative is a personal wish, not an institution people
 # can use. A legal requirement that large firms become worker
 # cooperatives is state-capacity reform.
+# Rural co-ops praised for reliable, affordable power are
+# electric utilities. A branded program list that names a
+# food co-op as a skills class is not a cooperative people
+# can use.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
@@ -1210,6 +1230,13 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
         \b(?:farming\s+)?co-?operatives?\b
       | \brequired\s+to\s+be\s+organi[sz]ed\s+as\s+
         worker\s+co-?operatives?\b
+      | rural\s+co-?ops?\b.{0,180}\b(?:affordable\s+)?(?:power|electricity)\b
+      | \b(?:affordable\s+)?(?:power|electricity)\b.{0,180}rural\s+co-?ops?\b
+      | food\s+co[\s-]?ops?\b.{0,40}food\s*&\s*skills\b
+      | (?:tech\s+lab|ai\s+academy|income\s+lab).{0,240}
+        food\s+co[\s-]?ops?\b
+      | food\s+co[\s-]?ops?\b.{0,240}
+        (?:tech\s+lab|ai\s+academy|income\s+lab)
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -1312,6 +1339,13 @@ _HARD_NEGATIVE = re.compile(
         \b(?:farming\s+)?co-?operatives?\b
       | \brequired\s+to\s+be\s+organi[sz]ed\s+as\s+
         worker\s+co-?operatives?\b
+      | rural\s+co-?ops?\b.{0,180}\b(?:affordable\s+)?(?:power|electricity)\b
+      | \b(?:affordable\s+)?(?:power|electricity)\b.{0,180}rural\s+co-?ops?\b
+      | food\s+co[\s-]?ops?\b.{0,40}food\s*&\s*skills\b
+      | (?:tech\s+lab|ai\s+academy|income\s+lab).{0,240}
+        food\s+co[\s-]?ops?\b
+      | food\s+co[\s-]?ops?\b.{0,240}
+        (?:tech\s+lab|ai\s+academy|income\s+lab)
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -1500,6 +1534,9 @@ _UNICODE_HYPHENS = str.maketrans(
 
 def _normalize(text: str) -> str:
     unescaped = html.unescape(text or '')
+    # Strip trademark signs before NFKC, which otherwise turns ™ into TM
+    # and hides a co-op phrase from the same floor that plain text would hit.
+    unescaped = unescaped.replace('\u2122', '').replace('\u00ae', '').replace('\u00a9', '')
     folded = unicodedata.normalize('NFKC', unescaped).translate(_UNICODE_HYPHENS)
     return re.sub(r'\s+', ' ', folded).strip()
 
