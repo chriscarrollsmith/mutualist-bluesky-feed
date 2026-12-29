@@ -4234,3 +4234,80 @@ def test_feed_audit_2026_12_28() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_feed_audit_2026_12_29() -> None:
+    tiers = match_post(
+        'Les tiers-lieux nourriciers | Coopérative Tiers-Lieux '
+        'https://coop.tierslieux.net/document/'
+        'les-tiers-lieux-nourriciers-une-reappropriation-citoyenne-de-lalimentation/'
+    )
+    assert tiers.matched is True  # // pragma: allowlist secret
+    assert tiers.reason == 'strong_positive'
+
+    ai_coop = match_post(
+        'What happens when people share control of smart tools instead of '
+        'letting big tech run everything? Here is what joining an AI '
+        'cooperative teaches us.',
+        alt_text='Lessons Learned From Joining an AI Cooperative',
+    )
+    assert ai_coop.matched is True  # // pragma: allowlist secret
+    assert ai_coop.reason == 'strong_positive'
+
+    tech = match_post(
+        'The fomo is strong this year.',
+        alt_text=(
+            'There’s also a tech coops assembly and a meetup happening today, '
+            'if you’re interested in cooperative ways of working in tech.'
+        ),
+    )
+    assert tech.matched is True  # // pragma: allowlist secret
+    assert tech.reason == 'strong_positive'
+
+    software = match_post(
+        'The cooperative software network added record types for shared '
+        'configurations, governance constitutions, and bundled blueprints.'
+    )
+    assert software.matched is True  # // pragma: allowlist secret
+    assert software.reason == 'strong_positive'
+
+    robo = match_post(
+        'Robo Co-opと韓国AIWORKXが協力、包摂的なAI人材育成を目指す\n\n'
+        'Robo Co-opと韓国のAIWORKXがMOUを締結。多様な背景を持つ人々に'
+        'AI教育と雇用機会を提供する。'
+    )
+    assert robo.matched is True  # // pragma: allowlist secret
+    assert robo.reason == 'strong_positive'
+
+    harvest = match_post(
+        'The author proposes subscriptions that pay farmers before the '
+        'harvest, run through a cooperative.',
+        alt_text='The Case for Micro Harvest',
+    )
+    assert harvest.matched is True  # // pragma: allowlist secret
+    assert harvest.reason == 'strong_positive'
+
+    grocery = match_post('The neighborhood food co-op opened a second store.')
+    assert grocery.matched is True  # // pragma: allowlist secret
+
+    drops = [
+        (
+            'They should look at what the rural co-ops are doing for examples '
+            'of serving communities with reliable, affordable power. The '
+            'non-profit cooperative model is quite impressive, and gives back '
+            'to the communities it serves.'
+        ),
+        (
+            'In 2027, we bring FIVE new programs: TECH LAB™: tech together '
+            'AI ACADEMY™: responsible AI FOOD CO-OP™: food & skills '
+            'INCOME LAB™: skills into income'
+        ),
+        'The AI cooperative board game ships Friday.',
+        'The tech co-op board game ships Friday.',
+        'The rural electric co-op is raising the kilowatt rate this winter.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+        'Buy shares in our solar co-op. The offer closes Friday.',
+    ]
+    for text in drops:
+        result = match_post(text)
+        assert result.matched is False, text

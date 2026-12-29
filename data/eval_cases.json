@@ -6798,5 +6798,100 @@
     "split": "dev",
     "author_handle": "portentious.eurosky.social",
     "expected": true, "note": "False negative 2026-12-28. Forming a cooperative to provide local health insurance. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-29-rural-co-ops-affordable-power",
+    "text": "They should look at what the rural co-ops are doing for examples of serving communities with reliable, affordable power. The non-profit cooperative model is quite impressive, and gives back to the communities it serves.",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "erincarly.bsky.social",
+    "expected": false, "note": "Served false positive 2026-12-29. Rural co-ops praised for reliable, affordable power are electric utilities. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-29-food-co-op-skills-program",
+    "text": "📣METRO ATL, GET READY! 2027 IS ABOUT TO BE UNCOMMON!🔥\n\nWhat happens when families get the tools to build a different future? Generations Change.❤️\n\nIn 2027, we bring FIVE new programs:\n💻TECH LAB™: tech together\n🤖AI ACADEMY™: responsible AI\n🥕FOOD CO-OP™: food & skills\n💰INCOME LAB™: skills into income",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "holdout",
+    "author_handle": "ouruncommonhope.bsky.social",
+    "expected": false, "note": "Served false positive 2026-12-29. A branded program list that names a food co-op as a skills class is not a cooperative people can use. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-29-micro-harvest-cooperative",
+    "text": "What is Micro Harvesting: The author proposes subscriptions that pay farmers before the harvest, run through a cooperative. #MicroHarvest #IndianAgriculture #Karnataka #FarmToTable #SustainableFarming #OrganicFood #Farming #India\n\nwww.sixdegreesnews.org/archives/332...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "sixdegreesnews.bsky.social",
+    "alt_text": "The Case for Micro Harvest - SixDegreesNews The article advocates “micro harvests”: diverse, small, weekly yields that reduce farmers’ dependence on risky single-crop agriculture.",
+    "expected": true, "note": "False negative 2026-12-29. Farmer subscriptions run through a cooperative for mixed micro harvests. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-29-cooperative-tiers-lieux",
+    "text": "Les tiers-lieux nourriciers | Coopérative Tiers-Lieux https://coop.tierslieux.net/document/les-tiers-lieux-nourriciers-une-reappropriation-citoyenne-de-lalimentation/",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "ddirectes.bsky.social",
+    "expected": true, "note": "False negative 2026-12-29. Coopérative Tiers-Lieux as the regional third-place cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-29-ai-cooperative-cu-boulder",
+    "text": "What happens when people join forces to build and test artificial intelligence? A writer from CU Boulder shares the big lessons learned from joining a tech group.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "pulsenews.bsky.social",
+    "alt_text": "What Joining an AI Cooperative Taught Me About Technology",
+    "expected": true, "note": "False negative 2026-12-29. Joining an AI cooperative, the Inference Cooperative write-up. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-29-ai-cooperative-smart-tools",
+    "text": "What happens when people share control of smart tools instead of letting big tech run everything? Here is what joining an AI cooperative teaches us.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "mondolshoukhin.bsky.social",
+    "alt_text": "Lessons Learned From Joining an AI Cooperative",
+    "expected": true, "note": "False negative 2026-12-29. Shared control of smart tools through an AI cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-29-tech-cooperatives-ai",
+    "text": "What happens when people group together to build smart software? A new report from the University of Colorado Boulder shows what tech cooperatives teach us about working with fresh code.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "blitznews.bsky.social",
+    "alt_text": "What Joining an AI Cooperative Taught Me About Tech A writer shared what they learned after joining an AI cooperative.",
+    "expected": true, "note": "False negative 2026-12-29. Tech cooperatives and joining an AI cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-29-cooperative-software-network",
+    "text": "🤝 What’s changed · @coopsource.network\n\nThe cooperative software network added record types for shared configurations, governance constitutions, and bundled blueprints.\n\nNew record types: coop.configuration, governance.blueprint, governance.constitution, org.opening (+2 more)",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "pollen.guide",
+    "expected": true, "note": "False negative 2026-12-29. A cooperative software network for worker co-op governance. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-29-robo-co-op",
+    "text": "Robo Co-opと韓国AIWORKXが協力、包摂的なAI人材育成を目指す #AI人材育成 #Robo_Co-op #AIWORKX\n\nRobo Co-opと韓国のAIWORKXがMOUを締結。多様な背景を持つ人々にAI教育と雇用機会を提供する。日韓のAI関連事業を推進。",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "new3rd.bsky.social",
+    "expected": true, "note": "False negative 2026-12-29. Robo Co-op as an online cooperative providing AI training and work. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-29-tech-coops-assembly",
+    "text": "The fomo is strong this year 🥲 #40c3",
+    "signal": "event",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "harryfk.mastodon.social.ap.brid.gy",
+    "alt_text": "We love to see all the #40c3 posts flooding the timeline! @doro is representing our team in Hamburg and brought loads of stickers, and @tommi is also there! Say hi!\n\nThere’s also a tech coops assembly and a meetup happening today, if you’re interested in cooperative ways of working in tech: https://events.ccc.de/congress/2026/hub/en/assembly/tech-coops/",
+    "expected": true, "note": "False negative 2026-12-29. A tech coops assembly on cooperative ways of working in tech. // pragma: allowlist secret"
   }
 ]
