@@ -4311,3 +4311,70 @@ def test_feed_audit_2026_12_29() -> None:
     for text in drops:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_feed_audit_2026_12_30() -> None:
+    member = match_post(
+        'Anyone else on Subvert? It is a music platform similar to Bandcamp '
+        'but it is a completely member owned co-op.'
+    )
+    assert member.matched is True  # // pragma: allowlist secret
+    assert member.reason == 'strong_positive'
+
+    author = match_post(
+        'Liminal Fiction, a publishing/author co-op that I have spent some time with.'
+    )
+    assert author.matched is True  # // pragma: allowlist secret
+    assert author.reason == 'strong_positive'
+
+    fishermen = match_post(
+        "The Norway House Fishermen's Co-op filed a proposed class-action lawsuit."
+    )
+    assert fishermen.matched is True  # // pragma: allowlist secret
+    assert fishermen.reason == 'strong_positive'
+
+    vinicole = match_post(
+        "La Fruitière Vinicole d'Arbois est l'une des pionnières "
+        'de la coopérative vinicole de France.'
+    )
+    assert vinicole.matched is True  # // pragma: allowlist secret
+    assert vinicole.reason == 'strong_positive'
+
+    hashed = match_post(
+        'La consigne, ça s’en va et ça revient.',
+        alt_text='Nouvelle sur ce réseau fédéré, notre #coopérative a besoin de relais.',
+    )
+    assert hashed.matched is True  # // pragma: allowlist secret
+    assert hashed.reason == 'strong_positive'
+
+    mall = match_post(
+        'The Artist Co-Op was formerly called Atelier. Located at the '
+        'Paseo Herencia Mall. Enter by Gusto and walk straight back.'
+    )
+    assert mall.matched is False
+    assert mall.reason == 'hard_negative'
+
+    pitch = match_post(
+        'Silicon Based Life Consultancy explores emerging tech so you get '
+        'access to top tools at the lowest cost. Join our cooperative community.'
+    )
+    assert pitch.matched is False
+    assert pitch.reason == 'hard_negative'
+
+    gallery = match_post('The Artist Co-Op is showing new prints this Saturday.')
+    assert gallery.matched is True  # // pragma: allowlist secret
+
+    meeting = match_post('Join our cooperative community for the member meeting on Tuesday.')
+    assert meeting.matched is True  # // pragma: allowlist secret
+
+    precision = [
+        'The member owned co-op board game ships Friday.',
+        "The fishermen's co-op board game ships Friday.",
+        'Anyone want to do an author Co-op and buy Ingram?',
+        'Housing cooperatives are ready to deliver affordable homes.',
+        'The rural electric co-op is raising the kilowatt rate this winter.',
+        'Buy shares in our solar co-op. The offer closes Friday.',
+    ]
+    for text in precision:
+        result = match_post(text)
+        assert result.matched is False, text

@@ -6893,5 +6893,196 @@
     "author_handle": "harryfk.mastodon.social.ap.brid.gy",
     "alt_text": "We love to see all the #40c3 posts flooding the timeline! @doro is representing our team in Hamburg and brought loads of stickers, and @tommi is also there! Say hi!\n\nThere’s also a tech coops assembly and a meetup happening today, if you’re interested in cooperative ways of working in tech: https://events.ccc.de/congress/2026/hub/en/assembly/tech-coops/",
     "expected": true, "note": "False negative 2026-12-29. A tech coops assembly on cooperative ways of working in tech. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-30-artist-co-op-mall-directions",
+    "text": "Check out these awesome handmade items from Local Aruba artists! The Artist Co-Op was formerly called Atelier. Ola Gallery is right across from it! Located at the Paseo Herencia Mall in Palm beach. Enter by Gusto and walk straight back and it’s just past the Fusion cuisine restaurant. Read more on",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "dev",
+    "author_handle": "arubavacationtips.bsky.social",
+    "expected": false, "note": "Served false positive 2026-12-30. Vacation directions to an artist co-op in a mall are a shopping tip. // pragma: allowlist secret"
+  },
+  {
+    "id": "fp-2026-12-30-consultancy-cooperative-community",
+    "text": "Ativity Project Updates: SBLC\n\nFrom AI languages to vibe coding, Silicon Based Life Consultancy explores emerging tech so you get access to top tools at the lowest cost. Join our cooperative community and help shape the future of tech access:\nhttps://SBLC.wc.tc",
+    "signal": "text",
+    "bucket": "hard_negative",
+    "split": "holdout",
+    "author_handle": "ativitycoms.bsky.social",
+    "expected": false, "note": "Served false positive 2026-12-30. A consultancy pitch that says join our cooperative community is a product offer. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-brick-house-cooperative",
+    "text": "Popula is an experimental news, arts and culture magazine with a humanistic, global focus. A founding member of the Brick House Cooperative, Popula is dedicated to protecting press freedom and speech rights.  popula.com",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "rememberxyz.bsky.social",
+    "alt_text": "Popula: news and culture from planet Earth",
+    "expected": true, "note": "False negative 2026-12-30. Popula as a founding member of the Brick House Cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-cooperatively-owned-ai",
+    "text": "In Brazil, Argentina, Kenya, and Tanzania, roughly 1.2 million workers across 53 countries are building cooperative, democratically governed AI systems to challenge Big Tech’s dominance https://restofworld.org/2026/workers-cooperatives-ai-alternatives/",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "restofworld.org",
+    "alt_text": "How grassroots workers are taking back AI power Workers from Brazil to Kenya are building ethical, cooperatively owned AI infrastructure to challenge Big Tech dominance, one local model at a time.",
+    "expected": true, "note": "False negative 2026-12-30. Workers building cooperatively owned AI infrastructure. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-cooperative-de-citoyens",
+    "text": "J’ai rejoint Coop-médias, une coopérative de citoyen·nes qui investit dans les médias indépendants. Pas de milliardaire aux commandes. Nous sommes 5000 partout en France et ensemble nous finançons une presse indépendante, fiable et de qualité. 👉 Coop-medias.org",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "mariemarwen.bsky.social",
+    "expected": true, "note": "False negative 2026-12-30. Coop-médias as a coopérative de citoyen·nes funding independent media. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-cooperative-for-ai-inference",
+    "text": "co/core lets you pool your Mac's compute with others to run open AI models together, instead of relying on big providers. It's a cooperative approach to inference that works with your existing code.\n\n@cocore.dev",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "atstore.fyi",
+    "alt_text": "co/core co/core is a cooperative for AI inference — people pooling the Macs they already own to run open models for each other.",
+    "expected": true, "note": "False negative 2026-12-30. A cooperative for AI inference pooling member Macs. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-member-owned-broadband-cooperative",
+    "text": "Paul Bunyan Communications Celebrating 75 Years of Connecting Northern Minnesota in 2027 wp.me/p3if7-dDb",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "annstp.bsky.social",
+    "alt_text": "Paul Bunyan Communications Celebrating 75 Years of Connecting Northern Minnesota in 2027 Congrats to Paul Bunyan Communications, who is announcing… Paul Bunyan Communications is celebrating a major milestone in 2027 as the local, member-owned broadband cooperative marks its 75th …",
+    "expected": true, "note": "False negative 2026-12-30. A member-owned broadband cooperative anniversary. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-fund-international-cooperative-development",
+    "text": "End of year Q&A: Dr Sarah Alldred, lead at the Fund for International Cooperative Development\n\nwww.thenews.coop/end-of-year-...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "coopnews.bsky.social",
+    "expected": true, "note": "False negative 2026-12-30. The Fund for International Cooperative Development. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-northsky-cooperative",
+    "text": "\" northsky is a canadian-located cooperative that is moving towards making their own atproto service set. they have a pds (data host) and are working on their own appview (interface) that currently backpacks off of blacksky's.\n\n@transrights.northsky.social is the account \n\nnorthskysocial.ca/apply/ \"",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "armettebriard.neocities.org",
+    "alt_text": "Apply to join Northsky — Northsky Social Request an invite to Northsky, an AT Protocol community.",
+    "expected": true, "note": "False negative 2026-12-30. Northsky as a cooperative AT Protocol host. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-first-cooperative-shop",
+    "text": "This morning I received an email from Ed Miliband praising 'the first ever' cooperative shop in Rochdale. Only it wasn't. I sent this. The first cooperative shop was in Portsmouth dockyard. It was formed in 1796 and called The Portsmouth Dock Mill Co-operative Society.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "kirstenelliott.bsky.social",
+    "expected": true, "note": "False negative 2026-12-30. The first cooperative shop at Portsmouth dockyard. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-cooperative-vinicole",
+    "text": "#PlusFortsEnCoop \nSi la Fruitière Vinicole d'Arbois n’est pas la 1ère coopérative vinicole de France, c’est l’une des pionnières. Face à la crise viticole qui a débuté avant l’invasion du phyulloxera et la mévente, l’idée était de se regrouper\nwww.leprogres.fr/culture-lois...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "chouetteagile.bsky.social",
+    "alt_text": "Jura. Aux origines de la Fruitière vinicole d'Arbois, l’une des pionnières du genre qui fête ses 120 ans Si la Fruitière vinicole d’Arbois (FVA) n’est pas la première coopérative vinicole de France, c’est l’une des pionnières. Face à la crise viticole ...",
+    "expected": true, "note": "False negative 2026-12-30. The Fruitière vinicole d'Arbois as a wine cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-cooperative-de-pecheurs",
+    "text": "Des pêcheurs de Norway House intentent un recours collectif contre Hydro-Manitoba",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "mediasca.skyfleet.blue",
+    "alt_text": "Une poursuite judiciaire pour une réduction de pêche Une coopérative de pêcheurs de Norway House poursuit Hydro-Manitoba, alléguant que la régulation de l'eau réduit la pêche de manière importante.",
+    "expected": true, "note": "False negative 2026-12-30. A coopérative de pêcheurs at Norway House. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-notre-hashed-cooperative",
+    "text": "La consigne, ça s'en va et ça revient.\nEt j'aimerais que cette histoire s'installe pour de bon !",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "etienneconteur.piaille.fr.ap.brid.gy",
+    "alt_text": "#Fédinautes, bonjour ! 👋\n\nNouvelle sur ce réseau fédéré, notre #coopérative a grand besoin de votre aide pour partager cette #Présentation / #Introduction afin d'être plus visible depuis la petite instance de l' #URSCOP !\n\n#Locaverre, #Scic qui gère #MaBouteilleSappelleReviens, contribue à la relance de la #consigne en",
+    "expected": true, "note": "False negative 2026-12-30. A SCIC bottle-return cooperative introducing itself as notre #coopérative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-gt-coops",
+    "text": "Excellent thread! I would add Jacobs' and Owen's work on community energy exit and point out that Sandeep Vaheesan has also described how even cooperative conglomeration (G&T coops) has resulted in (debt) capital dependency and loss of democratic control.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "meganwachspress.bsky.social",
+    "expected": true, "note": "False negative 2026-12-30. Cooperative conglomeration and G&T coops losing democratic control. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-publishing-author-co-op",
+    "text": "Working on getting the Hazeland books all up over at Liminal Fiction, a publishing/author co-op that I've spent some time with, particularly at the last World Fantasy Show. Right now, it's just My Gifts Are Hungry, but the others are coming along.\n\nwww.limfic.com/book/my-gift...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "highway62.bsky.social",
+    "expected": true, "note": "False negative 2026-12-30. Liminal Fiction as a publishing/author co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-member-owned-co-op",
+    "text": "Anyone else on #Subvert? \n\nIt’s a music platform similar to Bandcamp but it’s a completely member owned co-op\n\nwww.subvert.fm/@djkb808\n\nOh hey, and follow me if you are ;P",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "djkiltboy.bsky.social",
+    "expected": true, "note": "False negative 2026-12-30. Subvert as a member owned music co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-usfwc-co-op-taxes",
+    "text": "Getting ready to file your 2026 taxes for your co-op? Our partners at USFWC can help! Attend a free webinar in January 27th to learn more.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "atx-cooperatives.bsky.social",
+    "expected": true, "note": "False negative 2026-12-30. USFWC helping a co-op file taxes. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-fishermens-co-op",
+    "text": "The Norway House Fishermen’s Co-op and one fisherman have filed a proposed class-action lawsuit against Manitoba Hydro over the Crown corporation’s regulation of water on Lake Winnipeg and Playgreen Lake.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "winnipegfreepress.com",
+    "alt_text": "Manitoba fishers take Hydro to court over declining fish populations The Norway House Fishermen’s Co-op and one fisherman have filed a proposed class-action lawsuit against Manitoba Hydro over the Crown corporation’s regulation of water on Lake Winnipeg and Playgreen Lake.",
+    "expected": true, "note": "False negative 2026-12-30. The Norway House Fishermen’s Co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-west-georgia-farmers-co-op",
+    "text": "“Everything that we do is centered around local food and cooperation.”",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "ledger-enquirer.com",
+    "alt_text": "New generation of West Georgia farmers reinvigorates this co-op “Everything that we do is centered around local food and cooperation.”",
+    "expected": true, "note": "False negative 2026-12-30. West Georgia farmers reinvigorating a local-food co-op. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-30-selce-solar-co-op",
+    "text": "Mind the (Hidden) Gap – Using Thermal Imaging For a More Comfortable Home 🏠💡\n\nAn update from our retrofit team, working with homeowners across South East London – this is a paid service whose profits go back into our core energy advice service.\n\nbuff.ly/E9OZT5t",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "seloncommenergy.bsky.social",
+    "alt_text": "Mind the (Hidden) Gap - Using Thermal Imaging For a More Comfortable Home - SELCE We’re a co-op helping communities in South East London to bring solar energy to their homes, their schools, and their community centres. We also give out free advice on energy bills, to households in…",
+    "expected": true, "note": "False negative 2026-12-30. SELCE as a co-op helping communities bring solar energy. // pragma: allowlist secret"
   }
 ]
