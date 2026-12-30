@@ -158,7 +158,8 @@ _STRONG_POSITIVE = re.compile(
       | socially\s+responsible\s+cooperative\s+business\b
       | solar\s+co-?ops?\b.{0,160}\bbulk[\s-]purchase
       | community\s+co-?ops?\b
-      | member-owned['"’]?\s+co-?ops?\b
+      | member[\s-]owned['"’]?\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | co-?ops?\b.{0,80}\bmember\s+dues\b
       | co-?op\b.{0,180}\bfamily\s+dairy\s+farms\b
       | energy\s+services\s+co-?op\b
@@ -287,7 +288,7 @@ _STRONG_POSITIVE = re.compile(
       | financial\s+cooperatives?\b
       | our\s+little\s+cooperative\b(?!\s+(?:game|games|mode|gameplay|campaign)\b)
       | co-?op\s+conversations?\b
-      | notre\s+coop[eé]rative\b
+      | notre\s+\#?coop[eé]rative\b
       | leftist\s+co-?ops?\b
       | \bsolarcoop\b
       | soci[eé]t[eé]\s+coop[eé]rative\s+photovolta
@@ -838,6 +839,42 @@ _STRONG_POSITIVE = re.compile(
         (?!\s+(?:with|(?:board\s+)?games?|sim|simulator|mode|gameplay)\b)
       | fisherm[ae]n(?:['’]s|s['’])?\s+co-?operatives?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | fisherm[ae]n(?:['’]s|s['’])?\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | coop[eé]ratives?\s+de\s+p[eê]cheurs?\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?)\b)
+      | coop[eé]ratives?\s+vinicoles?\b
+        (?!\s+(?:de\s+)?(?:jeu|jeux|games?|logement|cr[eé]dits?)\b)
+      | publishing/author\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | coop[eé]ratives?\s+de\s+citoyen
+        (?!\s*(?:jeu|jeux|games?|logement|cr[eé]dits?)\b)
+      | brick\s+house\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperatively\s+owned\s+ai\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative,?\s+democratically\s+governed\s+ai\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+for\s+ai\s+inference\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | member[\s-]owned(?:\s+\w+){0,4}\s+cooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay|electric|utility)\b)
+      | first\s+cooperative\s+shops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | reinvigorates\s+this\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-?ops?\s+helping\s+communities\b.{0,120}\bsolar\b
+        (?!\s+(?:share|shares|(?:board\s+)?games?|mode|gameplay)\b)
+      | fund\s+for\s+international\s+cooperative\s+development\b
+      | northsky\b.{0,80}\bcooperatives?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperatives?\b.{0,80}\bnorthsky\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \busfwc\b
+      | g\s*&\s*t\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | cooperative\s+conglomeration\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | co-?op\s+creamer(?:y|ies)\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | co-?op\s+refiner(?:y|ies)\b
@@ -1143,7 +1180,9 @@ _INSTITUTION_CUE = re.compile(
 # Rural co-ops praised for reliable, affordable power are
 # electric utilities. A branded program list that names a
 # food co-op as a skills class is not a cooperative people
-# can use.
+# can use. Vacation directions to an artist co-op in a mall
+# are a shopping tip. A consultancy pitch that says join our
+# cooperative community is a product offer.
 _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
     r"""
     (?:
@@ -1237,6 +1276,12 @@ _HARD_NEGATIVE_BLOCKS_STRONG = re.compile(
         food\s+co[\s-]?ops?\b
       | food\s+co[\s-]?ops?\b.{0,240}
         (?:tech\s+lab|ai\s+academy|income\s+lab)
+      | artists?\s+co-?ops?\b.{0,320}\b(?:mall|walk\s+straight|located\s+at)\b
+      | \b(?:mall|walk\s+straight|located\s+at)\b.{0,320}artists?\s+co-?ops?\b
+      | join\s+our\s+cooperative\s+community\b.{0,240}
+        \b(?:consultancy|lowest\s+cost|vibe\s+coding)\b
+      | \b(?:consultancy|lowest\s+cost|vibe\s+coding)\b.{0,240}
+        join\s+our\s+cooperative\s+community\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -1346,6 +1391,12 @@ _HARD_NEGATIVE = re.compile(
         food\s+co[\s-]?ops?\b
       | food\s+co[\s-]?ops?\b.{0,240}
         (?:tech\s+lab|ai\s+academy|income\s+lab)
+      | artists?\s+co-?ops?\b.{0,320}\b(?:mall|walk\s+straight|located\s+at)\b
+      | \b(?:mall|walk\s+straight|located\s+at)\b.{0,320}artists?\s+co-?ops?\b
+      | join\s+our\s+cooperative\s+community\b.{0,240}
+        \b(?:consultancy|lowest\s+cost|vibe\s+coding)\b
+      | \b(?:consultancy|lowest\s+cost|vibe\s+coding)\b.{0,240}
+        join\s+our\s+cooperative\s+community\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
