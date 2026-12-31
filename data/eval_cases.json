@@ -7084,5 +7084,151 @@
     "author_handle": "seloncommenergy.bsky.social",
     "alt_text": "Mind the (Hidden) Gap - Using Thermal Imaging For a More Comfortable Home - SELCE We’re a co-op helping communities in South East London to bring solar energy to their homes, their schools, and their community centres. We also give out free advice on energy bills, to households in…",
     "expected": true, "note": "False negative 2026-12-30. SELCE as a co-op helping communities bring solar energy. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-umwalimu-sacco",
+    "text": "🇷🇼 Selon RNA, la 33e assemblée générale d’Umwalimu SACCO recommande que trois membres garantissent le crédit demandé par un enseignant. La coopérative maintient cette règle et appelle à mieux sensibiliser les emprunteurs au remboursement.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "afropages.bsky.social",
+    "alt_text": "afropages.fr Umwalimu SACCO recommande trois garants pour les crédits",
+    "expected": true, "note": "False negative 2026-12-31. Umwalimu SACCO, a savings and credit cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-agri-co-ops-merge",
+    "text": "Legacy agri co-ops and Country Partners have officially voted to merge, creating a larger and more resilient cooperative.\n\nwww.thenews.coop/nebraska-agr...\n\n#Agriculture #Cooperatives #Nebraska",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "apoideanews.bsky.social",
+    "alt_text": "Nebraska agri co-ops Legacy and Country Partners vote to merge The memberships of Country Partners and Legacy agri co-ops, both based in Nebraska, USA, voted on 18 December in favour of a merger",
+    "expected": true, "note": "False negative 2026-12-31. Nebraska agri co-ops voting to merge. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-agri-coops-hash",
+    "text": "\"The new co-op will have 35 locations and 438 full-time employees\"\n\nThe entities have roots dating back to 1904 and 1919.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "mr303.bsky.social",
+    "alt_text": "The memberships of agri #coops Country Partners and Legacy, both based in Nebraska, USA, voted on 18 December in favour of a merger.",
+    "expected": true, "note": "False negative 2026-12-31. Agri #coops Country Partners and Legacy merging. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-dairy-development-cooperative",
+    "text": "SAN JOSE CITY, Nueva Ecija — A government-supported dairy development project worth P88.97 million enabled a cooperative in Nueva Ecija to reduce transportation costs, widen its market reach, and expand its capacity to process and distribute milk products.\n\nREAD: https://mrf.lu/G55Nm",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "themanilatimes.bsky.social",
+    "expected": true, "note": "False negative 2026-12-31. A Nueva Ecija cooperative expanding milk processing after a dairy development project. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-cooperative-development",
+    "text": "I've been making the argument this is prime time for cooperative development and employee ownership.",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "mr303.bsky.social",
+    "alt_text": "In 2026, workers' share of national income fell under 50% for the first time since 1929.",
+    "expected": true, "note": "False negative 2026-12-31. Cooperative development and employee ownership. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-legacoop-romagna",
+    "text": "Sul fronte dei bilanci, il 24% delle cooperative prevede di chiudere in pareggio (contro il 20% del 2025), mentre chi anticipa una perdita scende al 13%",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "mm-romagna-news.bsky.social",
+    "alt_text": "Legacoop Romagna: il 63% delle cooperative in utile nel 2026, ma il 2027 frena.",
+    "expected": true, "note": "False negative 2026-12-31. Legacoop Romagna cooperative financial results. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-migros-cooperateurs",
+    "text": "🗳️🇨🇭 VOTATIONS\n\nUne seule coopérative pour remplacer dix structures régionales: Migros s’apprête à vivre un tournant historique. Après avoir désigné ses futurs dirigeants, le géant orange attend désormais le verdict de ses 2,3 millions...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "letemps.ch",
+    "alt_text": "Migros veut tout changer, mais ses coopérateurs auront le dernier mot",
+    "expected": true, "note": "False negative 2026-12-31. Migros members voting on a single cooperative structure. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-ny-cooperative-lends",
+    "text": "New York cooperative lends up to $20,000 without requiring collateral",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "mexiconews.bsky.social",
+    "alt_text": "Una cooperativa de Nueva York ofrece préstamos hasta $20,000, sin comisión de solicitud y con hasta 60 meses para pagar.",
+    "expected": true, "note": "False negative 2026-12-31. A New York cooperative lending without collateral. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-planned-cooperative",
+    "text": "\"The project also showed the value of peer learning. Participants are more likely to trust and learn from women in their own community who face similar challenges.\"",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "globalvoices.org",
+    "alt_text": "In Kazakhstan, rural women are forming collectives to improve their livelihoods The planned cooperative would support joint advocacy, shared learning, and exploration of funding opportunities for smart-well or shared irrigation infrastructure.",
+    "expected": true, "note": "False negative 2026-12-31. Rural women forming a planned cooperative in Kazakhstan. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-fourriere-cooperative",
+    "text": "Grand Conseil: Genève met fin à vingt ans de collaboration pour la fourrière à vélos, sans explication\n\n\"La décision suscite l’incompréhension au sein de la coopérative et soulève des interrogations jusque dans les ...\"\n\nhttps://www.tdg.ch/peclot-13-geneve-met-fin-a-la-fourriere-a-velos-876893313241",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "mediasch.bsky.social",
+    "expected": true, "note": "False negative 2026-12-31. A Geneva bicycle pound run by a cooperative. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-co-ops-and-mutuals",
+    "text": "2026 in review: Headlines from the world of co-ops and mutuals",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "euwatch.live",
+    "alt_text": "2026 in review: Headlines from the world of co-ops and mutuals A look back at some of the stories covered by Co-op News during 2026",
+    "expected": true, "note": "False negative 2026-12-31. Co-op News year in review of co-ops and mutuals. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-bicycle-co-op",
+    "text": "Who keeps the tool during a repair? At Bridge City, the learner does.\nInstagram @bridgecitybikecoop\n\nA Youth Build-A-Bike session at Bridge City Bicycle Co-op. Photo courtesy of Bridge City Bicycle Co-op.\n\nhttps://imtrigrd.com/when-bridge-city-bicycle-co-op-leaves-the-tool-with-the-learner/",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "trigrd.bsky.social",
+    "alt_text": "Participants working on bicycles during a Youth Build-A-Bike session at Bridge City Bicycle Co-op.",
+    "expected": true, "note": "False negative 2026-12-31. Bridge City Bicycle Co-op youth repair session. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-cwmpas-co-op-development",
+    "text": "End of year Q&A: Bethan Webber",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "euwatch.live",
+    "alt_text": "End of year Q&A: Bethan Webber, chief executive of Welsh co-op development agency Cwmpas",
+    "expected": true, "note": "False negative 2026-12-31. Cwmpas, a Welsh co-op development agency. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-wholesale-co-op",
+    "text": "Start your unincorporated association or \nco-op in 2027 and buy food wholesale direct at a discount!\n\nwww.eater.com/dining-out/1...",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "dev",
+    "author_handle": "bankerbestie.bsky.social",
+    "expected": true, "note": "False negative 2026-12-31. Starting a co-op to buy food wholesale. // pragma: allowlist secret"
+  },
+  {
+    "id": "fn-2026-12-31-neighbors-co-op",
+    "text": "Wholesale is obviously less expensive than retail\n\nBut with perishable items the more you buy the more you save or else the food will go bad. Negotiate!\n\nFood wholesalers typically do not sell to individuals. They sell to grocery stores or restaurants—corporations\n\nBut you/neighbors can be a co-op!",
+    "signal": "text",
+    "bucket": "strong_positive",
+    "split": "holdout",
+    "author_handle": "bankerbestie.bsky.social",
+    "expected": true, "note": "False negative 2026-12-31. Neighbors forming a co-op to buy wholesale food. // pragma: allowlist secret"
   }
 ]
