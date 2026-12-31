@@ -4378,3 +4378,104 @@ def test_feed_audit_2026_12_30() -> None:
     for text in precision:
         result = match_post(text)
         assert result.matched is False, text
+
+
+def test_feed_audit_2026_12_31() -> None:
+    sacco = match_post(
+        'Selon RNA, la 33e assemblée générale d’Umwalimu SACCO recommande '
+        'que trois membres garantissent le crédit demandé par un enseignant. '
+        'La coopérative maintient cette règle.'
+    )
+    assert sacco.matched is True  # // pragma: allowlist secret
+    assert sacco.reason == 'strong_positive'
+
+    agri = match_post(
+        'Legacy agri co-ops and Country Partners have officially voted to merge, '
+        'creating a larger and more resilient cooperative.'
+    )
+    assert agri.matched is True  # // pragma: allowlist secret
+    assert agri.reason == 'strong_positive'
+
+    agri_hash = match_post(
+        '"The new co-op will have 35 locations and 438 full-time employees"',
+        alt_text=(
+            'The memberships of agri #coops Country Partners and Legacy, both '
+            'based in Nebraska, USA, voted on 18 December in favour of a merger.'
+        ),
+    )
+    assert agri_hash.matched is True  # // pragma: allowlist secret
+
+    dairy = match_post(
+        'A government-supported dairy development project enabled a cooperative '
+        'in Nueva Ecija to process and distribute milk products.'
+    )
+    assert dairy.matched is True  # // pragma: allowlist secret
+
+    development = match_post(
+        'This is prime time for cooperative development and employee ownership.'
+    )
+    assert development.matched is True  # // pragma: allowlist secret
+
+    legacoop = match_post(
+        'Sul fronte dei bilanci, il 24% delle cooperative prevede di chiudere in pareggio.',
+        alt_text='Legacoop Romagna: il 63% delle cooperative in utile nel 2026.',
+    )
+    assert legacoop.matched is True  # // pragma: allowlist secret
+
+    migros = match_post(
+        'Une seule coopérative pour remplacer dix structures régionales: Migros.',
+        alt_text='Migros veut tout changer, mais ses coopérateurs auront le dernier mot',
+    )
+    assert migros.matched is True  # // pragma: allowlist secret
+
+    lender = match_post('New York cooperative lends up to $20,000 without requiring collateral')
+    assert lender.matched is True  # // pragma: allowlist secret
+
+    planned = match_post(
+        'Rural women are forming collectives to improve their livelihoods.',
+        alt_text=(
+            'The planned cooperative would support joint advocacy, shared learning, '
+            'and exploration of funding opportunities for shared irrigation.'
+        ),
+    )
+    assert planned.matched is True  # // pragma: allowlist secret
+
+    bikes = match_post(
+        'Genève met fin à vingt ans de collaboration pour la fourrière à vélos, '
+        'sans explication. La décision suscite l’incompréhension au sein de la coopérative.'
+    )
+    assert bikes.matched is True  # // pragma: allowlist secret
+
+    mutuals = match_post('2026 in review: Headlines from the world of co-ops and mutuals')
+    assert mutuals.matched is True  # // pragma: allowlist secret
+
+    bicycle = match_post('A Youth Build-A-Bike session at Bridge City Bicycle Co-op.')
+    assert bicycle.matched is True  # // pragma: allowlist secret
+
+    cwmpas = match_post(
+        'End of year Q&A: Bethan Webber',
+        alt_text='chief executive of Welsh co-op development agency Cwmpas',
+    )
+    assert cwmpas.matched is True  # // pragma: allowlist secret
+
+    wholesale = match_post(
+        'Start your unincorporated association or co-op in 2027 and buy food '
+        'wholesale direct at a discount!'
+    )
+    assert wholesale.matched is True  # // pragma: allowlist secret
+
+    neighbors = match_post('But you/neighbors can be a co-op!')
+    assert neighbors.matched is True  # // pragma: allowlist secret
+
+    precision = [
+        'The agri co-op board game ships Friday.',
+        'The bicycle co-op board game ships Friday.',
+        'The planned housing cooperative opens next year.',
+        'We’ll be playing songs at a benefit for a co-op preschool in Burbank.',
+        'Just nipping to the co-op. Anyone want anything?',
+        'The rural electric co-op is raising the kilowatt rate this winter.',
+        'Housing cooperatives are ready to deliver affordable homes.',
+    ]
+    for text in precision:
+        result = match_post(text)
+        assert result.matched is False, text

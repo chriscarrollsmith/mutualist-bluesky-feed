@@ -941,6 +941,29 @@ _STRONG_POSITIVE = re.compile(
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
       | cooperatives?\b.{0,200}\bmicro[\s-]?harvests?\b
         (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \bsaccos?\b
+      | agri\s+\#?co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | bicycle\s+co-?ops?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-ops?\s+and\s+mutuals\b
+      | cooperative\s+development\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | co-op\s+development\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | \blegacoop\b
+      | \bcoop[eé]rateurs\b
+      | dairy\s+development\b.{0,160}\bcooperatives?\b
+      | cooperatives?\b.{0,160}\bdairy\s+development\b
+      | cooperatives?\s+lends?\b
+        (?!\s+(?:(?:board\s+)?games?|mode|gameplay)\b)
+      | planned\s+cooperatives?\b
+        (?!\s+(?:housing|apartments?|(?:board\s+)?games?|mode|gameplay)\b)
+      | fourri[eè]re\s+[aà]\s+v[eé]los\b.{0,200}\bcoop[eé]ratives?\b
+      | coop[eé]ratives?\b.{0,200}\bfourri[eè]re\s+[aà]\s+v[eé]los\b
+      | neighbors?\s+can\s+be\s+a\s+co-?ops?\b
+      | buy\s+food\s+wholesale\b.{0,80}\bco-?ops?\b
+      | co-?ops?\b.{0,80}\bbuy\s+food\s+wholesale\b
     )
     """,
     re.IGNORECASE | re.VERBOSE,
